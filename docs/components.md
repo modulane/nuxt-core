@@ -632,7 +632,7 @@ Every type but the passwords cleans what the visitor types, pastes or fills in, 
 />
 ```
 
-By default (`focus-style="border"`), keyboard focus does not draw the [focus ring](styling.md#borders-and-focus-ring) around the field with a gap: the field's own border grows to `--focus-ring-width` and takes `--focus-ring-color`, inside the field, so nothing around it moves. An invalid field keeps its danger colour, and in `tel` the country picker's border shows the focus of its button. It works with either `variant`. In forced colours, which drop the thicker border, the outline comes back in the system colour. `focus-style="ring"` draws the global ring instead, like every other focusable element.
+By default (`focus-style="border"`), keyboard focus does not draw the [focus ring](styling.md#borders-and-focus-ring) around the field with a gap: the field's own border grows to `--focus-ring-width` and takes `--focus-ring-color`, inside the field, so nothing around it moves. An invalid field keeps its danger colour, and in `tel` the country picker's border shows the focus of its button, and the country search thickens its own. It works with either `variant`. In forced colours, which drop the thicker border, the outline comes back in the system colour. `focus-style="ring"` draws the global ring instead, like every other focusable element.
 
 ```vue
 <FormInput v-model="email" focus-style="ring" name="email" label="Email" />

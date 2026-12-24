@@ -358,12 +358,14 @@ $country-size: calc(
   $grow: calc(var(--focus-ring-width) - var(--border-width-thin));
 
   .nc-input__control,
-  .nc-input__country {
+  .nc-input__country,
+  .nc-input__country-search {
     @include transition(border-color background-color box-shadow);
   }
 
   .nc-input__control:focus-visible,
-  .nc-input__country:has(.nc-input__country-button:focus-visible) {
+  .nc-input__country:has(.nc-input__country-button:focus-visible),
+  .nc-input__country-search:focus-visible {
     border-color: var(--focus-ring-color);
     outline-color: transparent;
     box-shadow: inset 0 0 0 $grow var(--focus-ring-color);
