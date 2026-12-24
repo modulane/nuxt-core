@@ -55,6 +55,8 @@ const props = withDefaults(
     autoResize?: boolean
     // Lets the visitor drag its corner to change its height; no effect with
     // autoResize
+    resizable?: boolean
+    // The same prop, in its other spelling
     resizeable?: boolean
     // floating: the label rests inside the empty field, then moves above it
     variant?: 'default' | 'floating'
@@ -72,7 +74,9 @@ const props = withDefaults(
 
 // Set in script, so that it is the same without the design layer. Wider would
 // break the layout around the field.
-const canResize = computed(() => props.resizeable && !props.autoResize)
+const canResize = computed(
+  () => (props.resizable || props.resizeable) && !props.autoResize,
+)
 
 const model = defineModel<string>({ default: '' })
 const control = useTemplateRef<HTMLTextAreaElement>('control')
@@ -161,7 +165,7 @@ const onPointerDown = (event: Event) => {
 // with `field-sizing: content`, which not every supported browser has, and so
 // that it works without the design layer. A max-height still applies: the field
 // scrolls beyond it.
-// resizeable: the handle could drag the textarea down to a sliver, so the text
+// resizable: the handle could drag the textarea down to a sliver, so the text
 // is its minimum height, or the height it has when the text already scrolls.
 const fit = () => {
   const textarea = control.value
@@ -185,7 +189,7 @@ const fit = () => {
 watch([model, () => attrs.rows, () => props.variant], fit, { flush: 'post' })
 
 watch(
-  [() => props.autoResize, () => props.resizeable],
+  [() => props.autoResize, canResize],
   () => {
     // A height or a minimum set before would hold the field back
     control.value?.style.removeProperty('height')

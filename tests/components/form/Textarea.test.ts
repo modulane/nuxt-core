@@ -114,13 +114,16 @@ describe('FormTextarea', () => {
     expect(textarea.element.style.height).toBe('')
   })
 
-  it('has a resize handle only with resizeable', async () => {
+  it('has a resize handle only with resizable, in either spelling', async () => {
     const wrapper = await mountSuspended(FormTextarea, { props: base })
     const { style } = wrapper.get('textarea').element
 
     expect(style.resize).toBe('none')
 
-    await wrapper.setProps({ resizeable: true })
+    await wrapper.setProps({ resizable: true })
+    expect(style.resize).toBe('vertical')
+
+    await wrapper.setProps({ resizable: false, resizeable: true })
     expect(style.resize).toBe('vertical')
 
     // It follows its text, so there is nothing to drag
