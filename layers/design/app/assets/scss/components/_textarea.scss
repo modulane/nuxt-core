@@ -1,0 +1,146 @@
+@use '../abstracts' as *;
+
+// Styles <FormTextarea> through its hooks: .nc-textarea, its parts, and the
+// control's disabled, readonly and aria-invalid states. Its label, hint and
+// error are the ones of <FormField>, in _field.scss. Its states and variants
+// look like the ones of <FormInput>, in _input.scss.
+.nc-textarea {
+  &__field {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__control {
+    box-sizing: border-box;
+    inline-size: 100%;
+    padding: var(--space-2) var(--space-3);
+    border: var(--border-width-thin) solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+    background: var(--color-background);
+    line-height: var(--line-height-normal);
+    // Wider would break the layout around it
+    resize: vertical;
+
+    @include transition(border-color background-color);
+
+    // Some browsers fade the placeholder; --color-text-muted already meets AA
+    &::placeholder {
+      color: var(--color-text-muted);
+      opacity: 1;
+    }
+
+    &[readonly] {
+      background: var(--color-surface);
+      cursor: default;
+    }
+
+    &[readonly][data-pointer-focus]:focus-visible {
+      outline: none;
+    }
+
+    &:disabled {
+      @include disabled;
+    }
+
+    // Colour alone carries no meaning: the error message must say what is wrong
+    &[aria-invalid='true'] {
+      border-color: var(--color-danger);
+    }
+  }
+
+  // It follows its text, so there is nothing to drag
+  &[data-auto-resize] &__control {
+    resize: none;
+  }
+
+  @include forced-colors {
+    &__control:disabled {
+      border-color: GrayText;
+      color: GrayText;
+      opacity: 1;
+    }
+  }
+}
+
+// The border focus style, the default: the field's own border thickens, as on
+// <FormInput>. The outline stays, transparent, for forced colours.
+.nc-textarea[data-focus-style='border'] {
+  $grow: calc(var(--focus-ring-width) - var(--border-width-thin));
+
+  .nc-textarea__control {
+    @include transition(border-color background-color box-shadow);
+  }
+
+  .nc-textarea__control:focus-visible {
+    border-color: var(--focus-ring-color);
+    outline-color: transparent;
+    box-shadow: inset 0 0 0 $grow var(--focus-ring-color);
+  }
+
+  // An invalid field keeps its colour
+  .nc-textarea__control[aria-invalid='true']:focus-visible {
+    border-color: var(--color-danger);
+    box-shadow: inset 0 0 0 $grow var(--color-danger);
+  }
+
+  // No focus after a click or a tap on a read-only field, as with the ring
+  .nc-textarea__control[readonly][data-pointer-focus]:focus-visible {
+    border-color: var(--color-border-strong);
+    box-shadow: none;
+  }
+}
+
+// The floating variant: the label rests on the first line of the empty field,
+// and moves above the field on focus or once filled
+.nc-textarea[data-variant='floating'] {
+  $label-row: calc(var(--line-height-normal) * 1em + var(--space-1));
+
+  position: relative;
+  // The label's z-index then only orders it within the field
+  isolation: isolate;
+  padding-block-start: $label-row;
+
+  .nc-field__label {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    max-inline-size: 100%;
+    overflow: hidden;
+    line-height: var(--line-height-normal);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    // A click on the resting label reaches the textarea under it
+    pointer-events: none;
+
+    @include transition(inset-block-start inset-inline-start color);
+  }
+
+  &:not(:focus-within, [data-filled]) {
+    .nc-field__label {
+      inset-block-start: calc(
+        #{$label-row} + var(--border-width-thin) + var(--space-2)
+      );
+      inset-inline-start: calc(var(--border-width-thin) + var(--space-3));
+      max-inline-size: calc(
+        100% - 2 * (var(--border-width-thin) + var(--space-3))
+      );
+      color: var(--color-text-muted);
+      font-weight: var(--font-weight-normal);
+    }
+
+    // The label sits where the placeholder would
+    .nc-textarea__control::placeholder {
+      color: transparent;
+    }
+  }
+
+  // A field the browser fills in when the page loads sends no event
+  &:has(.nc-textarea__control:autofill) .nc-field__label {
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    max-inline-size: 100%;
+    color: inherit;
+    font-weight: var(--font-weight-medium);
+  }
+}

@@ -41,7 +41,8 @@ layers/design/app/assets/scss/
 │   ├── _radio-group.scss  .nc-radio-group
 │   ├── _select.scss       .nc-select
 │   ├── _spinner.scss      .nc-spinner
-│   └── _switch.scss       .nc-switch, and its field
+│   ├── _switch.scss       .nc-switch, and its field
+│   └── _textarea.scss     .nc-textarea
 └── utilities/
     └── _utilities.scss    .nc-flow, .nc-visually-hidden
 ```
@@ -431,6 +432,7 @@ In [forced colours](https://developer.mozilla.org/docs/Web/CSS/@media/forced-col
 | `.nc-button`      | Its transparent border outlines it; `GrayText` when disabled                                                |
 | `.nc-input`       | Its border outlines the field; `GrayText` when disabled                                                     |
 | `.nc-select`      | Its border outlines it, and draws its chevron; `GrayText` when disabled                                     |
+| `.nc-textarea`    | Its border outlines the field; `GrayText` when disabled                                                     |
 | `.nc-badge`       | Its transparent border outlines it                                                                          |
 | `.nc-alert`       | The tint goes; its thick start border still marks it                                                        |
 

@@ -26,6 +26,7 @@ Nuxt registers components with their folder as a prefix, so the name to use in t
 | `<BaseImage>`           | `layers/primitives/app/components/base/Image.vue`           | Ready  | An image that does not shift     |
 | `<FormField>`           | `layers/primitives/app/components/form/Field.vue`           | Ready  | Label, hint, error on a control  |
 | `<FormInput>`           | `layers/primitives/app/components/form/Input.vue`           | Ready  | A labelled single-line field     |
+| `<FormTextarea>`        | `layers/primitives/app/components/form/Textarea.vue`        | Ready  | A labelled text of many lines    |
 | `<FormTextarea>`        | `layers/primitives/app/components/form/Textarea.vue`        | Stub   | Multi-line text inputs (phase 5) |
 | `<FormCheckbox>`        | `layers/primitives/app/components/form/Checkbox.vue`        | Ready  | A yes-or-no choice in a form     |
 | `<FormSelect>`          | `layers/primitives/app/components/form/Select.vue`          | Ready  | One choice from a list           |
@@ -526,7 +527,7 @@ const describedBy = computed(
 
 ## FormInput
 
-A single-line text field with its label. For several lines, use a textarea (roadmap phase 5).
+A single-line text field with its label. For several lines, use [`<FormTextarea>`](#formtextarea).
 
 ```vue
 <FormInput
@@ -756,6 +757,49 @@ Other attributes, such as `required`, `disabled`, `autocomplete` (`country`, for
 **Hooks:** the root is a [`FormField`](#formfield), whose label, hint and error it uses, with the class `nc-select` as well, `data-focus-style` (`ring`, `border`) and `data-filled` while one of the options is chosen; its parts are `nc-select__field`, around the select, on which the design system draws the chevron, and `nc-select__control`, the `<select>`. Its states are the select's own: `:disabled` and `[aria-invalid="true"]`.
 
 **Accessibility:** a native `<select>` with a `<label>` linked by its id, so screen readers read the label as its name. The browser provides the keyboard: the arrow keys and typing the first letters move through the choices, and Space opens the list. The hint and the error are its description, as [`FormField`](#formfield) explains. The empty choice is no label: it disappears with a choice, so the question belongs in `label`.
+
+## FormTextarea
+
+A text field of several lines with its label, such as the message of a contact form.
+
+```vue
+<FormTextarea
+  v-model="message"
+  name="message"
+  label="Message"
+  hint="A few lines are enough"
+  :error="messageError"
+  rows="5"
+  required
+  auto-resize
+/>
+```
+
+| Prop         | Type                      | Default     | Description                                                                                                         |
+| ------------ | ------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------- |
+| `modelValue` | `string`                  | `''`        | The text; bound with `v-model`                                                                                      |
+| `name`       | `string`                  | Required    | The key of its value when the form is submitted                                                                     |
+| `label`      | `string`                  | Required    | The visible label, and the accessible name                                                                          |
+| `hint`       | `string`                  | None        | Help that is always shown under the field; read with the field                                                      |
+| `error`      | `string`                  | None        | What is wrong with the value, under the field: marks the textarea as invalid, and is read out as soon as it appears |
+| `id`         | `string`                  | Unique      | The textarea's id; a unique one is generated when it is not given                                                   |
+| `autoResize` | `boolean`                 | `false`     | The height follows the text                                                                                         |
+| `variant`    | `'default' \| 'floating'` | `'default'` | `floating` rests the label inside the empty field, as on [`<FormInput>`](#forminput)                                |
+| `focusStyle` | `'ring' \| 'border'`      | `'border'`  | How keyboard focus shows, as on [`<FormInput>`](#forminput)                                                         |
+
+| Event               | Payload  | When                                                 |
+| ------------------- | -------- | ---------------------------------------------------- |
+| `update:modelValue` | `string` | The visitor types, or the value is cleaned on change |
+
+It has no slots. Other attributes, such as `rows`, `placeholder`, `required`, `maxlength`, `disabled`, `readonly` and `autocomplete`, fall through to the `<textarea>`; `class` and `style` stay on the root, for the site's layout.
+
+With `autoResize`, the field grows and shrinks as its text changes, whether the visitor types it or the site sets it, and when its width changes. It is never shorter than it would be without it (`rows`, or a `min-height`), and a `max-height` still applies: the field scrolls beyond it. It then has no resize handle. It works without the design layer.
+
+As [`<FormInput>`](#forminput) does, it cleans what the visitor types, pastes or fills in with [`useSanitize()`](composables.md#usesanitize), keeping line breaks and tabs; on change, it also loses its outer spaces and takes the canonical Unicode form (NFC). The server still checks and escapes every value it receives.
+
+**Hooks:** the root is a [`FormField`](#formfield), whose label, hint and error it uses, with the class `nc-textarea` as well, `data-variant` (`default`, `floating`), `data-focus-style` (`ring`, `border`), `data-filled` while it has a value and `data-auto-resize` with `autoResize`; its parts are `nc-textarea__field`, around the `<textarea>`, `nc-textarea__control`. Its states are the textarea's own: `:disabled`, `[readonly]` and `[aria-invalid="true"]`. A read-only textarea focused by a click or a tap also has `data-pointer-focus`, until it loses focus, as on [`<FormInput>`](#forminput).
+
+**Accessibility:** a native `<textarea>` with a `<label>` linked by its id. Tab moves on to the next field rather than typing a tab, and Enter starts a new line. The hint and the error are its description, as [`FormField`](#formfield) explains.
 
 ## FormSwitch
 

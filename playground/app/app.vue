@@ -1004,6 +1004,60 @@
 
         <pre class="usage"><code>{{ checkboxSnippet }}</code></pre>
 
+        <h3 class="subheading">Textarea</h3>
+        <p class="muted">
+          The first one grows and shrinks with its text (auto-resize); the
+          others keep their height, and resize by hand.
+        </p>
+        <BaseGrid :columns="{ md: 2 }" :gap="4">
+          <FormTextarea
+            v-model="textareas.auto"
+            name="textarea-auto"
+            label="Auto height"
+            hint="Type a few lines"
+            rows="2"
+            auto-resize
+          />
+          <FormTextarea
+            v-model="textareas.floating"
+            variant="floating"
+            name="textarea-floating"
+            label="Floating label"
+            rows="2"
+          />
+          <FormTextarea
+            v-model="textareas.ring"
+            focus-style="ring"
+            name="textarea-ring"
+            label="Focus ring"
+            placeholder="A few lines"
+            rows="2"
+          />
+          <FormTextarea
+            v-model="textareas.invalid"
+            name="textarea-invalid"
+            label="Invalid"
+            error="Enter your message"
+            rows="2"
+          />
+          <FormTextarea
+            v-model="textareas.readonly"
+            name="textarea-readonly"
+            label="Read-only"
+            rows="2"
+            readonly
+          />
+          <FormTextarea
+            v-model="textareas.disabled"
+            name="textarea-disabled"
+            label="Disabled"
+            rows="2"
+            disabled
+          />
+        </BaseGrid>
+
+        <pre class="usage"><code>{{ textareaSnippet }}</code></pre>
+
         <h3 class="subheading">Form fields</h3>
         <p class="muted">
           Every control takes a hint and an error. The switch shows and hides
@@ -1496,6 +1550,18 @@ const checkboxSnippet = `<FormCheckbox v-model="accepted" name="terms" label="I 
 <!-- Partly checked while only some are selected -->
 <FormCheckbox :model-value="all" :indeterminate="some && !all" label="All" @update:model-value="selectAll" />`
 
+const textareas = reactive({
+  auto: '',
+  floating: '',
+  ring: '',
+  invalid: '',
+  readonly: 'Shown, not editable',
+  disabled: 'Not available',
+})
+const textareaSnippet = `<FormTextarea v-model="message" name="message" label="Message" rows="5" required />
+
+<!-- Grows with its text -->
+<FormTextarea v-model="message" name="message" label="Message" auto-resize />`
 const fields = reactive({
   email: '',
   phone: '',
@@ -1580,9 +1646,9 @@ const components = [
   { name: 'BaseImage', status: 'ready', phase: 4 },
   { name: 'FormField', status: 'ready', phase: 5 },
   { name: 'FormInput', status: 'ready', phase: 5 },
-  { name: 'FormTextarea', status: 'stub', phase: 5 },
   { name: 'FormCheckbox', status: 'ready', phase: 5 },
   { name: 'FormSelect', status: 'ready', phase: 5 },
+  { name: 'FormTextarea', status: 'ready', phase: 5 },
   { name: 'FormSwitch', status: 'ready', phase: 5 },
   { name: 'FormRadioGroup', status: 'ready', phase: 5 },
   { name: 'NavigationAppHeader', status: 'stub', phase: 7 },

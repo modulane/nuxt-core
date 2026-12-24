@@ -43,7 +43,7 @@ Every caller shares one state, and the page listens to one media query per break
 
 ## useSanitize
 
-Cleans what comes from outside the site: a form, a query string, an API response, a paste. It removes the characters used to hide or spoof text, tidies the value, and checks URLs before they go into a link or a redirect. [`<FormInput>`](components.md#forminput) uses it as the visitor types.
+Cleans what comes from outside the site: a form, a query string, an API response, a paste. It removes the characters used to hide or spoof text, tidies the value, and checks URLs before they go into a link or a redirect. [`<FormInput>`](components.md#forminput) and [`<FormTextarea>`](components.md#formtextarea) use it as the visitor types.
 
 ```vue
 <template>
