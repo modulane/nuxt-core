@@ -149,7 +149,7 @@ Page
 - [ ] Textarea
 - [ ] Select
 - [ ] Checkbox
-- [ ] Radio button
+- [x] Radio button ([components](docs/components.md#formradiogroup))
 - [x] Switch ([components](docs/components.md#formswitch))
 - [x] Form field: label, hint and error message around any control ([components](docs/components.md#formfield))
 - [ ] Validation

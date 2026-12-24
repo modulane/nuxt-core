@@ -28,6 +28,7 @@ Nuxt registers components with their folder as a prefix, so the name to use in t
 | `<FormInput>`           | `layers/primitives/app/components/form/Input.vue`           | Ready  | A labelled single-line field     |
 | `<FormTextarea>`        | `layers/primitives/app/components/form/Textarea.vue`        | Stub   | Multi-line text inputs (phase 5) |
 | `<FormSwitch>`          | `layers/primitives/app/components/form/Switch.vue`          | Ready  | On/off toggle                    |
+| `<FormRadioGroup>`      | `layers/primitives/app/components/form/RadioGroup.vue`      | Ready  | One choice among a few           |
 | `<NavigationAppHeader>` | `layers/primitives/app/components/navigation/AppHeader.vue` | Stub   | Site header (roadmap phase 7)    |
 | `<NavigationAppFooter>` | `layers/primitives/app/components/navigation/AppFooter.vue` | Stub   | Site footer (roadmap phase 7)    |
 
@@ -688,6 +689,50 @@ Other attributes, such as `disabled` and `aria-label`, fall through to the `<but
 **Hooks:** the root is a [`FormField`](#formfield), `nc-field`, whose hint and error it uses. In it, the `<button>` has the class `nc-switch`, `aria-checked` (`true`, `false`) and, with an error, `aria-invalid="true"`; its parts are `nc-switch__track`, `nc-switch__thumb` and `nc-switch__label`.
 
 **Accessibility:** a `<button role="switch">`, so Tab focuses it, Space or Enter toggles it, and screen readers announce it as on or off. Its accessible name is the slot; without one, give it an `aria-label`. The hint and the error are its description, as [`FormField`](#formfield) explains. The track is hidden from assistive technology.
+
+## FormRadioGroup
+
+One choice among a few, all of them visible: a group of native radio buttons.
+
+```vue
+<FormRadioGroup
+  v-model="contact"
+  name="contact"
+  label="Contact me by"
+  :options="[
+    { value: 'email', label: 'Email' },
+    { value: 'phone', label: 'Phone' },
+    { value: 'post', label: 'Post', disabled: true },
+  ]"
+  required
+  :error="contactError"
+/>
+```
+
+| Prop         | Type                                                     | Default  | Description                                                                                           |
+| ------------ | -------------------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
+| `modelValue` | `string`                                                 | `''`     | The value of the picked choice, empty while none is; bound with `v-model`                             |
+| `options`    | `{ value: string; label: string; disabled?: boolean }[]` | Required | The choices, in the order they are shown; each `value` must be different                              |
+| `name`       | `string`                                                 | Required | The name the form sends. It is what groups the radios, so two groups of one form need different names |
+| `label`      | `string`                                                 | Required | The visible label of the group, and its accessible name                                               |
+| `hint`       | `string`                                                 | None     | Help that is always shown under the choices                                                           |
+| `error`      | `string`                                                 | None     | What is wrong: marks the group as invalid, and is read out as soon as it appears                      |
+| `id`         | `string`                                                 | Unique   | The id of the element with `role="radiogroup"`; the radios' ids start with it                         |
+| `required`   | `boolean`                                                | `false`  | A choice must be picked: the browser blocks the form until one is                                     |
+| `disabled`   | `boolean`                                                | `false`  | Disables every choice; one choice is disabled by its own `disabled` in `options`                      |
+| `form`       | `string`                                                 | None     | The id of the `<form>` the radios belong to, when they are outside it                                 |
+
+| Event               | Payload  | When                    |
+| ------------------- | -------- | ----------------------- |
+| `update:modelValue` | `string` | The user picks a choice |
+
+It has no slots.
+
+**Attributes:** `class` and `style` go to the root, for the site's layout. Every other attribute and listener, such as `aria-describedby`, `data-*` or `@change`, goes to the `role="radiogroup"` element, where the `input` and `change` events of the radios bubble to. `required`, `disabled`, `form` and `name` are props because they belong to the radios.
+
+**Hooks:** the root is a [`FormField`](#formfield), whose label, hint and error it uses, with the class `nc-radio-group` as well. In it, `nc-radio-group__options` is the `role="radiogroup"` element, with `aria-invalid="true"`, `aria-required="true"` and `aria-disabled="true"` when they apply. Each `nc-radio-group__option` holds `nc-radio-group__control`, the `<input type="radio">`, and `nc-radio-group__label`, its `<label>`. The states of a choice are the input's own: `:checked` and `:disabled`.
+
+**Accessibility:** it follows the [radio group pattern](https://www.w3.org/WAI/ARIA/apg/patterns/radio/) of the ARIA practices with native radios, so the keyboard is the browser's: Tab moves into the group, on the picked choice, and out of it; the arrows move to the next or previous choice and pick it, going round at the ends and skipping disabled ones; Space picks the focused one. The group is a `role="radiogroup"` named by its visible label, in place of a `<fieldset>` and `<legend>`, as every [`FormField`](#formfield) group is. The hint and the error describe the group. A click on a choice's label picks it; a click on the group's label does nothing.
 
 ## Layouts
 

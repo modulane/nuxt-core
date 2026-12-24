@@ -443,6 +443,39 @@
             <code>disabled, aria-checked="true"</code>
           </li>
         </ul>
+
+        <h3 class="subheading">Radio states</h3>
+        <p class="muted">
+          In forced colours, the system's own radio buttons are shown.
+        </p>
+        <ul class="grid">
+          <li class="card">
+            <FormRadioGroup
+              v-model="radios.picked"
+              name="radio-picked"
+              label="One picked, one disabled"
+              :options="radioStates"
+            />
+          </li>
+          <li class="card">
+            <FormRadioGroup
+              v-model="radios.disabled"
+              name="radio-disabled"
+              label="Disabled group"
+              :options="radioStates"
+              disabled
+            />
+          </li>
+          <li class="card">
+            <FormRadioGroup
+              v-model="radios.invalid"
+              name="radio-invalid"
+              label="Invalid group"
+              :options="radioStates"
+              error="Choose an option"
+            />
+          </li>
+        </ul>
       </section>
 
       <section id="browsers" class="section" aria-labelledby="browsers-title">
@@ -976,6 +1009,24 @@
 
         <pre class="usage"><code>{{ fieldSnippet }}</code></pre>
 
+        <h3 class="subheading">Radio group</h3>
+        <p class="muted">
+          Tab moves into the group and the arrow keys pick a choice. “Show the
+          errors” shows its error too. Picked:
+          <code>{{ contact || 'nothing' }}</code>
+        </p>
+        <FormRadioGroup
+          v-model="contact"
+          name="contact"
+          label="Contact me by"
+          hint="We reply within a day"
+          :error="fieldError('Choose how we should reach you')"
+          :options="contactOptions"
+          required
+        />
+
+        <pre class="usage"><code>{{ radioSnippet }}</code></pre>
+
         <h3 class="subheading">Inventory</h3>
         <table class="table">
           <thead>
@@ -1045,6 +1096,17 @@ const switches = reactive({
   disabledOff: false,
   disabledOn: true,
 })
+
+const radios = reactive({
+  picked: 'first',
+  disabled: 'first',
+  invalid: '',
+})
+const radioStates = [
+  { value: 'first', label: 'First' },
+  { value: 'second', label: 'Second' },
+  { value: 'third', label: 'Third, disabled', disabled: true },
+]
 
 // The visitor settings the design system follows
 const mediaFeatures = [
@@ -1329,6 +1391,23 @@ const fieldSnippet = `<FormInput name="email" label="Email" hint="Only for the i
   <input v-bind="control" v-model="budget" type="range" name="budget" />
 </FormField>`
 
+const contact = ref('')
+const contactOptions = [
+  { value: 'email', label: 'Email' },
+  { value: 'phone', label: 'Phone' },
+  {
+    value: 'post',
+    label: 'A letter, sent to the postal address on your account',
+  },
+]
+const radioSnippet = `<FormRadioGroup
+  v-model="contact"
+  name="contact"
+  label="Contact me by"
+  :options="[{ value: 'email', label: 'Email' }, { value: 'phone', label: 'Phone' }]"
+  required
+/>`
+
 // Mirrors the inventory in docs/components.md
 const components = [
   { name: 'BaseContainer', status: 'ready', phase: 3 },
@@ -1349,6 +1428,7 @@ const components = [
   { name: 'FormInput', status: 'ready', phase: 5 },
   { name: 'FormTextarea', status: 'stub', phase: 5 },
   { name: 'FormSwitch', status: 'ready', phase: 5 },
+  { name: 'FormRadioGroup', status: 'ready', phase: 5 },
   { name: 'NavigationAppHeader', status: 'stub', phase: 7 },
   { name: 'NavigationAppFooter', status: 'stub', phase: 7 },
 ]

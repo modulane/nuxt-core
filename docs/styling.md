@@ -37,6 +37,7 @@ layers/design/app/assets/scss/
 │   ├── _image.scss        .nc-image
 │   ├── _input.scss        .nc-input; the flag font of its country picker
 │   ├── _link.scss         .nc-link
+│   ├── _radio-group.scss  .nc-radio-group
 │   ├── _spinner.scss      .nc-spinner
 │   └── _switch.scss       .nc-switch, and its field
 └── utilities/
@@ -419,14 +420,15 @@ Both are in the `nuxt-core.utilities` layer, and use the [`visually-hidden` mixi
 
 In [forced colours](https://developer.mozilla.org/docs/Web/CSS/@media/forced-colors), such as Windows high contrast, the system replaces the page's colours with the visitor's own and drops background colours. Most of the design system needs nothing for it: text, borders and the focus ring take the system colours and stay visible. What is drawn with a background alone would disappear, so the design system draws it with [system colours](https://developer.mozilla.org/docs/Web/CSS/system-color) instead:
 
-| Element      | In forced colours                                                                                           |
-| ------------ | ----------------------------------------------------------------------------------------------------------- |
-| `.nc-switch` | A `CanvasText` thumb on a `Canvas` track; `Highlight` and `HighlightText` when on; `GrayText` when disabled |
-| `mark`       | The system's `Mark` and `MarkText`                                                                          |
-| `.nc-button` | Its transparent border outlines it; `GrayText` when disabled                                                |
-| `.nc-input`  | Its border outlines the field; `GrayText` when disabled                                                     |
-| `.nc-badge`  | Its transparent border outlines it                                                                          |
-| `.nc-alert`  | The tint goes; its thick start border still marks it                                                        |
+| Element           | In forced colours                                                                                           |
+| ----------------- | ----------------------------------------------------------------------------------------------------------- |
+| `.nc-switch`      | A `CanvasText` thumb on a `Canvas` track; `Highlight` and `HighlightText` when on; `GrayText` when disabled |
+| `.nc-radio-group` | The system's own radio buttons                                                                              |
+| `mark`            | The system's `Mark` and `MarkText`                                                                          |
+| `.nc-button`      | Its transparent border outlines it; `GrayText` when disabled                                                |
+| `.nc-input`       | Its border outlines the field; `GrayText` when disabled                                                     |
+| `.nc-badge`       | Its transparent border outlines it                                                                          |
+| `.nc-alert`       | The tint goes; its thick start border still marks it                                                        |
 
 The same rules apply to every component and to a site's own styles:
 
