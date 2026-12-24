@@ -19,6 +19,7 @@
           v-bind="{ ...controlAttrs, ...fieldAttrs }"
           ref="control"
           class="nc-textarea__control"
+          :style="{ resize: canResize ? undefined : 'none' }"
           :name="props.name"
           :value="model"
           :data-pointer-focus="pointerFocus || undefined"
@@ -52,6 +53,9 @@ const props = withDefaults(
     id?: string
     // Grows and shrinks with its text, never below its own height (rows)
     autoResize?: boolean
+    // Lets the visitor drag its corner to change its height; no effect with
+    // autoResize
+    resizeable?: boolean
     // floating: the label rests inside the empty field, then moves above it
     variant?: 'default' | 'floating'
     // How keyboard focus shows: the field's own border, or the global ring
@@ -65,6 +69,9 @@ const props = withDefaults(
     focusStyle: 'border',
   },
 )
+
+// Set in script, so that there is no handle without the design layer either
+const canResize = computed(() => props.resizeable && !props.autoResize)
 
 const model = defineModel<string>({ default: '' })
 const control = useTemplateRef<HTMLTextAreaElement>('control')
@@ -144,8 +151,6 @@ const fit = () => {
       ? textarea.offsetHeight - textarea.clientHeight
       : -(parseFloat(style.paddingTop) + parseFloat(style.paddingBottom))
   textarea.style.height = `${textarea.scrollHeight + (extra || 0)}px`
-  // A height dragged by hand would be lost at the next character
-  textarea.style.resize = 'none'
   field.style.minHeight = ''
 }
 
@@ -158,7 +163,6 @@ watch(
     if (autoResize) return fit()
 
     control.value?.style.removeProperty('height')
-    control.value?.style.removeProperty('resize')
   },
   { flush: 'post' },
 )

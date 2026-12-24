@@ -783,6 +783,7 @@ A text field of several lines with its label, such as the message of a contact f
 | `error`      | `string`                  | None        | What is wrong with the value, under the field: marks the textarea as invalid, and is read out as soon as it appears |
 | `id`         | `string`                  | Unique      | The textarea's id; a unique one is generated when it is not given                                                   |
 | `autoResize` | `boolean`                 | `false`     | The height follows the text                                                                                         |
+| `resizeable` | `boolean`                 | `false`     | The visitor can drag its corner to change its height                                                                |
 | `variant`    | `'default' \| 'floating'` | `'default'` | `floating` rests the label inside the empty field, as on [`<FormInput>`](#forminput)                                |
 | `focusStyle` | `'ring' \| 'border'`      | `'border'`  | How keyboard focus shows, as on [`<FormInput>`](#forminput)                                                         |
 
@@ -792,7 +793,9 @@ A text field of several lines with its label, such as the message of a contact f
 
 It has no slots. Other attributes, such as `rows`, `placeholder`, `required`, `maxlength`, `disabled`, `readonly` and `autocomplete`, fall through to the `<textarea>`; `class` and `style` stay on the root, for the site's layout.
 
-With `autoResize`, the field grows and shrinks as its text changes, whether the visitor types it or the site sets it, and when its width changes. It is never shorter than it would be without it (`rows`, or a `min-height`), and a `max-height` still applies: the field scrolls beyond it. It then has no resize handle. It works without the design layer.
+With `autoResize`, the field grows and shrinks as its text changes, whether the visitor types it or the site sets it, and when its width changes. It is never shorter than it would be without it (`rows`, or a `min-height`), and a `max-height` still applies: the field scrolls beyond it. It works without the design layer.
+
+A textarea has no resize handle unless it is `resizeable`, with or without the design layer, which only lets it change height. With `autoResize` there is none either way: the field already follows its text.
 
 As [`<FormInput>`](#forminput) does, it cleans what the visitor types, pastes or fills in with [`useSanitize()`](composables.md#usesanitize), keeping line breaks and tabs; on change, it also loses its outer spaces and takes the canonical Unicode form (NFC). The server still checks and escapes every value it receives.
 

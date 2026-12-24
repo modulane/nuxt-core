@@ -114,6 +114,20 @@ describe('FormTextarea', () => {
     expect(textarea.element.style.height).toBe('')
   })
 
+  it('has a resize handle only with resizeable', async () => {
+    const wrapper = await mountSuspended(FormTextarea, { props: base })
+    const { style } = wrapper.get('textarea').element
+
+    expect(style.resize).toBe('none')
+
+    await wrapper.setProps({ resizeable: true })
+    expect(style.resize).toBe('')
+
+    // It follows its text, so there is nothing to drag
+    await wrapper.setProps({ autoResize: true })
+    expect(style.resize).toBe('none')
+  })
+
   it('follows its text with autoResize, typed or set by the site', async () => {
     const wrapper = await mountSuspended(FormTextarea, {
       props: { ...base, autoResize: true },
@@ -130,6 +144,5 @@ describe('FormTextarea', () => {
 
     await wrapper.setProps({ autoResize: false })
     expect(textarea.element.style.height).toBe('')
-    expect(textarea.element.style.resize).toBe('')
   })
 })

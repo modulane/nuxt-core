@@ -1006,8 +1006,8 @@
 
         <h3 class="subheading">Textarea</h3>
         <p class="muted">
-          The first one grows and shrinks with its text (auto-resize); the
-          others keep their height, and resize by hand.
+          The first one grows and shrinks with its text (auto-resize), the
+          second resizes by hand (resizeable), and the others keep their height.
         </p>
         <BaseGrid :columns="{ md: 2 }" :gap="4">
           <FormTextarea
@@ -1017,6 +1017,14 @@
             hint="Type a few lines"
             rows="2"
             auto-resize
+          />
+          <FormTextarea
+            v-model="textareas.resizeable"
+            name="textarea-resizeable"
+            label="Resizeable"
+            hint="Drag its corner"
+            rows="2"
+            resizeable
           />
           <FormTextarea
             v-model="textareas.floating"
@@ -1645,6 +1653,7 @@ const checkboxSnippet = `<FormCheckbox v-model="accepted" name="terms" label="I 
 
 const textareas = reactive({
   auto: '',
+  resizeable: '',
   floating: '',
   ring: '',
   invalid: '',
@@ -1654,7 +1663,10 @@ const textareas = reactive({
 const textareaSnippet = `<FormTextarea v-model="message" name="message" label="Message" rows="5" required />
 
 <!-- Grows with its text -->
-<FormTextarea v-model="message" name="message" label="Message" auto-resize />`
+<FormTextarea v-model="message" name="message" label="Message" auto-resize />
+
+<!-- The visitor can drag its corner -->
+<FormTextarea v-model="message" name="message" label="Message" resizeable />`
 const fields = reactive({
   email: '',
   phone: '',
