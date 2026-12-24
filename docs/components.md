@@ -795,7 +795,7 @@ It has no slots. Other attributes, such as `rows`, `placeholder`, `required`, `m
 
 With `autoResize`, the field grows and shrinks as its text changes, whether the visitor types it or the site sets it, and when its width changes. It is never shorter than it would be without it (`rows`, or a `min-height`), and a `max-height` still applies: the field scrolls beyond it. It works without the design layer.
 
-A textarea has no resize handle unless it is `resizeable`, with or without the design layer, which only lets it change height. With `autoResize` there is none either way: the field already follows its text.
+A textarea has no resize handle unless it is `resizeable`, with or without the design layer, and the handle only changes its height. It cannot be dragged shorter than its `rows` or the text in it; when the text already scrolls, it cannot be dragged shorter than it was. With `autoResize` there is none either way: the field already follows its text.
 
 As [`<FormInput>`](#forminput) does, it cleans what the visitor types, pastes or fills in with [`useSanitize()`](composables.md#usesanitize), keeping line breaks and tabs; on change, it also loses its outer spaces and takes the canonical Unicode form (NFC). The server still checks and escapes every value it receives.
 

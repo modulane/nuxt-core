@@ -121,11 +121,52 @@ describe('FormTextarea', () => {
     expect(style.resize).toBe('none')
 
     await wrapper.setProps({ resizeable: true })
-    expect(style.resize).toBe('')
+    expect(style.resize).toBe('vertical')
 
     // It follows its text, so there is nothing to drag
     await wrapper.setProps({ autoResize: true })
     expect(style.resize).toBe('none')
+  })
+
+  it('cannot be dragged shorter than its content', async () => {
+    const wrapper = await mountSuspended(FormTextarea, {
+      props: { ...base, resizeable: true },
+    })
+    const textarea = wrapper.get('textarea')
+    measure(textarea.element)
+    // 40px unless a height or a minimum height says otherwise
+    Object.defineProperty(textarea.element, 'offsetHeight', {
+      get: () => {
+        const { height, minHeight } = (textarea.element as HTMLElement).style
+        return Math.max(parseFloat(height) || 40, parseFloat(minHeight) || 0)
+      },
+    })
+
+    // As a drag does: the browser sets the height, then the pointer is let go
+    const drag = async (height: string) => {
+      await textarea.trigger('pointerdown')
+      textarea.element.style.height = height
+      window.dispatchEvent(new Event('pointerup'))
+    }
+
+    await textarea.setValue('one')
+    expect(textarea.element.style.minHeight).toBe('20px')
+
+    // The text already scrolls, so the height it has is kept
+    await textarea.setValue('one\ntwo\nthree')
+    expect(textarea.element.style.minHeight).toBe('40px')
+
+    // Dragged taller than its text, which then becomes the minimum
+    await drag('100px')
+    expect(textarea.element.style.minHeight).toBe('60px')
+
+    // The handle leaves a height below the minimum, which still holds
+    await drag('5px')
+    expect(textarea.element.style.minHeight).toBe('60px')
+
+    await wrapper.setProps({ resizeable: false })
+    expect(textarea.element.style.minHeight).toBe('')
+    expect(textarea.element.style.height).toBe('')
   })
 
   it('follows its text with autoResize, typed or set by the site', async () => {

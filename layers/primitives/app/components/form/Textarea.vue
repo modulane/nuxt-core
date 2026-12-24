@@ -19,7 +19,7 @@
           v-bind="{ ...controlAttrs, ...fieldAttrs }"
           ref="control"
           class="nc-textarea__control"
-          :style="{ resize: canResize ? undefined : 'none' }"
+          :style="{ resize: canResize ? 'vertical' : 'none' }"
           :name="props.name"
           :value="model"
           :data-pointer-focus="pointerFocus || undefined"
@@ -70,7 +70,8 @@ const props = withDefaults(
   },
 )
 
-// Set in script, so that there is no handle without the design layer either
+// Set in script, so that it is the same without the design layer. Wider would
+// break the layout around the field.
 const canResize = computed(() => props.resizeable && !props.autoResize)
 
 const model = defineModel<string>({ default: '' })
@@ -120,27 +121,13 @@ const onChange = (event: Event) => {
   }
 }
 
-// readonly: focused by a click or a tap rather than the keyboard. Browsers match
-// :focus-visible on any focus of a text field, so CSS alone cannot keep the
-// focus ring for keyboard users only.
-const pointerFocus = ref(false)
-const onPointerDown = (event: Event) => {
-  pointerFocus.value = (event.target as HTMLTextAreaElement).readOnly
-}
-
-// autoResize: sets the height to the height of the text. In script rather than
-// with `field-sizing: content`, which not every supported browser has, and so
-// that it works without the design layer. A max-height still applies: the field
-// scrolls beyond it.
-const fit = () => {
-  const textarea = control.value
-  if (!props.autoResize || !textarea) return
-  // Not on screen, so there is nothing to measure yet
-  if (!textarea.scrollHeight) return
-
-  // Holds the field's height while the textarea collapses to be measured, so
-  // the page does not scroll when the field is at its end
+// The height that shows all of the text, and never less than the rows give. The
+// textarea collapses to be measured, then gets its height back.
+const contentHeight = (textarea: HTMLTextAreaElement) => {
+  // Holds the field's height meanwhile, so the page does not scroll when the
+  // field is at its end
   const field = textarea.parentElement!
+  const { height } = textarea.style
   field.style.minHeight = `${field.offsetHeight}px`
   textarea.style.height = 'auto'
 
@@ -150,19 +137,60 @@ const fit = () => {
     style.boxSizing === 'border-box'
       ? textarea.offsetHeight - textarea.clientHeight
       : -(parseFloat(style.paddingTop) + parseFloat(style.paddingBottom))
-  textarea.style.height = `${textarea.scrollHeight + (extra || 0)}px`
+  const content = textarea.scrollHeight + (extra || 0)
+
+  textarea.style.height = height
   field.style.minHeight = ''
+  return content
+}
+
+// readonly: focused by a click or a tap rather than the keyboard. Browsers match
+// :focus-visible on any focus of a text field, so CSS alone cannot keep the
+// focus ring for keyboard users only.
+const pointerFocus = ref(false)
+const onPointerDown = (event: Event) => {
+  pointerFocus.value = (event.target as HTMLTextAreaElement).readOnly
+  // The press may be on the resize handle, and measure the new height once it
+  // is let go. Measuring during the press would cancel the browser's drag.
+  if (canResize.value) {
+    window.addEventListener('pointerup', fit, { once: true })
+  }
+}
+
+// autoResize: sets the height to the height of the text. In script rather than
+// with `field-sizing: content`, which not every supported browser has, and so
+// that it works without the design layer. A max-height still applies: the field
+// scrolls beyond it.
+// resizeable: the handle could drag the textarea down to a sliver, so the text
+// is its minimum height, or the height it has when the text already scrolls.
+const fit = () => {
+  const textarea = control.value
+  if (!textarea || (!props.autoResize && !canResize.value)) return
+  // Not on screen, so there is nothing to measure yet
+  if (!textarea.scrollHeight) return
+
+  if (props.autoResize) {
+    textarea.style.height = `${contentHeight(textarea)}px`
+    return
+  }
+
+  // Read with the earlier minimum still on: the handle can leave a smaller
+  // height behind it
+  const shown = textarea.offsetHeight
+  textarea.style.minHeight = ''
+  textarea.style.minHeight = `${Math.min(contentHeight(textarea), shown)}px`
 }
 
 // A value set by the site, and props that change the height
 watch([model, () => attrs.rows, () => props.variant], fit, { flush: 'post' })
 
 watch(
-  () => props.autoResize,
-  autoResize => {
-    if (autoResize) return fit()
-
+  [() => props.autoResize, () => props.resizeable],
+  () => {
+    // A height or a minimum set before would hold the field back
     control.value?.style.removeProperty('height')
+    control.value?.style.removeProperty('min-height')
+    fit()
   },
   { flush: 'post' },
 )
