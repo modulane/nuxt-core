@@ -15,7 +15,8 @@ layers/design/app/assets/scss/
 ├── base/
 │   ├── _root.scss         Design tokens shared by every colour scheme, on :root
 │   ├── _reset.scss        Browser style reset
-│   └── _typography.scss   Page colours, text, headings, links, code
+│   ├── _typography.scss   Page colours, text, headings, links, code
+│   └── _build.scss        The page building itself, in the utilities layer
 ├── schemes/               Colour and shadow tokens of each colour scheme
 │   ├── _dark.scss         Dark, the default
 │   └── _light.scss        Light, with data-color-scheme="light"
@@ -43,6 +44,8 @@ layers/design/app/assets/scss/
 │   ├── _spinner.scss      .nc-spinner
 │   ├── _switch.scss       .nc-switch, and its field
 │   └── _textarea.scss     .nc-textarea
+├── patterns/
+│   └── _patterns.scss     .nc-eyebrow, .nc-page-title and other page patterns
 └── utilities/
     └── _utilities.scss    .nc-flow, .nc-visually-hidden
 ```
