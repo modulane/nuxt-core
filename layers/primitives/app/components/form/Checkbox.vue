@@ -65,12 +65,16 @@ const model = defineModel<boolean>({ default: false })
 
 const input = useTemplateRef('input')
 
-// A click makes the browser drop the indeterminate state on its own: put back
-// what the parent says once it has had the chance to change it
+// A click makes the browser tick the box and drop the indeterminate state on
+// its own: put back what the parent says once it has had the chance to change
+// it. A parent that keeps the value, such as one that clears a partly selected
+// list, would otherwise leave the box ticked
 const onChange = async () => {
   emit('update:indeterminate', false)
   await nextTick()
-  if (input.value) input.value.indeterminate = props.indeterminate
+  if (!input.value) return
+  input.value.checked = model.value
+  input.value.indeterminate = props.indeterminate
 }
 
 const attrs = useAttrs()

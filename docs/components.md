@@ -674,12 +674,12 @@ A yes-or-no choice that is sent with a form, such as accepting terms, or one cho
   I accept the <BaseLink to="/terms">terms</BaseLink>
 </FormCheckbox>
 
-<!-- "Select all", partly checked while only some are -->
+<!-- "Select all", partly checked while only some are: a click then clears them -->
 <FormCheckbox
   :model-value="allSelected"
   :indeterminate="someSelected && !allSelected"
-  label="All toppings"
-  @update:model-value="selectAll"
+  :label="someSelected ? 'Unselect all' : 'All toppings'"
+  @update:model-value="toggleAll"
 />
 ```
 

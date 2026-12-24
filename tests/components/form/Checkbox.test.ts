@@ -110,6 +110,27 @@ describe('FormCheckbox', () => {
     expect(wrapper.emitted('update:indeterminate')).toEqual([[false]])
   })
 
+  // Such as a "select all" box that clears a partly selected list
+  it('unticks itself when the parent keeps it unchecked after a click', async () => {
+    const wrapper = await mountSuspended(FormCheckbox, {
+      // The parent listens, and keeps false
+      props: {
+        modelValue: false,
+        indeterminate: true,
+        'onUpdate:modelValue': () => {},
+      },
+    })
+    const input = wrapper.get('input')
+
+    // As a browser does on a click, before the change event
+    input.element.checked = true
+    await input.trigger('change')
+    await wrapper.setProps({ indeterminate: false })
+    await nextTick()
+
+    expect(input.element.checked).toBe(false)
+  })
+
   it('leaves the indeterminate state with v-model:indeterminate', async () => {
     const wrapper = await mountSuspended(FormCheckbox, {
       props: {

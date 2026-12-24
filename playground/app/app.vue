@@ -967,9 +967,9 @@
             <legend>Toppings</legend>
             <FormCheckbox
               :model-value="allToppings"
-              :indeterminate="!allToppings && toppings.some(t => t.checked)"
-              label="All toppings"
-              @update:model-value="selectToppings"
+              :indeterminate="someToppings && !allToppings"
+              :label="someToppings ? 'Unselect all' : 'All toppings'"
+              @update:model-value="toggleToppings"
             />
             <FormCheckbox
               v-for="topping in toppings"
@@ -1631,14 +1631,17 @@ const toppings = ref([
   { name: 'Olives', checked: false },
 ])
 const allToppings = computed(() => toppings.value.every(t => t.checked))
-const selectToppings = (checked: boolean) => {
+const someToppings = computed(() => toppings.value.some(t => t.checked))
+// Ticks every topping when none is, and clears them otherwise
+const toggleToppings = () => {
+  const checked = !someToppings.value
   for (const topping of toppings.value) topping.checked = checked
 }
 const terms = ref(false)
 const checkboxSnippet = `<FormCheckbox v-model="accepted" name="terms" label="I accept the terms" required />
 
-<!-- Partly checked while only some are selected -->
-<FormCheckbox :model-value="all" :indeterminate="some && !all" label="All" @update:model-value="selectAll" />`
+<!-- Partly checked while only some are selected; a click then clears them -->
+<FormCheckbox :model-value="all" :indeterminate="some && !all" :label="some ? 'Unselect all' : 'Select all'" @update:model-value="toggleAll" />`
 
 const textareas = reactive({
   auto: '',
