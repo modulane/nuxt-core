@@ -237,11 +237,13 @@ No events.
 
 **Hooks:** the root element has the class `nc-card`, and `data-linked` with `to`. Its parts are `nc-card__header`, `nc-card__media`, `nc-card__body` and `nc-card__footer`, each only when its slot is used, and `nc-card__link`, the [`BaseLink`](#baselink) around the header of a linked card.
 
+The design system stands a card on the page with a shadow, raises a linked one under the pointer, and lights its border where a mouse or a trackpad points: a small client plugin gives the card `--pointer-x` and `--pointer-y`, from 0 to 1 across it. Forced colours drop the glow.
+
 **Accessibility:** the header comes before the media in the markup, so screen readers meet the title first; the design system shows the media on top. The card renders no heading itself: put the heading level that fits the page in the header slot. A linked card's link is its header, so its accessible name is the title, not the whole card; the design system stretches it over the card. A linked card holds no other link or button, except in the footer.
 
 ## BaseBadge
 
-A short label beside other content, such as "New", "Draft" or "3 unread", neutral or in a [status colour](styling.md#status-colours). It is not interactive.
+A short label beside other content, such as "New", "Draft" or "3 unread", neutral or in a [status colour](styling.md#status-colours). It is not interactive. The design system shows a neutral one as a tag on `--color-chip`, and a status as a pill, both in the mono font.
 
 ```vue
 <BaseBadge status="success">In stock</BaseBadge>

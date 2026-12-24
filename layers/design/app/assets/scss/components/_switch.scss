@@ -30,6 +30,7 @@
     border: var(--border-width-thin) solid var(--color-border-strong);
     border-radius: var(--radius-full);
     background: var(--color-surface);
+    box-shadow: var(--shadow-well);
 
     @include transition(background-color border-color);
   }
