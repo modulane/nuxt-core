@@ -1186,6 +1186,96 @@
 
         <pre class="usage"><code>{{ selectSnippet }}</code></pre>
 
+        <h3 class="subheading">Contact form, with validation</h3>
+        <p class="muted">
+          Every form component with useFormValidation(). Leave a field with a
+          mistake in it: it says what is wrong, and follows as you correct it.
+          Send the form empty: every field does, and the first one gets the
+          focus. The server checks again; the one of this demo refuses
+          <code>taken@example.com</code>.
+        </p>
+        <form ref="contactForm" @submit.prevent="sendMessage">
+          <BaseStack :gap="4">
+            <p>Every field is required, unless it says optional.</p>
+            <BaseGrid :columns="{ md: 2 }" :gap="4">
+              <FormInput
+                v-model="message.name"
+                name="name"
+                label="Name"
+                autocomplete="name"
+                :error="errors.name"
+                required
+              />
+              <FormInput
+                v-model="message.email"
+                type="email"
+                name="email"
+                label="Email"
+                autocomplete="email"
+                hint="We only use it to answer you"
+                :error="errors.email"
+                required
+              />
+              <FormInput
+                v-model="message.phone"
+                type="tel"
+                name="phone"
+                label="Phone, optional"
+                autocomplete="tel"
+                :error="errors.phone"
+              />
+              <FormSelect
+                v-model="message.subject"
+                name="subject"
+                label="Subject"
+                placeholder="Choose a subject"
+                :options="subjects"
+                :error="errors.subject"
+                required
+              />
+            </BaseGrid>
+            <FormRadioGroup
+              v-model="message.reply"
+              name="reply"
+              label="Answer me by"
+              :options="contacts"
+              :error="errors.reply"
+              required
+            />
+            <FormTextarea
+              v-model="message.text"
+              name="text"
+              label="Message"
+              rows="5"
+              minlength="10"
+              hint="At least 10 characters"
+              :error="errors.text"
+              auto-resize
+              required
+            />
+            <FormCheckbox
+              v-model="message.privacy"
+              name="privacy"
+              label="I agree that my details are kept to answer me"
+              :error="errors.privacy"
+              required
+            />
+            <FormSwitch v-model="message.newsletter" name="newsletter"
+              >Send me the newsletter too, optional</FormSwitch
+            >
+            <div>
+              <BaseButton type="submit" :loading="sending"
+                >Send the message</BaseButton
+              >
+            </div>
+            <BaseAlert v-if="messageSent" status="success" announce>
+              Thank you, your message was sent.
+            </BaseAlert>
+          </BaseStack>
+        </form>
+
+        <pre class="usage"><code>{{ validationSnippet }}</code></pre>
+
         <h3 class="subheading">Inventory</h3>
         <table class="table">
           <thead>
@@ -1627,6 +1717,73 @@ const selectSnippet = `<FormSelect
   ]"
   required
 />`
+
+const emptyMessage = () => ({
+  name: '',
+  email: '',
+  phone: '',
+  subject: '',
+  reply: '',
+  text: '',
+  privacy: false,
+  newsletter: false,
+})
+const message = reactive(emptyMessage())
+const sending = ref(false)
+const messageSent = ref(false)
+const { errors, setErrors } = useFormValidation(
+  useTemplateRef<HTMLFormElement>('contactForm'),
+  {
+    messages: {
+      name: 'Enter your name',
+      email: {
+        valueMissing: 'Enter your email address',
+        typeMismatch: 'Enter an email address, such as name@example.com',
+      },
+      subject: 'Choose a subject',
+      reply: 'Choose how we should answer you',
+      text: {
+        valueMissing: 'Enter your message',
+        tooShort: 'Write a message of at least 10 characters',
+      },
+      privacy: 'Agree that we keep your details, so we can answer you',
+    },
+  },
+)
+// Only runs once every field is valid
+const sendMessage = async () => {
+  messageSent.value = false
+  sending.value = true
+  // Stands for the site's request to its server
+  await new Promise(resolve => setTimeout(resolve, 600))
+  sending.value = false
+
+  if (message.email === 'taken@example.com') {
+    setErrors({ email: 'This address is refused: enter another email address' })
+    return
+  }
+  messageSent.value = true
+  Object.assign(message, emptyMessage())
+}
+const validationSnippet = `<form ref="form" @submit.prevent="send">
+  <FormInput v-model="email" type="email" name="email" label="Email" :error="errors.email" required />
+  <BaseButton type="submit">Send</BaseButton>
+</form>
+
+const { errors, setErrors } = useFormValidation(useTemplateRef('form'), {
+  messages: {
+    email: {
+      valueMissing: 'Enter your email address',
+      typeMismatch: 'Enter an email address, such as name@example.com',
+    },
+  },
+})
+
+// Only runs once every field is valid; the server can still refuse one
+const send = async () => {
+  const refused = await sendToServer(email.value)
+  if (refused) setErrors({ email: 'This address is already registered' })
+}`
 
 // Mirrors the inventory in docs/components.md
 const components = [

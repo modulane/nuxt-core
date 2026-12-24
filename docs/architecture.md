@@ -44,7 +44,7 @@ nuxt-core/
 │   │   ├── nuxt.config.ts
 │   │   └── app/
 │   │       ├── components/   Unstyled components, auto-imported
-│   │       ├── composables/  The visitor's country and sanitizing, auto-imported
+│   │       ├── composables/  Form validation, sanitizing and the visitor's country, auto-imported
 │   │       ├── data/         Countries and time zones, imported by the components
 │   │       └── layouts/      Page layouts
 │   └── design/               The design layer

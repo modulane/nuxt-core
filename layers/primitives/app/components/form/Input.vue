@@ -145,6 +145,7 @@
           :type="nativeType"
           :inputmode="props.type === 'number' ? 'numeric' : undefined"
           :name="isPhone ? undefined : props.name"
+          :data-name="isPhone ? props.name : undefined"
           :minlength="props.minlength"
           :maxlength="props.maxlength"
           :pattern="props.pattern"

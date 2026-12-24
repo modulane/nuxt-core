@@ -38,7 +38,7 @@ Nuxt Core
 
 ## Status
 
-Nuxt Core is in early development, before 1.0.0. The project foundation, styling foundation, layout system and core UI components are done; forms come next. The [roadmap](ROADMAP.md) shows every phase and what is done.
+Nuxt Core is in early development, before 1.0.0. The project foundation, styling foundation, layout system, core UI components and forms are done; interactive components come next. The [roadmap](ROADMAP.md) shows every phase and what is done.
 
 ## Technology
 

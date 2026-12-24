@@ -7,6 +7,7 @@ Every composable, and how to document a new one. Composables are auto-imported: 
 | Composable            | File                                                     | Status | Purpose                                                        |
 | --------------------- | -------------------------------------------------------- | ------ | -------------------------------------------------------------- |
 | `useBreakpoints()`    | `layers/design/app/composables/useBreakpoints.ts`        | Ready  | Reactive access to the [breakpoints](styling.md#breakpoints)   |
+| `useFormValidation()` | `layers/primitives/app/composables/useFormValidation.ts` | Ready  | Show and announce what is wrong in a form                      |
 | `useSanitize()`       | `layers/primitives/app/composables/useSanitize.ts`       | Ready  | Clean text, URLs and payloads from outside                     |
 | `useTheme()`          | `layers/design/app/composables/useTheme.ts`              | Ready  | Read and switch the [colour scheme](styling.md#colour-schemes) |
 | `useVisitorCountry()` | `layers/primitives/app/composables/useVisitorCountry.ts` | Ready  | The country the visitor is in                                  |
@@ -40,6 +41,96 @@ No options.
 Every caller shares one state, and the page listens to one media query per breakpoint, whatever the number of callers.
 
 **SSR:** runs on the server, which cannot know the window's width: there, and in the browser until hydration is over, it reports the smallest screen (`active` is `undefined`, `isBelow('sm')` is true), as mobile-first CSS does. The browser then updates it to the real width, so content that depends on it changes once the page has loaded. That is why CSS is the better tool for what is visible on the first paint.
+
+## useFormValidation
+
+Validates a form with the browser's own checks (`required`, `type="email"`, `minlength`, `pattern`…) and shows what is wrong in the fields, in the site's words, where screen readers read it out. Without it, the browser shows one bubble at a time, in the browser's language. Use it for any form built from the [form components](components.md#formfield).
+
+```vue
+<template>
+  <form ref="form" @submit.prevent="send">
+    <FormInput
+      v-model="email"
+      type="email"
+      name="email"
+      label="Email"
+      :error="errors.email"
+      required
+    />
+    <FormCheckbox
+      v-model="terms"
+      name="terms"
+      label="I accept the terms"
+      :error="errors.terms"
+      required
+    />
+    <BaseButton type="submit">Sign up</BaseButton>
+  </form>
+</template>
+
+<script setup lang="ts">
+const email = ref('')
+const terms = ref(false)
+
+const { errors, setErrors } = useFormValidation(useTemplateRef('form'), {
+  messages: {
+    email: {
+      valueMissing: 'Enter your email address',
+      typeMismatch: 'Enter an email address, such as name@example.com',
+    },
+    terms: 'Accept the terms to sign up',
+  },
+})
+
+// Only runs once every field is valid
+const send = async () => {
+  const { taken } = await $fetch('/api/sign-up', {
+    method: 'POST',
+    body: { email: email.value },
+  })
+  if (taken) setErrors({ email: 'This address already has an account' })
+}
+</script>
+```
+
+> [!IMPORTANT]
+> The server must validate too, always. These checks help the visitor; they protect nothing, since anyone can send a request without this form. When the form is sent, check every value again in the server route, and show what it refuses with `setErrors`.
+
+Two things link a field to its error: its `name`, which must be unique in the form, and `:error="errors.<name>"`. In development, the console warns about an invalid field that does not show its error.
+
+The first argument is the template ref of the `<form>`. The second holds the options:
+
+| Option     | Type                             | Default                | Description                                                                                                                 |
+| ---------- | -------------------------------- | ---------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `messages` | `MaybeRefOrGetter<FormMessages>` | The browser's messages | By field name: one message for whatever is wrong, or one for each rule. Pass a getter for messages that follow the language |
+
+The rules are those of the browser's [`ValidityState`](https://developer.mozilla.org/docs/Web/API/ValidityState): `valueMissing` (`required`), `typeMismatch` (`email`, `url`), `patternMismatch`, `tooShort`, `tooLong`, `rangeUnderflow`, `rangeOverflow`, `stepMismatch`, `badInput` and `customError`. A rule without a message shows the browser's own, in the browser's language, so a site in one language gives a message for every rule its fields use. `customError` is what a script sets with `setCustomValidity()`: [`<FormInput>`](components.md#forminput) does for a password that does not match, a website and a phone number, with its own message props, which are used unless `messages` has one.
+
+| Returns       | Type                                                             | Description                                                                             |
+| ------------- | ---------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `errors`      | `ComputedRef<Record<string, string \| undefined>>`               | The message of each invalid field, by name; pass it as the field's `error`              |
+| `setErrors`   | `(errors: Record<string, string \| undefined>) => Promise<void>` | Shows the errors the server found, in place of its previous ones, and focuses the first |
+| `clearErrors` | `() => void`                                                     | Removes every error                                                                     |
+
+When errors come and go:
+
+- **An error appears as the visitor leaves a field they edited**, or at once for a choice (a select, a checkbox, a radio button). From then on it follows every key: it goes as soon as the field is valid, comes back if it is wrong again, and changes when something else is wrong. While the visitor first fills a field in, nothing shows: a half-typed email address is not a mistake yet.
+- **Sending the form checks every field**, also those never touched. If one is invalid, the browser refuses the form and the `submit` handler does not run. Every invalid field shows its message, and the first one gets the focus, scrolled to the middle of the window so that a sticky header does not hide it.
+- **One field can fix or break another**, as with a password and its confirmation: every field checked so far is checked again at each change.
+- **A server error does not block the form**, since only the server can tell whether it is fixed. It goes when the visitor changes the field, or sends the form again. `setErrors` takes any name: show one that belongs to no field, `errors.form` for example, in a [`<BaseAlert announce>`](components.md#basealert).
+- **`form.checkValidity()`** and `form.requestSubmit()` show the errors too, for a step of a longer form for example.
+
+What to know:
+
+- **Do not put `novalidate` on the form.** It turns the browser's checks off, and this relies on them.
+- **For a rule of your own**, use `pattern`, or call `setCustomValidity()` on the control: the message you give it is shown like the others.
+- **To empty a form after it is sent**, set the values back yourself. A `<button type="reset">` empties the fields and removes the errors, but the browser does not tell `v-model`, which keeps the old values.
+- **A [`<FormSwitch>`](components.md#formswitch) is never invalid**: it is a button, which browsers do not check. It can show a server error, which stays until the form is sent again. For something the visitor must accept, use a [`<FormCheckbox>`](components.md#formcheckbox).
+- **A control of your own** works like the others, inside a [`<FormField>`](components.md#formfield) and with a `name`. One that sends its value through a hidden input puts the name in `data-name` on the control the visitor uses.
+
+**Accessibility:** the error is text, linked to its control and read out as it appears, as [`FormField`](components.md#formfield) explains. It is read without the name of the field, so each message must make sense alone: "Enter your email address", not "Required". Moving the focus to the first error takes keyboard and screen reader users to what they have to fix. Say in the form which fields are required, or which are optional: the components do not show it.
+
+**SSR:** `errors` is empty on the server. Until the page is hydrated, or without JavaScript, the browser shows its own bubbles instead, and still refuses an invalid form.
 
 ## useSanitize
 

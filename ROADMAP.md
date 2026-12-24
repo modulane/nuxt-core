@@ -17,23 +17,23 @@ The roadmap is a direction, not a schedule: phases may be added, removed or reor
 
 ## Overview
 
-| Phase                                                                 | Status     | Highlights                                      |
-| --------------------------------------------------------------------- | ---------- | ----------------------------------------------- |
-| [1. Project Foundation](#phase-1--project-foundation)                 | ✅ Done    | Layers, TypeScript, SCSS, tests, workflow, docs |
-| [2. Styling Foundation](#phase-2--styling-foundation)                 | ✅ Done    | Tokens, base styles, Sass helpers, browsers     |
-| [3. Layout System](#phase-3--layout-system)                           | ✅ Done    | Container, grid, spacing, breakpoints, layouts  |
-| [4. Core UI Components](#phase-4--core-ui-components)                 | ✅ Done    | Buttons, links, cards, badges, icons            |
-| [5. Forms](#phase-5--forms)                                           | ⬜ Planned | Inputs, selects, checkboxes, validation         |
-| [6. Interactive Components](#phase-6--interactive-components)         | ⬜ Planned | Modals, menus, tooltips, tabs, notifications    |
-| [7. Navigation](#phase-7--navigation)                                 | ⬜ Planned | Header, menus, footer, breadcrumbs              |
-| [8. Documentation & Showcase](#phase-8--documentation--showcase)      | ⬜ Planned | A live gallery of every component               |
-| [9. Testing](#phase-9--testing)                                       | ⬜ Planned | Component tests for everything reused           |
-| [10. Themes](#phase-10--themes)                                       | ⬜ Planned | Swappable visual identities                     |
-| [11. Website Sections](#phase-11--website-sections)                   | ⬜ Planned | Heroes, features, testimonials, pricing         |
-| [12. Reusable Website Features](#phase-12--reusable-website-features) | ⬜ Planned | SEO, contact forms, analytics, consent          |
-| [13. Website Templates](#phase-13--website-templates)                 | ⬜ Planned | Complete starting points per type of site       |
-| [14. Project Generator](#phase-14--project-generator)                 | ⬜ Planned | A new site from a few choices                   |
-| [15. Public Release](#phase-15--public-release)                       | ⬜ Planned | Public repo, npm, 1.0.0, documentation site     |
+| Phase                                                                 | Status                         | Highlights                                      |
+| --------------------------------------------------------------------- | ------------------------------ | ----------------------------------------------- |
+| [1. Project Foundation](#phase-1--project-foundation)                 | ✅ Done                        | Layers, TypeScript, SCSS, tests, workflow, docs |
+| [2. Styling Foundation](#phase-2--styling-foundation)                 | ✅ Done                        | Tokens, base styles, Sass helpers, browsers     |
+| [3. Layout System](#phase-3--layout-system)                           | ✅ Done                        | Container, grid, spacing, breakpoints, layouts  |
+| [4. Core UI Components](#phase-4--core-ui-components)                 | ✅ Done                        | Buttons, links, cards, badges, icons            |
+| [5. Forms](#phase-5--forms-released-in-0100)                          | ✅ Done _(released in 0.10.0)_ | Inputs, selects, checkboxes, validation         |
+| [6. Interactive Components](#phase-6--interactive-components)         | ⬜ Planned                     | Modals, menus, tooltips, tabs, notifications    |
+| [7. Navigation](#phase-7--navigation)                                 | ⬜ Planned                     | Header, menus, footer, breadcrumbs              |
+| [8. Documentation & Showcase](#phase-8--documentation--showcase)      | ⬜ Planned                     | A live gallery of every component               |
+| [9. Testing](#phase-9--testing)                                       | ⬜ Planned                     | Component tests for everything reused           |
+| [10. Themes](#phase-10--themes)                                       | ⬜ Planned                     | Swappable visual identities                     |
+| [11. Website Sections](#phase-11--website-sections)                   | ⬜ Planned                     | Heroes, features, testimonials, pricing         |
+| [12. Reusable Website Features](#phase-12--reusable-website-features) | ⬜ Planned                     | SEO, contact forms, analytics, consent          |
+| [13. Website Templates](#phase-13--website-templates)                 | ⬜ Planned                     | Complete starting points per type of site       |
+| [14. Project Generator](#phase-14--project-generator)                 | ⬜ Planned                     | A new site from a few choices                   |
+| [15. Public Release](#phase-15--public-release)                       | ⬜ Planned                     | Public repo, npm, 1.0.0, documentation site     |
 
 A phase is **done** when every item is ticked and its "Done when" condition holds. Work on a later phase can start early when it unblocks something.
 
@@ -140,7 +140,7 @@ Page
 
 ---
 
-## Phase 5 — Forms
+## Phase 5 — Forms _(released in 0.10.0)_
 
 **Goal:** common forms that are quick to build and accessible.
 
@@ -152,7 +152,7 @@ Page
 - [x] Radio button ([components](docs/components.md#formradiogroup))
 - [x] Switch ([components](docs/components.md#formswitch))
 - [x] Form field: label, hint and error message around any control ([components](docs/components.md#formfield))
-- [ ] Validation
+- [x] Validation: `useFormValidation()`, the browser's own checks shown and read out in the fields, with the site's messages and the server's errors ([composables](docs/composables.md#useformvalidation))
 
 **Done when:** a contact form can be built from these components, works with the keyboard and announces errors to screen readers.
 
