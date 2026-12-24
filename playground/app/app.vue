@@ -540,6 +540,7 @@
           <BaseCluster :gap="2">
             <BaseButton>Primary</BaseButton>
             <BaseButton variant="secondary">Secondary</BaseButton>
+            <BaseButton variant="outline">Outline</BaseButton>
             <BaseButton disabled>Disabled</BaseButton>
             <BaseButton :loading="loading" @click="clicks++">
               Clicked {{ clicks }} times

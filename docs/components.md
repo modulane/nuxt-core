@@ -154,12 +154,12 @@ A `<button>` that triggers an action: submit a form, open a menu, save. To go to
 </BaseButton>
 ```
 
-| Prop      | Type                              | Default     | Description                                                     |
-| --------- | --------------------------------- | ----------- | --------------------------------------------------------------- |
-| `type`    | `'button' \| 'submit' \| 'reset'` | `'button'`  | The button's type; `button`, so it never submits by accident    |
-| `variant` | `'primary' \| 'secondary'`        | `'primary'` | The visual style                                                |
-| `size`    | `'sm' \| 'md' \| 'lg'`            | `'md'`      | The size                                                        |
-| `loading` | `boolean`                         | `false`     | Blocks clicks and shows a spinner, while the button keeps focus |
+| Prop      | Type                                    | Default     | Description                                                                     |
+| --------- | --------------------------------------- | ----------- | ------------------------------------------------------------------------------- |
+| `type`    | `'button' \| 'submit' \| 'reset'`       | `'button'`  | The button's type; `button`, so it never submits by accident                    |
+| `variant` | `'primary' \| 'secondary' \| 'outline'` | `'primary'` | `primary`: the accent fill; `secondary`: a surface; `outline`: an accent border |
+| `size`    | `'sm' \| 'md' \| 'lg'`                  | `'md'`      | The size                                                                        |
+| `loading` | `boolean`                               | `false`     | Blocks clicks and shows a spinner, while the button keeps focus                 |
 
 | Event   | Payload      | When                                  |
 | ------- | ------------ | ------------------------------------- |
@@ -171,7 +171,7 @@ A `<button>` that triggers an action: submit a form, open a menu, save. To go to
 | `start`   | An icon before the label |
 | `end`     | An icon after the label  |
 
-**Hooks:** the root `<button>` has the class `nc-button`, `data-variant` (`primary`, `secondary`), `data-size` (`sm`, `md`, `lg`) and `data-loading` while loading. Its parts are `nc-button__label`, `nc-button__start`, `nc-button__end` and `nc-button__spinner`. `disabled` falls through to the button.
+**Hooks:** the root `<button>` has the class `nc-button`, `data-variant` (`primary`, `secondary`, `outline`), `data-size` (`sm`, `md`, `lg`) and `data-loading` while loading. Its parts are `nc-button__label`, `nc-button__start`, `nc-button__end` and `nc-button__spinner`. `disabled` falls through to the button.
 
 **Accessibility:** a real `<button>`, so Tab focuses it and Enter or Space activates it. Its accessible name is the label; a button with only an icon needs an `aria-label`. While loading it has `aria-disabled="true"` rather than `disabled`, so it keeps keyboard focus, and its decorative spinner leaves the name unchanged.
 

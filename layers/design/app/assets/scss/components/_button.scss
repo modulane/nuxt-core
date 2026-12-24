@@ -5,49 +5,88 @@
 .nc-button {
   position: relative;
   display: inline-flex;
-  gap: var(--space-2);
+  gap: 0.625rem;
   align-items: center;
   justify-content: center;
   // Transparent rather than none: forced colours draw it, so the button keeps
   // its outline there
   border: var(--border-width-thin) solid transparent;
   border-radius: var(--radius-md);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-tight);
   text-align: center;
   cursor: pointer;
 
-  @include transition(background-color border-color color);
+  @include transition(background-color border-color color box-shadow);
 
   &[data-size='sm'] {
+    min-block-size: 2.25rem;
     padding: var(--space-1) var(--space-3);
     font-size: var(--font-size-sm);
   }
 
   &[data-size='md'] {
-    padding: var(--space-2) var(--space-4);
-    font-size: var(--font-size-md);
+    min-block-size: var(--control-height);
+    padding: var(--space-2) 1.375rem;
+    font-size: var(--control-font-size);
   }
 
   &[data-size='lg'] {
-    padding: var(--space-3) var(--space-6);
+    min-block-size: 3.5rem;
+    padding: var(--space-3) var(--space-8);
     font-size: var(--font-size-lg);
   }
 
-  @each $variant in primary, secondary {
-    &[data-variant='#{$variant}'] {
-      background: var(--color-#{$variant});
-      color: var(--color-#{$variant}-contrast);
+  // The accent fill casts its own colour
+  &[data-variant='primary'] {
+    background: var(--color-primary);
+    color: var(--color-primary-contrast);
+    box-shadow: var(--shadow-accent);
+  }
+
+  &[data-variant='primary']:not(:disabled, [aria-disabled='true']) {
+    @include hover {
+      background: var(--color-primary-hover);
+      box-shadow: var(--shadow-accent-raised);
     }
 
-    &[data-variant='#{$variant}']:not(:disabled, [aria-disabled='true']) {
-      @include hover {
-        background: var(--color-#{$variant}-hover);
-      }
+    &:active {
+      background: var(--color-primary-active);
+    }
+  }
 
-      &:active {
-        background: var(--color-#{$variant}-active);
-      }
+  // A surface, a little above the page
+  &[data-variant='secondary'] {
+    border-color: var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-heading);
+    box-shadow: var(--shadow-control);
+  }
+
+  &[data-variant='secondary']:not(:disabled, [aria-disabled='true']) {
+    @include hover {
+      border-color: var(--color-border-strong);
+      box-shadow: var(--shadow-card);
+    }
+
+    &:active {
+      background: var(--color-background);
+    }
+  }
+
+  &[data-variant='outline'] {
+    border-color: var(--color-primary);
+    background: transparent;
+    color: var(--color-primary);
+  }
+
+  &[data-variant='outline']:not(:disabled, [aria-disabled='true']) {
+    @include hover {
+      background: translucent(var(--color-primary), 12%);
+    }
+
+    &:active {
+      background: translucent(var(--color-primary), 20%);
     }
   }
 
