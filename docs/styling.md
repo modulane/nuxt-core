@@ -39,6 +39,7 @@ layers/design/app/assets/scss/
 │   ├── _input.scss        .nc-input; the flag font of its country picker
 │   ├── _link.scss         .nc-link
 │   ├── _radio-group.scss  .nc-radio-group
+│   ├── _select.scss       .nc-select
 │   ├── _spinner.scss      .nc-spinner
 │   └── _switch.scss       .nc-switch, and its field
 └── utilities/
@@ -429,6 +430,7 @@ In [forced colours](https://developer.mozilla.org/docs/Web/CSS/@media/forced-col
 | `mark`            | The system's `Mark` and `MarkText`                                                                          |
 | `.nc-button`      | Its transparent border outlines it; `GrayText` when disabled                                                |
 | `.nc-input`       | Its border outlines the field; `GrayText` when disabled                                                     |
+| `.nc-select`      | Its border outlines it, and draws its chevron; `GrayText` when disabled                                     |
 | `.nc-badge`       | Its transparent border outlines it                                                                          |
 | `.nc-alert`       | The tint goes; its thick start border still marks it                                                        |
 

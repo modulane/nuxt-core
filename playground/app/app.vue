@@ -1074,6 +1074,64 @@
 
         <pre class="usage"><code>{{ radioSnippet }}</code></pre>
 
+        <h3 class="subheading">Selects</h3>
+        <p class="muted">
+          A native select: a phone opens its own picker. Sending the form
+          without a subject is blocked by the browser; the budget is optional,
+          and its empty choice undoes it.
+        </p>
+        <form @submit.prevent="selects.sent = true">
+          <BaseGrid :columns="{ md: 2 }" :gap="4">
+            <FormSelect
+              v-model="selects.subject"
+              name="select-subject"
+              label="Subject, required"
+              placeholder="Choose a subject"
+              :options="subjects"
+              required
+            />
+            <FormSelect
+              v-model="selects.budget"
+              name="select-budget"
+              label="Budget, numbers"
+              placeholder="No budget yet"
+              hint="Without VAT"
+              :options="budgets"
+            />
+            <FormSelect
+              v-model="selects.contact"
+              name="select-contact"
+              label="Already chosen, ring focus"
+              focus-style="ring"
+              :options="contacts"
+            />
+            <FormSelect
+              name="select-disabled"
+              label="Disabled"
+              placeholder="Choose a subject"
+              :options="subjects"
+              disabled
+            />
+            <FormSelect
+              v-model="selects.invalid"
+              name="select-invalid"
+              label="Invalid"
+              placeholder="Choose a subject"
+              :options="subjects"
+              error="Choose what your message is about"
+            />
+          </BaseGrid>
+          <p class="muted">
+            Subject: <code>{{ JSON.stringify(selects.subject) }}</code> ·
+            Budget:
+            <code>{{ JSON.stringify(selects.budget) }}</code>
+          </p>
+          <BaseButton type="submit">Send</BaseButton>
+          <span v-if="selects.sent" class="muted"> Valid: sent.</span>
+        </form>
+
+        <pre class="usage"><code>{{ selectSnippet }}</code></pre>
+
         <h3 class="subheading">Inventory</h3>
         <table class="table">
           <thead>
@@ -1470,6 +1528,40 @@ const radioSnippet = `<FormRadioGroup
   required
 />`
 
+const subjects = [
+  { value: 'quote', label: 'A quote' },
+  { value: 'support', label: 'Help with a project' },
+  { value: 'job', label: 'A job (no openings now)', disabled: true },
+  { value: 'other', label: 'Something else' },
+]
+const budgets = [
+  { value: 5000, label: 'Up to €5,000' },
+  { value: 20000, label: '€5,000 to €20,000' },
+  { value: 50000, label: 'More than €20,000' },
+]
+const contacts = [
+  { value: 'email', label: 'By email' },
+  { value: 'phone', label: 'By phone' },
+]
+const selects = reactive({
+  subject: '',
+  budget: null as number | null,
+  contact: 'phone',
+  invalid: '',
+  sent: false,
+})
+const selectSnippet = `<FormSelect
+  v-model="subject"
+  name="subject"
+  label="Subject"
+  placeholder="Choose a subject"
+  :options="[
+    { value: 'quote', label: 'A quote' },
+    { value: 'job', label: 'A job (no openings now)', disabled: true },
+  ]"
+  required
+/>`
+
 // Mirrors the inventory in docs/components.md
 const components = [
   { name: 'BaseContainer', status: 'ready', phase: 3 },
@@ -1490,6 +1582,7 @@ const components = [
   { name: 'FormInput', status: 'ready', phase: 5 },
   { name: 'FormTextarea', status: 'stub', phase: 5 },
   { name: 'FormCheckbox', status: 'ready', phase: 5 },
+  { name: 'FormSelect', status: 'ready', phase: 5 },
   { name: 'FormSwitch', status: 'ready', phase: 5 },
   { name: 'FormRadioGroup', status: 'ready', phase: 5 },
   { name: 'NavigationAppHeader', status: 'stub', phase: 7 },

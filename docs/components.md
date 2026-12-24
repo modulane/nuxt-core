@@ -28,6 +28,7 @@ Nuxt registers components with their folder as a prefix, so the name to use in t
 | `<FormInput>`           | `layers/primitives/app/components/form/Input.vue`           | Ready  | A labelled single-line field     |
 | `<FormTextarea>`        | `layers/primitives/app/components/form/Textarea.vue`        | Stub   | Multi-line text inputs (phase 5) |
 | `<FormCheckbox>`        | `layers/primitives/app/components/form/Checkbox.vue`        | Ready  | A yes-or-no choice in a form     |
+| `<FormSelect>`          | `layers/primitives/app/components/form/Select.vue`          | Ready  | One choice from a list           |
 | `<FormSwitch>`          | `layers/primitives/app/components/form/Switch.vue`          | Ready  | On/off toggle                    |
 | `<FormRadioGroup>`      | `layers/primitives/app/components/form/RadioGroup.vue`      | Ready  | One choice among a few           |
 | `<NavigationAppHeader>` | `layers/primitives/app/components/navigation/AppHeader.vue` | Stub   | Site header (roadmap phase 7)    |
@@ -705,6 +706,56 @@ Other attributes, such as `name`, `value`, `required`, `disabled` and `aria-labe
 **Hooks:** the root is a [`FormField`](#formfield), `nc-field`, with the class `nc-checkbox`; its hint and error are the field's. Its parts are `nc-checkbox__choice`, the row of the box and its label, `nc-checkbox__control`, the `<input>`, and `nc-checkbox__label`. The states are the input's own: `:checked`, `:indeterminate`, `:disabled` and, with an error, `[aria-invalid="true"]`. An indeterminate box can also match `:checked`, so style `:indeterminate` after it.
 
 **Accessibility:** a native `<input type="checkbox">`, following the [checkbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/): Tab focuses it, Space toggles it, and screen readers announce it as checked, not checked or partly checked. A click on the label toggles it too. Without a `label` or a slot, give it an `aria-label`. A link in the label is part of the accessible name, and a click on it follows the link without toggling the box. Several checkboxes on one topic go in a `<fieldset>` with a `<legend>` that names them.
+
+## FormSelect
+
+One choice from a list, in a native `<select>` with its label: phones open their own picker, and the keyboard and screen readers work as they do everywhere else.
+
+```vue
+<FormSelect
+  v-model="subject"
+  name="subject"
+  label="Subject"
+  placeholder="Choose a subject"
+  :options="[
+    { value: 'quote', label: 'A quote' },
+    { value: 'support', label: 'Help with a project' },
+    { value: 'job', label: 'A job (no openings now)', disabled: true },
+  ]"
+  :error="subjectError"
+  required
+/>
+```
+
+| Prop          | Type                              | Default    | Description                                                                                                              |
+| ------------- | --------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `modelValue`  | The type of the values, or `null` | `''`       | The value of the choice; bound with `v-model`. `''`, `null` and `undefined` mean that nothing is chosen                  |
+| `options`     | `{ value, label, disabled? }[]`   | Required   | The choices, in order. A `value` is a string, a number or a boolean; a `disabled` one is shown but cannot be chosen      |
+| `placeholder` | `string`                          | None       | The text of an empty first choice, such as "Choose a subject"                                                            |
+| `name`        | `string`                          | Required   | The name the choice is sent under in a form                                                                              |
+| `label`       | `string`                          | Required   | The visible label, and the accessible name                                                                               |
+| `hint`        | `string`                          | None       | Help that is always shown under the field, and read with it                                                              |
+| `error`       | `string`                          | None       | What is wrong with the choice: marks the select as invalid, and is read out as soon as it appears                        |
+| `id`          | `string`                          | Unique     | The select's id; a unique one is generated when it is not given                                                          |
+| `focusStyle`  | `'ring' \| 'border'`              | `'border'` | `border`: keyboard focus thickens the field's own border; `ring`: the global focus ring, as on [`FormInput`](#forminput) |
+
+| Event               | Payload                          | When                       |
+| ------------------- | -------------------------------- | -------------------------- |
+| `update:modelValue` | The value of the choice, or `''` | The visitor picks a choice |
+
+It has no slots.
+
+- **Nothing chosen:** the select never picks the first option by itself. While the value is none of the options, it shows the empty choice: the `placeholder`, or a blank one that goes away once something is chosen. The value itself is left alone, so options that load later find their choice.
+- **`required`:** the browser blocks the form while the empty choice is selected. Without `required`, the `placeholder` stays in the list for the visitor to undo their choice; `v-model` then gets `''`. An option of your own with the value `''`, such as "No preference", counts as a choice: use it instead of a `placeholder`, not with one.
+- **Values that are not strings:** `v-model` gets the option's value in its own type, so `{ value: 2, label: 'Two' }` gives the number `2`. A form that the browser sends itself carries text, as always. Values are compared as text, so `1` and `'1'` cannot be two options of one select.
+- **One choice only:** `multiple` is not supported, nor are groups of options.
+- **Beside floating labels:** there is no floating variant. A select always shows its label above the field, where the label of a filled [floating input](#forminput) is, so the two line up in one form.
+
+Other attributes, such as `required`, `disabled`, `autocomplete` (`country`, for a country) and `aria-describedby`, fall through to the `<select>`; `class` and `style` stay on the root, for the site's layout.
+
+**Hooks:** the root is a [`FormField`](#formfield), whose label, hint and error it uses, with the class `nc-select` as well, `data-focus-style` (`ring`, `border`) and `data-filled` while one of the options is chosen; its parts are `nc-select__field`, around the select, on which the design system draws the chevron, and `nc-select__control`, the `<select>`. Its states are the select's own: `:disabled` and `[aria-invalid="true"]`.
+
+**Accessibility:** a native `<select>` with a `<label>` linked by its id, so screen readers read the label as its name. The browser provides the keyboard: the arrow keys and typing the first letters move through the choices, and Space opens the list. The hint and the error are its description, as [`FormField`](#formfield) explains. The empty choice is no label: it disappears with a choice, so the question belongs in `label`.
 
 ## FormSwitch
 
