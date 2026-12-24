@@ -957,6 +957,53 @@
 
         <pre class="usage"><code>{{ inputSnippet }}</code></pre>
 
+        <h3 class="subheading">Checkbox</h3>
+        <p class="muted">
+          Click a label or press Space. "All toppings" is indeterminate while
+          only some are checked.
+        </p>
+        <BaseGrid :columns="{ md: 2 }" :gap="4">
+          <fieldset class="checkbox-group">
+            <legend>Toppings</legend>
+            <FormCheckbox
+              :model-value="allToppings"
+              :indeterminate="!allToppings && toppings.some(t => t.checked)"
+              label="All toppings"
+              @update:model-value="selectToppings"
+            />
+            <FormCheckbox
+              v-for="topping in toppings"
+              :key="topping.name"
+              v-model="topping.checked"
+              name="topping"
+              :value="topping.name"
+              :label="topping.name"
+            />
+          </fieldset>
+          <div>
+            <FormCheckbox
+              v-model="terms"
+              name="terms"
+              hint="Needed to send the form"
+              :error="fieldError('Accept the terms to continue')"
+              >I accept the <a href="#components">terms of use</a></FormCheckbox
+            >
+            <FormCheckbox label="Disabled" disabled />
+            <FormCheckbox
+              label="Disabled, checked"
+              :model-value="true"
+              disabled
+            />
+            <FormCheckbox
+              label="Disabled, indeterminate"
+              indeterminate
+              disabled
+            />
+          </div>
+        </BaseGrid>
+
+        <pre class="usage"><code>{{ checkboxSnippet }}</code></pre>
+
         <h3 class="subheading">Form fields</h3>
         <p class="muted">
           Every control takes a hint and an error. The switch shows and hides
@@ -1376,6 +1423,21 @@ const inputSnippet = `<FormInput v-model="name" name="name" label="Name" autocom
 
 <!-- A hint, and an error message screen readers read out -->
 <FormInput type="email" name="email" label="Email" hint="Only for the invoice" :error="emailError" />`
+const toppings = ref([
+  { name: 'Cheese', checked: true },
+  { name: 'Mushrooms', checked: false },
+  { name: 'Olives', checked: false },
+])
+const allToppings = computed(() => toppings.value.every(t => t.checked))
+const selectToppings = (checked: boolean) => {
+  for (const topping of toppings.value) topping.checked = checked
+}
+const terms = ref(false)
+const checkboxSnippet = `<FormCheckbox v-model="accepted" name="terms" label="I accept the terms" required />
+
+<!-- Partly checked while only some are selected -->
+<FormCheckbox :model-value="all" :indeterminate="some && !all" label="All" @update:model-value="selectAll" />`
+
 const fields = reactive({
   email: '',
   phone: '',
@@ -1427,6 +1489,7 @@ const components = [
   { name: 'FormField', status: 'ready', phase: 5 },
   { name: 'FormInput', status: 'ready', phase: 5 },
   { name: 'FormTextarea', status: 'stub', phase: 5 },
+  { name: 'FormCheckbox', status: 'ready', phase: 5 },
   { name: 'FormSwitch', status: 'ready', phase: 5 },
   { name: 'FormRadioGroup', status: 'ready', phase: 5 },
   { name: 'NavigationAppHeader', status: 'stub', phase: 7 },
@@ -1447,6 +1510,12 @@ code {
 
 .muted {
   color: var(--color-text-muted);
+}
+
+.checkbox-group {
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
 .header {

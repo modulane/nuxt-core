@@ -148,7 +148,7 @@ Page
 - [x] `useSanitize()` composable, to clean text, URLs and payloads from outside ([composables](docs/composables.md#usesanitize))
 - [ ] Textarea
 - [ ] Select
-- [ ] Checkbox
+- [x] Checkbox ([components](docs/components.md#formcheckbox))
 - [x] Radio button ([components](docs/components.md#formradiogroup))
 - [x] Switch ([components](docs/components.md#formswitch))
 - [x] Form field: label, hint and error message around any control ([components](docs/components.md#formfield))

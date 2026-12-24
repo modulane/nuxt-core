@@ -27,6 +27,7 @@ Nuxt registers components with their folder as a prefix, so the name to use in t
 | `<FormField>`           | `layers/primitives/app/components/form/Field.vue`           | Ready  | Label, hint, error on a control  |
 | `<FormInput>`           | `layers/primitives/app/components/form/Input.vue`           | Ready  | A labelled single-line field     |
 | `<FormTextarea>`        | `layers/primitives/app/components/form/Textarea.vue`        | Stub   | Multi-line text inputs (phase 5) |
+| `<FormCheckbox>`        | `layers/primitives/app/components/form/Checkbox.vue`        | Ready  | A yes-or-no choice in a form     |
 | `<FormSwitch>`          | `layers/primitives/app/components/form/Switch.vue`          | Ready  | On/off toggle                    |
 | `<FormRadioGroup>`      | `layers/primitives/app/components/form/RadioGroup.vue`      | Ready  | One choice among a few           |
 | `<NavigationAppHeader>` | `layers/primitives/app/components/navigation/AppHeader.vue` | Stub   | Site header (roadmap phase 7)    |
@@ -657,9 +658,57 @@ Other attributes, such as `required`, `disabled`, `aria-invalid` and `aria-descr
 
 **Accessibility:** a native `<input>` with a `<label>` linked by its id, so screen readers read the label as its name. A click on the label does not focus the input, whatever its type: only a click on the input itself does. Each input gets its own id from `useId()`, the same on the server and in the browser. A placeholder disappears as soon as the visitor types, so it never holds the label or an instruction. Pass the message of an invalid value as `error`: it marks the input with `aria-invalid`, is read out as it appears, and is read again with the input, as [`FormField`](#formfield) explains. A site that shows its message elsewhere sets `aria-invalid="true"` and links the message with `aria-describedby` instead; the red border alone tells nothing to someone who cannot see it. A field about the visitor (their name, email, phone, address) needs its exact `autocomplete` value, not the default `on`: browsers then fill it in, and [WCAG 1.3.5](https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose.html) asks for it. `password` defaults to `current-password`, to sign in; on a sign-up form, pass `new-password` to it, as `confirm-password` already has, so password managers suggest a new password instead of the saved one. The grey suggestion and the Tab key of `email` are hidden from screen readers. Instead, the input has `aria-autocomplete="inline"`, the ARIA way to say that it completes what is typed, and a description, `suggestDomainsLabel`, linked by `aria-describedby` after the error, the hint and any description of the site's own: screen readers read "Suggests an email domain as you type; Tab fills it in" when the field gets focus. The icon is decorative and hidden from screen readers: the label names the field. The show/hide button is a toggle button, after the input in the tab order: screen readers announce it as "Show password, toggle button", pressed or not, and Space or Enter switches it. The country picker of `tel` follows the [combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/) of the ARIA practices. It is a button before the input in the tab order, named like "Country code: Belgium (+32)"; Enter, Space or the arrow keys open its list and move the focus to the search field. The search filters by name (accents ignored), ISO code or calling code, best matches first; the arrows, Page Up and Page Down move through the countries while the focus stays in the search, which names the current one through `aria-activedescendant`; Enter picks it and moves the focus to the number, and Escape closes the list and goes back to the button. Tab or a click elsewhere closes it too. When nothing matches, a status tells screen readers. A read-only or disabled `tel` disables its picker too.
 
+## FormCheckbox
+
+A yes-or-no choice that is sent with a form, such as accepting terms, or one choice among several that can all be selected. For a setting that applies at once, use [`<FormSwitch>`](#formswitch).
+
+```vue
+<FormCheckbox
+  v-model="newsletter"
+  name="newsletter"
+  label="Email me the news"
+/>
+
+<FormCheckbox v-model="accepted" name="terms" required :error="termsError">
+  I accept the <BaseLink to="/terms">terms</BaseLink>
+</FormCheckbox>
+
+<!-- "Select all", partly checked while only some are -->
+<FormCheckbox
+  :model-value="allSelected"
+  :indeterminate="someSelected && !allSelected"
+  label="All toppings"
+  @update:model-value="selectAll"
+/>
+```
+
+| Prop            | Type      | Default | Description                                                                               |
+| --------------- | --------- | ------- | ----------------------------------------------------------------------------------------- |
+| `modelValue`    | `boolean` | `false` | Whether it is checked; bound with `v-model`                                               |
+| `indeterminate` | `boolean` | `false` | Shows it as partly checked, whatever `modelValue` is, for as long as it is `true`         |
+| `label`         | `string`  | None    | The visible label, and the accessible name                                                |
+| `hint`          | `string`  | None    | Help that is always shown under the checkbox; read with it                                |
+| `error`         | `string`  | None    | What is wrong, such as terms not accepted: marks the checkbox as invalid, and is read out |
+| `id`            | `string`  | Unique  | The input's id; a unique one is generated when it is not given                            |
+
+| Event                  | Payload   | When                                                                              |
+| ---------------------- | --------- | --------------------------------------------------------------------------------- |
+| `update:modelValue`    | `boolean` | The user checks or unchecks it                                                    |
+| `update:indeterminate` | `false`   | The user checks or unchecks it; with `v-model:indeterminate`, it leaves the state |
+
+| Slot      | Content                                                       |
+| --------- | ------------------------------------------------------------- |
+| `default` | The label, instead of the `label` prop, such as to link in it |
+
+Other attributes, such as `name`, `value`, `required`, `disabled` and `aria-label`, fall through to the `<input>`; `class` and `style` stay on the root, for the site's layout. As with any native checkbox, a form sends it only while it is checked, as `value`, or `on` without one. The browser cannot render the indeterminate state on the server: it appears when the page hydrates.
+
+**Hooks:** the root is a [`FormField`](#formfield), `nc-field`, with the class `nc-checkbox`; its hint and error are the field's. Its parts are `nc-checkbox__choice`, the row of the box and its label, `nc-checkbox__control`, the `<input>`, and `nc-checkbox__label`. The states are the input's own: `:checked`, `:indeterminate`, `:disabled` and, with an error, `[aria-invalid="true"]`. An indeterminate box can also match `:checked`, so style `:indeterminate` after it.
+
+**Accessibility:** a native `<input type="checkbox">`, following the [checkbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/): Tab focuses it, Space toggles it, and screen readers announce it as checked, not checked or partly checked. A click on the label toggles it too. Without a `label` or a slot, give it an `aria-label`. A link in the label is part of the accessible name, and a click on it follows the link without toggling the box. Several checkboxes on one topic go in a `<fieldset>` with a `<legend>` that names them.
+
 ## FormSwitch
 
-An on/off control that applies at once, such as dark mode. For a choice submitted with a form, use a checkbox instead (roadmap phase 5).
+An on/off control that applies at once, such as dark mode. For a choice submitted with a form, use a [`<FormCheckbox>`](#formcheckbox) instead.
 
 ```vue
 <FormSwitch v-model="isDark">Dark mode</FormSwitch>

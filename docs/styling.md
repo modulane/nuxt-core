@@ -31,6 +31,7 @@ layers/design/app/assets/scss/
 │   ├── _badge.scss        .nc-badge
 │   ├── _button.scss       .nc-button
 │   ├── _card.scss         .nc-card
+│   ├── _checkbox.scss     .nc-checkbox
 │   ├── _divider.scss      .nc-divider
 │   ├── _field.scss        .nc-field, around every form control
 │   ├── _icon.scss         .nc-icon
@@ -423,6 +424,7 @@ In [forced colours](https://developer.mozilla.org/docs/Web/CSS/@media/forced-col
 | Element           | In forced colours                                                                                           |
 | ----------------- | ----------------------------------------------------------------------------------------------------------- |
 | `.nc-switch`      | A `CanvasText` thumb on a `Canvas` track; `Highlight` and `HighlightText` when on; `GrayText` when disabled |
+| `.nc-checkbox`    | A `HighlightText` mark on `Highlight` when checked or indeterminate; `GrayText` when disabled               |
 | `.nc-radio-group` | The system's own radio buttons                                                                              |
 | `mark`            | The system's `Mark` and `MarkText`                                                                          |
 | `.nc-button`      | Its transparent border outlines it; `GrayText` when disabled                                                |
