@@ -444,6 +444,32 @@
           </li>
         </ul>
 
+        <h3 class="subheading">Page patterns</h3>
+        <p class="nc-eyebrow">Eyebrow</p>
+        <p class="nc-page-title">A page title</p>
+        <p class="nc-lead">The lead paragraph under it, in the muted colour.</p>
+        <h4 class="nc-section-heading">
+          Section heading
+          <span class="nc-section-heading__aside">with a note</span>
+        </h4>
+        <ul class="nc-chips" role="list">
+          <li><BaseBadge>Nuxt</BaseBadge></li>
+          <li><BaseBadge>TypeScript</BaseBadge></li>
+          <li><BaseBadge>SCSS</BaseBadge></li>
+        </ul>
+        <p class="nc-status-dot">Synced 2 hours ago</p>
+        <p>
+          <button
+            type="button"
+            class="nc-pill"
+            :aria-pressed="pressed"
+            @click="pressed = !pressed"
+          >
+            Filter
+          </button>
+          <a class="nc-more-link" href="#components">All components →</a>
+        </p>
+
         <h3 class="subheading">Radio states</h3>
         <p class="muted">
           In forced colours, the system's own radio buttons are shown.
@@ -1355,6 +1381,8 @@ const switches = reactive({
   disabledOff: false,
   disabledOn: true,
 })
+
+const pressed = ref(true)
 
 const radios = reactive({
   picked: 'first',

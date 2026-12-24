@@ -445,6 +445,34 @@ Hides an element visually and keeps it for screen readers, such as the text of a
 
 Both are in the `nuxt-core.utilities` layer, and use the [`visually-hidden` mixins](#mixins). The page layouts already render a styled skip link, [`.nc-skip-link`](#nc-skip-link).
 
+## Page patterns
+
+[`patterns/_patterns.scss`](../layers/design/app/assets/scss/patterns/_patterns.scss) has classes for what pages repeat. They work on plain markup.
+
+| Class                 | What it is                                                               |
+| --------------------- | ------------------------------------------------------------------------ |
+| `.nc-eyebrow`         | The line above a page title: accent mono capitals, a short rule after it |
+| `.nc-page-title`      | A page's large title, on a heading of any level                          |
+| `.nc-lead`            | The muted paragraph under it                                             |
+| `.nc-section-heading` | A section's title, with a rule to the end of the line                    |
+| `.nc-chips`           | A list of tags, such as neutral [badges](components.md#basebadge)        |
+| `.nc-more-link`       | A small accent link, such as "All projects →"                            |
+| `.nc-status-dot`      | A line led by an accent dot                                              |
+| `.nc-pill`            | A filter button; `aria-pressed="true"` fills it                          |
+
+```html
+<p class="nc-eyebrow">Projects</p>
+<h1 class="nc-page-title">What I build</h1>
+<p class="nc-lead">A sentence or two about the page.</p>
+
+<h2 class="nc-section-heading">
+  Latest releases
+  <span class="nc-section-heading__aside"><a href="/releases">All</a></span>
+</h2>
+```
+
+A list with `nc-chips` loses its bullets, so give it `role="list"`, which keeps it a list in Safari.
+
 ## Forced colours
 
 In [forced colours](https://developer.mozilla.org/docs/Web/CSS/@media/forced-colors), such as Windows high contrast, the system replaces the page's colours with the visitor's own and drops background colours. Most of the design system needs nothing for it: text, borders and the focus ring take the system colours and stay visible. What is drawn with a background alone would disappear, so the design system draws it with [system colours](https://developer.mozilla.org/docs/Web/CSS/system-color) instead:
