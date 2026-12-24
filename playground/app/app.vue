@@ -445,10 +445,20 @@
         </ul>
 
         <h3 class="subheading">Page patterns</h3>
-        <p class="nc-eyebrow">Eyebrow</p>
-        <p class="nc-page-title">A page title</p>
-        <p class="nc-lead">The lead paragraph under it, in the muted colour.</p>
-        <h4 class="nc-section-heading">
+        <p class="muted">
+          These parts build as they come into view (data-build), unless you ask
+          your system for less motion.
+        </p>
+        <p class="nc-eyebrow" data-build>Eyebrow</p>
+        <p class="nc-page-title" data-build="type">A page title</p>
+        <p class="nc-lead" data-build>
+          The lead paragraph under it, in the muted colour.
+        </p>
+        <BaseCard data-build>
+          <p data-build-in>A card slides in, then its own parts follow.</p>
+          <p data-build-in><span data-count>42</span> releases</p>
+        </BaseCard>
+        <h4 class="nc-section-heading" data-build>
           Section heading
           <span class="nc-section-heading__aside">with a note</span>
         </h4>

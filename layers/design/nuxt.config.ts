@@ -13,6 +13,21 @@ export default defineNuxtConfig({
     name: 'nuxt-core-design',
   },
 
+  app: {
+    head: {
+      // Lets a page build itself (app/plugins/build.client.ts): set before the
+      // first paint so its data-build parts start hidden, and only if the
+      // visitor allows motion
+      script: [
+        {
+          innerHTML:
+            "matchMedia('(prefers-reduced-motion: no-preference)').matches&&document.documentElement.classList.add('nc-build')",
+          tagPosition: 'head',
+        },
+      ],
+    },
+  },
+
   alias: {
     // The SCSS abstracts (variables, functions, mixins), for any stylesheet of the
     // site: `@use '#nuxt-core/scss' as *;`
