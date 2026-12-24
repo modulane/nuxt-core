@@ -31,13 +31,12 @@ $country-size: calc(
     position: relative;
     display: flex;
     align-items: center;
-    font-size: var(--control-font-size);
   }
 
   // Over the start of the field; a click on it reaches the input
   &__icon {
     position: absolute;
-    inset-inline-start: var(--control-padding-inline);
+    inset-inline-start: var(--space-3);
     color: var(--color-text-muted);
     pointer-events: none;
   }
@@ -45,12 +44,12 @@ $country-size: calc(
   // Room for the icon, wherever the control sits after it: the email suggestion
   // and its description come in between
   &[data-icon]:not([data-country]) &__control {
-    padding-inline-start: calc(var(--control-padding-inline) * 2 + 1em);
+    padding-inline-start: calc(var(--space-3) * 2 + 1em);
   }
 
   &[data-icon]:not([data-country]) &__suggestion {
     padding-inline-start: calc(
-      var(--border-width-thin) + var(--control-padding-inline) * 2 + 1em
+      var(--border-width-thin) + var(--space-3) * 2 + 1em
     );
   }
 
@@ -60,9 +59,7 @@ $country-size: calc(
   }
 
   &[data-icon] &__country-button {
-    padding-inline-start: calc(
-      var(--control-padding-inline) + var(--space-2) + 1em
-    );
+    padding-inline-start: calc(var(--space-3) + var(--space-2) + 1em);
   }
 
   // Edge draws an eye of its own in a password field, beside the toggle. A rule
@@ -109,10 +106,9 @@ $country-size: calc(
     inline-size: $country-size;
     border: var(--border-width-thin) solid var(--color-border-strong);
     border-inline-end: 0;
-    border-start-start-radius: var(--radius-control);
-    border-end-start-radius: var(--radius-control);
+    border-start-start-radius: var(--radius-md);
+    border-end-start-radius: var(--radius-md);
     background: var(--color-background);
-    box-shadow: var(--shadow-well);
   }
 
   // The flag, the calling code and a chevron
@@ -275,8 +271,8 @@ $country-size: calc(
     inset: 0;
     box-sizing: border-box;
     overflow: hidden;
-    padding: calc(var(--border-width-thin) + #{$control-padding-block})
-      calc(var(--border-width-thin) + var(--control-padding-inline));
+    padding: calc(var(--border-width-thin) + var(--space-2))
+      calc(var(--border-width-thin) + var(--space-3));
     color: var(--color-text-muted);
     line-height: var(--line-height-normal);
     white-space: pre;
@@ -322,12 +318,10 @@ $country-size: calc(
   &__control {
     box-sizing: border-box;
     inline-size: 100%;
-    min-block-size: var(--control-height);
-    padding: $control-padding-block var(--control-padding-inline);
+    padding: var(--space-2) var(--space-3);
     border: var(--border-width-thin) solid var(--color-border-strong);
-    border-radius: var(--radius-control);
+    border-radius: var(--radius-md);
     background: var(--color-background);
-    box-shadow: var(--shadow-well);
     line-height: var(--line-height-normal);
 
     @include transition(border-color background-color);
@@ -414,7 +408,7 @@ $country-size: calc(
   // No focus after a click or a tap on a read-only field, as with the ring
   .nc-input__control[readonly][data-pointer-focus]:focus-visible {
     border-color: var(--color-border-strong);
-    box-shadow: var(--shadow-well);
+    box-shadow: none;
   }
 }
 
@@ -422,9 +416,7 @@ $country-size: calc(
 // colour, and moves to its usual place above the field on focus or once filled.
 // The space above is kept, so nothing moves around it.
 .nc-input[data-variant='floating'] {
-  $label-row: calc(
-    var(--line-height-normal) * #{$field-label-size} + var(--space-2)
-  );
+  $label-row: calc(var(--line-height-normal) * 1em + var(--space-1));
 
   position: relative;
   // The label's z-index then only orders it within the input, never against
@@ -446,22 +438,20 @@ $country-size: calc(
     // A click on the resting label reaches the input under it
     pointer-events: none;
 
-    @include transition(inset-block-start inset-inline-start color font-size);
+    @include transition(inset-block-start inset-inline-start color);
   }
 
   &:not(:focus-within, [data-filled]) {
     .nc-field__label {
       inset-block-start: calc(
-        #{$label-row} + var(--border-width-thin) + #{$control-padding-block}
+        #{$label-row} + var(--border-width-thin) + var(--space-2)
       );
-      inset-inline-start: calc(
-        var(--border-width-thin) + var(--control-padding-inline)
-      );
+      inset-inline-start: calc(var(--border-width-thin) + var(--space-3));
       max-inline-size: calc(
-        100% - 2 * (var(--border-width-thin) + var(--control-padding-inline))
+        100% - 2 * (var(--border-width-thin) + var(--space-3))
       );
       color: var(--color-text-muted);
-      font-size: var(--control-font-size);
+      font-size: var(--font-size-md);
       font-weight: var(--font-weight-normal);
     }
 
@@ -473,7 +463,7 @@ $country-size: calc(
 
   &[data-icon]:not(:focus-within, [data-filled]) .nc-field__label {
     inset-inline-start: calc(
-      var(--border-width-thin) + var(--control-padding-inline) * 2 + 1em
+      var(--border-width-thin) + var(--space-3) * 2 + 1em
     );
   }
 
@@ -481,11 +471,11 @@ $country-size: calc(
   &[data-country]:not(:focus-within, [data-filled]) .nc-field__label {
     inset-inline-start: calc(
       var(--border-width-thin) + #{$country-size} + var(--border-width-thin) +
-        var(--control-padding-inline)
+        var(--space-3)
     );
     max-inline-size: calc(
       100% - #{$country-size} - 3 * var(--border-width-thin) - 2 *
-        var(--control-padding-inline)
+        var(--space-3)
     );
   }
 
@@ -493,11 +483,11 @@ $country-size: calc(
     .nc-field__label {
     inset-inline-start: calc(
       var(--border-width-thin) + #{$country-size} + var(--space-2) + 1em +
-        var(--border-width-thin) + var(--control-padding-inline)
+        var(--border-width-thin) + var(--space-3)
     );
     max-inline-size: calc(
       100% - #{$country-size} - var(--space-2) - 1em - 3 *
-        var(--border-width-thin) - 2 * var(--control-padding-inline)
+        var(--border-width-thin) - 2 * var(--space-3)
     );
   }
 

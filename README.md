@@ -59,7 +59,7 @@ Nuxt Core comes in independent parts. A site picks what it needs:
 | Primitives | `@modulane/nuxt-core/primitives` | Accessible, unstyled components to style with your own CSS, Tailwind or anything else |
 | Design     | `@modulane/nuxt-core/design`     | The design tokens and styles, with your own or another library's components           |
 
-The design system is dark by default, with a light scheme. It self-hosts Inter, Space Grotesk and Red Hat Mono, gives cards, buttons and fields depth, has [classes for page titles and section headings](docs/styling.md#page-patterns), and can [build a page in](docs/styling.md#the-page-building-itself) as it is scrolled. Every font, colour and size is a token a site can change.
+The design system is dark by default, with a light scheme. It self-hosts Inter, Space Grotesk and Red Hat Mono, gives cards and buttons depth, has [classes for page titles and section headings](docs/styling.md#page-patterns), and can [build a page in](docs/styling.md#the-page-building-itself) as it is scrolled. Every font, colour and size is a token a site can change.
 
 A site installs a release from GitHub and extends a part:
 

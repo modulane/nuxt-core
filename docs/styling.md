@@ -183,26 +183,25 @@ The design layer ships the three default fonts, from the [Fontsource](https://fo
 
 ### Radius, shadows and motion
 
-| Token                               | Value                                                     |
-| ----------------------------------- | --------------------------------------------------------- |
-| `--radius-sm`                       | 0.3125rem                                                 |
-| `--radius-md`                       | 0.625rem                                                  |
-| `--radius-lg`                       | 0.75rem                                                   |
-| `--radius-full`                     | 9999px                                                    |
-| `--radius-chip`                     | 0.3125rem, tags                                           |
-| `--radius-control`                  | 0.5rem, fields                                            |
-| `--shadow-sm`                       | Set by the colour scheme, see below                       |
-| `--shadow-md`                       | Set by the colour scheme, see below                       |
-| `--shadow-lg`                       | Set by the colour scheme, see below                       |
-| `--shadow-card`, `-card-raised`     | A card on the page, and under the pointer                 |
-| `--shadow-control`                  | A control a little above its surface                      |
-| `--shadow-well`                     | A field sunk into the page, set by the colour scheme      |
-| `--shadow-accent`, `-accent-raised` | The fill of `--color-primary`, which casts its own colour |
-| `--duration-fast`                   | 150ms                                                     |
-| `--duration-normal`                 | 200ms                                                     |
-| `--duration-slow`                   | 350ms                                                     |
-| `--duration-spin`                   | 1s, one turn of a loading spinner                         |
-| `--ease-standard`                   | `cubic-bezier(0.2, 0, 0, 1)`                              |
+| Token                               | Value                                                             |
+| ----------------------------------- | ----------------------------------------------------------------- |
+| `--radius-sm`                       | 0.3125rem                                                         |
+| `--radius-md`                       | 0.625rem                                                          |
+| `--radius-lg`                       | 0.75rem                                                           |
+| `--radius-full`                     | 9999px                                                            |
+| `--radius-chip`                     | 0.3125rem, tags                                                   |
+| `--shadow-sm`                       | Set by the colour scheme, see below                               |
+| `--shadow-md`                       | Set by the colour scheme, see below                               |
+| `--shadow-lg`                       | Set by the colour scheme, see below                               |
+| `--shadow-card`, `-card-raised`     | A card on the page, and under the pointer                         |
+| `--shadow-control`                  | A control a little above its surface                              |
+| `--shadow-well`                     | A switch's track, sunk into its surface, set by the colour scheme |
+| `--shadow-accent`, `-accent-raised` | The fill of `--color-primary`, which casts its own colour         |
+| `--duration-fast`                   | 150ms                                                             |
+| `--duration-normal`                 | 200ms                                                             |
+| `--duration-slow`                   | 350ms                                                             |
+| `--duration-spin`                   | 1s, one turn of a loading spinner                                 |
+| `--ease-standard`                   | `cubic-bezier(0.2, 0, 0, 1)`                                      |
 
 | Token           | Dark                                                         | Light                                                           |
 | --------------- | ------------------------------------------------------------ | --------------------------------------------------------------- |
@@ -216,15 +215,14 @@ The dark shadows are much stronger, or they would not show on a dark background.
 
 ### Layout tokens
 
-| Token                      | Value                            | Use                                                         |
-| -------------------------- | -------------------------------- | ----------------------------------------------------------- |
-| `--container-max-width`    | `max(1112px, min(88vw, 1440px))` | Maximum width of [`.nc-container`](#nc-container)           |
-| `--container-gutter`       | 1.5rem                           | Room on each side of the container                          |
-| `--control-height`         | 3rem                             | Minimum height of fields and buttons                        |
-| `--control-padding-inline` | 0.875rem                         | Side padding of fields                                      |
-| `--control-font-size`      | 0.9375rem                        | Text of fields and buttons                                  |
-| `--grid-min-column-width`  | 16rem                            | Default minimum column width of [`.nc-grid--fit`](#nc-grid) |
-| `--auth-max-width`         | 28rem                            | Maximum width of the [auth layout](#page-layouts)'s column  |
+| Token                     | Value                            | Use                                                         |
+| ------------------------- | -------------------------------- | ----------------------------------------------------------- |
+| `--container-max-width`   | `max(1112px, min(88vw, 1440px))` | Maximum width of [`.nc-container`](#nc-container)           |
+| `--container-gutter`      | 1.5rem                           | Room on each side of the container                          |
+| `--control-height`        | 3rem                             | Minimum height of a medium button                           |
+| `--control-font-size`     | 0.9375rem                        | Text of a medium button and of a radio card                 |
+| `--grid-min-column-width` | 16rem                            | Default minimum column width of [`.nc-grid--fit`](#nc-grid) |
+| `--auth-max-width`        | 28rem                            | Maximum width of the [auth layout](#page-layouts)'s column  |
 
 ### Borders and focus ring
 

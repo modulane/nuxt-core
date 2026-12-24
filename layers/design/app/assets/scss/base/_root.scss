@@ -45,20 +45,13 @@
   --radius-md: 0.625rem;
   --radius-lg: 0.75rem;
   --radius-full: 9999px;
-  // Tags, and the fields and buttons one fills in
+  // Tags
   --radius-chip: 0.3125rem;
-  --radius-control: 0.5rem;
 
-  /* Form controls */
+  /* Buttons and radio cards */
 
   --control-height: 3rem;
-  --control-padding-inline: 0.875rem;
   --control-font-size: 0.9375rem;
-
-  // Safari on iOS zooms in on a field whose text is under 16px
-  @media (pointer: coarse) {
-    --control-font-size: 1rem;
-  }
 
   /* Layout */
 
@@ -112,7 +105,8 @@
 }
 
 // Depth, built from each scheme's shadows: a card stands on the page and rises
-// under the pointer, a control sits a little above it, a field is sunk into it,
+// under the pointer, a control sits a little above it, a switch's track is sunk
+// into it,
 // and the accent fill casts its own colour. Declared on every element that
 // switches scheme, because their var() values are resolved where they are
 // declared.

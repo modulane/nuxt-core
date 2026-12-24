@@ -21,13 +21,3 @@ $font-size-root: 16px;
 
 // The label of a form control
 $field-label-size: 0.875rem;
-
-// What centres one line of a control's text in --control-height, in the font
-// size of the element it is used on
-$control-padding-block: calc(
-  (
-      var(--control-height) - var(--line-height-normal) * 1em - 2 *
-        var(--border-width-thin)
-    ) /
-    2
-);
