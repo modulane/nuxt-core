@@ -393,6 +393,8 @@ Text selection is tinted with `--color-primary`, and every focusable element sho
 - **Safari**, which has no `scrollbar-color`, gets the same colours through the `::-webkit-scrollbar` pseudo-elements, with a rounded thumb `--scrollbar-size` thick that darkens or lightens under the pointer. These rules sit in `@supports not (scrollbar-color: auto)`, so other browsers never see them.
 - **Forced colours** need nothing: browsers draw system scrollbars in that mode.
 
+**Scrollable fields** (a textarea, the country list of the phone field) go further: in Chrome, Edge and Safari their scrollbar has a rounded thumb without arrow buttons, `--scrollbar-size` thick and kept clear of the field's round corners (the `field-scrollbar` mixin). Firefox gives them the colours only.
+
 A site changes the colours by overriding the tokens, and goes back to the browser's scrollbar on one element with `scrollbar-color: auto`. The design system does not thin scrollbars (`scrollbar-width: thin`): a thin one is harder to grab.
 
 ### `.nc-flow`

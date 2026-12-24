@@ -21,6 +21,7 @@
     // Wider would break the layout around it
     resize: vertical;
 
+    @include field-scrollbar;
     @include transition(border-color background-color);
 
     // Some browsers fade the placeholder; --color-text-muted already meets AA

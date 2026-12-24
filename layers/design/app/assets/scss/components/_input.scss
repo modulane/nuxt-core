@@ -183,6 +183,8 @@ $country-size: calc(
     overflow-y: auto;
     padding: 0 var(--space-1) var(--space-1);
     overscroll-behavior: contain;
+
+    @include field-scrollbar;
   }
 
   &__country-option {
