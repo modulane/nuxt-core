@@ -92,6 +92,8 @@ The design system does not follow the visitor's system preference (`prefers-colo
 | `--color-primary-contrast`   | `#0f172a` | `#ffffff` | Text on `--color-primary`   |
 | `--color-secondary`          | `#e2e8f0` | `#1e293b` | Secondary actions           |
 | `--color-secondary-contrast` | `#0f172a` | `#ffffff` | Text on `--color-secondary` |
+| `--color-heading`            | `#f8fafc` | `#020617` | Headings and labels         |
+| `--color-chip`               | `#273449` | `#eef2f7` | Behind a tag                |
 | `--color-background`         | `#0f172a` | `#ffffff` | Page background             |
 | `--color-surface`            | `#1e293b` | `#f8fafc` | Cards and raised areas      |
 | `--color-text`               | `#f1f5f9` | `#0f172a` | Body text                   |
@@ -164,6 +166,7 @@ Each step moves away from the background: lighter in the dark scheme, darker in 
 | `--font-weight-normal`   | 400                                                                                  |
 | `--font-weight-medium`   | 500                                                                                  |
 | `--font-weight-semibold` | 600                                                                                  |
+| `--font-weight-bold`     | 700, the two largest headings                                                        |
 | `--line-height-tight`    | 1.2, for headings and code blocks                                                    |
 | `--line-height-normal`   | 1.6, for running text                                                                |
 
@@ -177,36 +180,48 @@ The design layer ships the three default fonts, from the [Fontsource](https://fo
 
 ### Radius, shadows and motion
 
-| Token               | Value                               |
-| ------------------- | ----------------------------------- |
-| `--radius-sm`       | 0.375rem                            |
-| `--radius-md`       | 0.625rem                            |
-| `--radius-lg`       | 1rem                                |
-| `--radius-full`     | 9999px                              |
-| `--shadow-sm`       | Set by the colour scheme, see below |
-| `--shadow-md`       | Set by the colour scheme, see below |
-| `--shadow-lg`       | Set by the colour scheme, see below |
-| `--duration-fast`   | 150ms                               |
-| `--duration-normal` | 200ms                               |
-| `--duration-slow`   | 350ms                               |
-| `--duration-spin`   | 1s, one turn of a loading spinner   |
-| `--ease-standard`   | `cubic-bezier(0.2, 0, 0, 1)`        |
+| Token                               | Value                                                     |
+| ----------------------------------- | --------------------------------------------------------- |
+| `--radius-sm`                       | 0.3125rem                                                 |
+| `--radius-md`                       | 0.625rem                                                  |
+| `--radius-lg`                       | 0.75rem                                                   |
+| `--radius-full`                     | 9999px                                                    |
+| `--radius-chip`                     | 0.3125rem, tags                                           |
+| `--radius-control`                  | 0.5rem, fields                                            |
+| `--shadow-sm`                       | Set by the colour scheme, see below                       |
+| `--shadow-md`                       | Set by the colour scheme, see below                       |
+| `--shadow-lg`                       | Set by the colour scheme, see below                       |
+| `--shadow-card`, `-card-raised`     | A card on the page, and under the pointer                 |
+| `--shadow-control`                  | A control a little above its surface                      |
+| `--shadow-well`                     | A field sunk into the page, set by the colour scheme      |
+| `--shadow-accent`, `-accent-raised` | The fill of `--color-primary`, which casts its own colour |
+| `--duration-fast`                   | 150ms                                                     |
+| `--duration-normal`                 | 200ms                                                     |
+| `--duration-slow`                   | 350ms                                                     |
+| `--duration-spin`                   | 1s, one turn of a loading spinner                         |
+| `--ease-standard`                   | `cubic-bezier(0.2, 0, 0, 1)`                              |
 
-| Token         | Dark                                                       | Light                                                           |
-| ------------- | ---------------------------------------------------------- | --------------------------------------------------------------- |
-| `--shadow-sm` | `0 1px 2px rgb(0 0 0 / 30%)`                               | `0 1px 2px rgb(15 23 42 / 6%)`                                  |
-| `--shadow-md` | `0 1px 3px rgb(0 0 0 / 30%), 0 4px 12px rgb(0 0 0 / 35%)`  | `0 1px 3px rgb(15 23 42 / 6%), 0 4px 12px rgb(15 23 42 / 8%)`   |
-| `--shadow-lg` | `0 4px 6px rgb(0 0 0 / 30%), 0 12px 32px rgb(0 0 0 / 45%)` | `0 4px 6px rgb(15 23 42 / 5%), 0 12px 32px rgb(15 23 42 / 12%)` |
+| Token           | Dark                                                         | Light                                                           |
+| --------------- | ------------------------------------------------------------ | --------------------------------------------------------------- |
+| `--shadow-sm`   | `0 1px 2px rgb(2 6 23 / 60%), 0 2px 6px rgb(2 6 23 / 35%)`   | `0 1px 2px rgb(15 23 42 / 8%)`                                  |
+| `--shadow-md`   | `0 2px 4px rgb(2 6 23 / 50%), 0 10px 28px rgb(2 6 23 / 55%)` | `0 1px 3px rgb(15 23 42 / 8%), 0 4px 14px rgb(15 23 42 / 10%)`  |
+| `--shadow-lg`   | `0 4px 8px rgb(2 6 23 / 50%), 0 24px 56px rgb(2 6 23 / 70%)` | `0 4px 6px rgb(15 23 42 / 6%), 0 14px 36px rgb(15 23 42 / 15%)` |
+| `--shadow-edge` | `inset 0 1px 0 rgb(255 255 255 / 8%)`                        | None                                                            |
+| `--shadow-well` | `inset 0 2px 5px rgb(2 6 23 / 65%)`                          | `inset 0 1px 2px rgb(15 23 42 / 10%)`                           |
 
 The dark shadows are much stronger, or they would not show on a dark background. The light ones are tinted with the hue of `--color-text` rather than pure black, so they belong to the palette.
 
 ### Layout tokens
 
-| Token                     | Value  | Use                                                         |
-| ------------------------- | ------ | ----------------------------------------------------------- |
-| `--container-max-width`   | 1200px | Maximum width of [`.nc-container`](#nc-container)           |
-| `--grid-min-column-width` | 16rem  | Default minimum column width of [`.nc-grid--fit`](#nc-grid) |
-| `--auth-max-width`        | 28rem  | Maximum width of the [auth layout](#page-layouts)'s column  |
+| Token                      | Value                            | Use                                                         |
+| -------------------------- | -------------------------------- | ----------------------------------------------------------- |
+| `--container-max-width`    | `max(1112px, min(88vw, 1440px))` | Maximum width of [`.nc-container`](#nc-container)           |
+| `--container-gutter`       | 1.5rem                           | Room on each side of the container                          |
+| `--control-height`         | 3rem                             | Minimum height of fields and buttons                        |
+| `--control-padding-inline` | 0.875rem                         | Side padding of fields                                      |
+| `--control-font-size`      | 0.9375rem                        | Text of fields and buttons                                  |
+| `--grid-min-column-width`  | 16rem                            | Default minimum column width of [`.nc-grid--fit`](#nc-grid) |
+| `--auth-max-width`         | 28rem                            | Maximum width of the [auth layout](#page-layouts)'s column  |
 
 ### Borders and focus ring
 
@@ -377,10 +392,11 @@ Lists keep their bullets and padding, only their margins go: removing the bullet
 | Element                         | Style                                                                                                                                                     |
 | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `body`                          | `--font-family-body`, `--font-size-md`, `--line-height-normal`, the scheme's colours                                                                      |
-| `h1`–`h6`                       | `--font-family-heading`, `--font-weight-semibold`, `--line-height-tight`, balanced lines                                                                  |
-| `h1`, `h2`                      | `--font-size-4xl` and `-3xl` from `$breakpoint-md`, one step smaller below it                                                                             |
+| `h1`–`h6`                       | `--font-family-heading`, `--color-heading`, `--font-weight-semibold`, `--line-height-tight`, balanced lines                                               |
+| `h1`                            | From 2.5rem to 4rem with the screen ([`fluid()`](#functions)), `--font-weight-bold`, tight lines and letters                                              |
+| `h2`                            | `--font-size-3xl` from `$breakpoint-md`, `-2xl` below it, `--font-weight-bold`                                                                            |
 | `h3` to `h6`                    | `--font-size-2xl`, `-xl`, `-lg` and `-md`                                                                                                                 |
-| `a`                             | `--color-primary`, underlined; the underline thickens on hover, on devices that can hover                                                                 |
+| `a`                             | `--color-primary`, underlined on hover; always underlined in running text (`p`, `dd`, `td`, `figcaption`, `blockquote`, `.nc-flow` lists)                 |
 | `code`, `kbd`, `samp`, `pre`    | `--font-family-mono`. Inline `code` and `kbd` sit on `--color-surface`; `pre` is a scrolling block                                                        |
 | List markers                    | `--color-text-muted`                                                                                                                                      |
 | `blockquote`                    | `--color-text-muted`, with a `--color-primary` rule on its start side                                                                                     |
