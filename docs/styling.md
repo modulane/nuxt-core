@@ -149,23 +149,31 @@ Each step moves away from the background: lighter in the dark scheme, darker in 
 
 ### Typography
 
-| Token                    | Value                                                                                            |
-| ------------------------ | ------------------------------------------------------------------------------------------------ |
-| `--font-family-body`     | `system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif`              |
-| `--font-family-heading`  | Same as `--font-family-body`                                                                     |
-| `--font-family-mono`     | `ui-monospace, 'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, 'Liberation Mono', monospace` |
-| `--font-size-sm`         | 0.875rem                                                                                         |
-| `--font-size-md`         | 1rem                                                                                             |
-| `--font-size-lg`         | 1.125rem                                                                                         |
-| `--font-size-xl`         | 1.25rem                                                                                          |
-| `--font-size-2xl`        | 1.5rem                                                                                           |
-| `--font-size-3xl`        | 2.25rem                                                                                          |
-| `--font-size-4xl`        | 3rem                                                                                             |
-| `--font-weight-normal`   | 400                                                                                              |
-| `--font-weight-medium`   | 500                                                                                              |
-| `--font-weight-semibold` | 600                                                                                              |
-| `--line-height-tight`    | 1.2, for headings and code blocks                                                                |
-| `--line-height-normal`   | 1.6, for running text                                                                            |
+| Token                    | Value                                                                                |
+| ------------------------ | ------------------------------------------------------------------------------------ |
+| `--font-family-body`     | `'Inter Variable', system-ui, sans-serif`                                            |
+| `--font-family-heading`  | `'Space Grotesk Variable', system-ui, sans-serif`                                    |
+| `--font-family-mono`     | `'Red Hat Mono Variable', ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace` |
+| `--font-size-sm`         | 0.875rem                                                                             |
+| `--font-size-md`         | 1rem                                                                                 |
+| `--font-size-lg`         | 1.125rem                                                                             |
+| `--font-size-xl`         | 1.25rem                                                                              |
+| `--font-size-2xl`        | 1.5rem                                                                               |
+| `--font-size-3xl`        | 2.25rem                                                                              |
+| `--font-size-4xl`        | 3rem                                                                                 |
+| `--font-weight-normal`   | 400                                                                                  |
+| `--font-weight-medium`   | 500                                                                                  |
+| `--font-weight-semibold` | 600                                                                                  |
+| `--line-height-tight`    | 1.2, for headings and code blocks                                                    |
+| `--line-height-normal`   | 1.6, for running text                                                                |
+
+The design layer ships the three default fonts, from the [Fontsource](https://fontsource.org) packages (SIL Open Font License), so no request goes to a third party. A browser downloads a font only once the page shows text in its family. Change any of them by setting its token in the site's own CSS, with the site's font or a system one:
+
+```css
+:root {
+  --font-family-heading: system-ui, sans-serif;
+}
+```
 
 ### Radius, shadows and motion
 
