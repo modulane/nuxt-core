@@ -8,25 +8,36 @@
   flex-direction: column;
 
   &__label {
-    margin-block-end: var(--space-1);
-    font-weight: var(--font-weight-medium);
+    margin-block-end: var(--space-2);
+    color: var(--color-heading);
+    font-size: $field-label-size;
+    font-weight: var(--font-weight-semibold);
   }
 
   &__hint,
   &__error {
-    font-size: var(--font-size-sm);
+    font-size: 0.8125rem;
     overflow-wrap: break-word;
   }
 
   &__hint {
-    margin-block-start: var(--space-1);
+    margin-block-start: var(--space-2);
     color: var(--color-text-muted);
   }
 
   // Never display: none while empty: screen readers would miss the first error
   &__error:not(:empty) {
-    margin-block-start: var(--space-1);
+    margin-block-start: var(--space-2);
     color: var(--color-danger);
     font-weight: var(--font-weight-medium);
   }
+}
+
+// The mark of a required field. Screen readers hear "required" from the control
+// itself, so they are spared the star.
+.nc-field:has(:required, [aria-required='true']) > .nc-field__label::after,
+.nc-checkbox:has(:required) .nc-checkbox__label::after {
+  content: ' *';
+  content: ' *' / '';
+  color: var(--color-primary);
 }

@@ -6,21 +6,20 @@
 .nc-select {
   &__field {
     position: relative;
+    font-size: var(--control-font-size);
 
-    // The chevron, in place of the browser's arrow: two borders of a turned
-    // square, which forced colours keep. A click on it reaches the select.
+    // The arrow, in place of the browser's: a triangle. A click on it reaches
+    // the select.
     &::after {
       content: '';
       position: absolute;
       inset-block-start: 50%;
-      inset-inline-end: calc(var(--space-3) + 0.25em);
-      inline-size: 0.4em;
-      block-size: 0.4em;
-      border: solid var(--color-text-muted);
-      // Physical sides: it points down in every writing direction
-      border-width: 0 0.1em 0.1em 0;
-      translate: 0 -70%;
-      rotate: 45deg;
+      inset-inline-end: var(--control-padding-inline);
+      inline-size: 0.625rem;
+      block-size: 0.3125rem;
+      background: var(--color-text-muted);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      translate: 0 -50%;
       pointer-events: none;
     }
   }
@@ -28,12 +27,14 @@
   &__control {
     appearance: none;
     inline-size: 100%;
-    padding: var(--space-2) var(--space-3);
-    // Room for the chevron, so a long choice never runs under it
-    padding-inline-end: calc(var(--space-3) * 2 + 1em);
+    min-block-size: var(--control-height);
+    padding: $control-padding-block var(--control-padding-inline);
+    // Room for the arrow, so a long choice never runs under it
+    padding-inline-end: calc(var(--control-padding-inline) * 2 + 1em);
     border: var(--border-width-thin) solid var(--color-border-strong);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-control);
     background: var(--color-background);
+    box-shadow: var(--shadow-well);
     line-height: var(--line-height-normal);
     text-overflow: ellipsis;
 
@@ -70,6 +71,12 @@
   // Forced colours keep the border; GrayText marks a disabled select without the
   // fading that would make it hard to see
   @include forced-colors {
+    // Its fill is what draws it, so it keeps a system colour
+    &__field::after {
+      forced-color-adjust: none;
+      background: CanvasText;
+    }
+
     &__control:disabled {
       border-color: GrayText;
       color: GrayText;
@@ -77,7 +84,7 @@
     }
 
     &__field:has(> .nc-select__control:disabled)::after {
-      border-color: GrayText;
+      background: GrayText;
       opacity: 1;
     }
   }

@@ -55,6 +55,11 @@
   --control-padding-inline: 0.875rem;
   --control-font-size: 0.9375rem;
 
+  // Safari on iOS zooms in on a field whose text is under 16px
+  @media (pointer: coarse) {
+    --control-font-size: 1rem;
+  }
+
   /* Layout */
 
   // A 1112px column, then 88% of a larger screen up to 1440px, so it gets room
