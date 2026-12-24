@@ -151,7 +151,7 @@ Page
 - [ ] Checkbox
 - [ ] Radio button
 - [x] Switch ([components](docs/components.md#formswitch))
-- [ ] Form field: label, hint and error message around any control
+- [x] Form field: label, hint and error message around any control ([components](docs/components.md#formfield))
 - [ ] Validation
 
 **Done when:** a contact form can be built from these components, works with the keyboard and announces errors to screen readers.

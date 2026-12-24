@@ -15,7 +15,7 @@ describe('FormInput', () => {
     expect(input.classes()).toContain('nc-input__control')
     expect(input.attributes('type')).toBe('text')
     expect(input.attributes('name')).toBe('email')
-    expect(wrapper.get('label').classes()).toContain('nc-input__label')
+    expect(wrapper.get('label').classes()).toContain('nc-field__label')
   })
 
   it('links the label to the input', async () => {
@@ -711,6 +711,53 @@ describe('FormInput', () => {
     expect(input.attributes('disabled')).toBeDefined()
     expect(input.attributes('aria-invalid')).toBe('true')
     expect(wrapper.attributes('required')).toBeUndefined()
+  })
+
+  it('shows its hint and links it to the input', async () => {
+    const wrapper = await mountSuspended(FormInput, {
+      props: { ...required, hint: 'Only for the invoice' },
+    })
+    const id = wrapper.get('input').attributes('aria-describedby')
+
+    expect(wrapper.get(`[id="${id}"]`).text()).toBe('Only for the invoice')
+    expect(wrapper.get('input').attributes('aria-invalid')).toBeUndefined()
+  })
+
+  it('shows an error as it comes and goes, on the same input', async () => {
+    const wrapper = await mountSuspended(FormInput, { props: required })
+    const input = wrapper.get('input')
+    const element = input.element
+
+    await wrapper.setProps({ error: 'Enter your email address' })
+    expect(input.attributes('aria-invalid')).toBe('true')
+    const id = input.attributes('aria-describedby')
+    expect(wrapper.get(`[id="${id}"]`).text()).toBe('Enter your email address')
+
+    await wrapper.setProps({ error: undefined })
+    expect(input.attributes('aria-invalid')).toBeUndefined()
+    expect(input.attributes('aria-describedby')).toBeUndefined()
+    expect(wrapper.get('input').element).toBe(element)
+  })
+
+  it('reads the error, the hint, the site description, then its own', async () => {
+    const wrapper = await mountSuspended(FormInput, {
+      props: {
+        ...required,
+        id: 'email',
+        type: 'email',
+        variant: 'floating',
+        hint: 'Only for the invoice',
+        error: 'Enter your email address',
+      },
+      attrs: { 'aria-describedby': 'site-note', 'aria-invalid': 'false' },
+    })
+    const input = wrapper.get('input')
+
+    expect(input.attributes('aria-describedby')).toBe(
+      'email-error email-hint site-note email-domains',
+    )
+    expect(input.attributes('aria-invalid')).toBe('true')
+    expect(wrapper.attributes('data-variant')).toBe('floating')
   })
 
   describe('tel', () => {

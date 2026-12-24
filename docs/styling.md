@@ -32,12 +32,13 @@ layers/design/app/assets/scss/
 │   ├── _button.scss       .nc-button
 │   ├── _card.scss         .nc-card
 │   ├── _divider.scss      .nc-divider
+│   ├── _field.scss        .nc-field, around every form control
 │   ├── _icon.scss         .nc-icon
 │   ├── _image.scss        .nc-image
 │   ├── _input.scss        .nc-input; the flag font of its country picker
 │   ├── _link.scss         .nc-link
 │   ├── _spinner.scss      .nc-spinner
-│   └── _switch.scss       .nc-switch
+│   └── _switch.scss       .nc-switch, and its field
 └── utilities/
     └── _utilities.scss    .nc-flow, .nc-visually-hidden
 ```

@@ -24,6 +24,7 @@ Nuxt registers components with their folder as a prefix, so the name to use in t
 | `<BaseSpinner>`         | `layers/primitives/app/components/base/Spinner.vue`         | Ready  | Shows that something is loading  |
 | `<BaseAlert>`           | `layers/primitives/app/components/base/Alert.vue`           | Ready  | A static message in a status     |
 | `<BaseImage>`           | `layers/primitives/app/components/base/Image.vue`           | Ready  | An image that does not shift     |
+| `<FormField>`           | `layers/primitives/app/components/form/Field.vue`           | Ready  | Label, hint, error on a control  |
 | `<FormInput>`           | `layers/primitives/app/components/form/Input.vue`           | Ready  | A labelled single-line field     |
 | `<FormTextarea>`        | `layers/primitives/app/components/form/Textarea.vue`        | Stub   | Multi-line text inputs (phase 5) |
 | `<FormSwitch>`          | `layers/primitives/app/components/form/Switch.vue`          | Ready  | On/off toggle                    |
@@ -418,6 +419,108 @@ No events, no slots. `srcset`, `sizes` and the props of the component in `as` fa
 
 **Accessibility:** `alt` is required, so it is never forgotten: describe what the image shows, or pass `''` for an image that is only decoration.
 
+## FormField
+
+The label, the hint and the error message around one form control. Every form control of Nuxt Core has one inside and takes the same `label`, `hint` and `error` props, so a site writes one tag per field. Use `<FormField>` itself around a control Nuxt Core does not have, or one from another library.
+
+```vue
+<FormField
+  v-slot="{ control }"
+  label="Budget"
+  hint="In euros, without VAT"
+  :error="budgetError"
+>
+  <input v-bind="control" v-model="budget" type="range" name="budget" />
+</FormField>
+```
+
+| Prop          | Type      | Default | Description                                                                                                               |
+| ------------- | --------- | ------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `label`       | `string`  | None    | The visible label, and the accessible name of the control. Leave it out for a control that has its own, such as a switch  |
+| `hint`        | `string`  | None    | Help that is always shown under the control, such as the expected format                                                  |
+| `error`       | `string`  | None    | What is wrong with the value, under the hint. The control is invalid while there is one; an empty string is no error      |
+| `id`          | `string`  | Unique  | The control's id; a unique one is generated when it is not given                                                          |
+| `describedBy` | `string`  | None    | The ids of other elements that describe the control, separated by spaces; read after the error and the hint               |
+| `group`       | `boolean` | `false` | For what a `<label>` cannot name: a group of controls, such as radio buttons, or a control that is no native form element |
+
+It emits no events.
+
+| Slot      | Content                                                                                                                                         |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `default` | The control. The slot gives `control`, the attributes that link it to the label, the hint and the error: bind them to the control with `v-bind` |
+
+`control` holds only what applies:
+
+| Attribute          | When                     | Value                                                           |
+| ------------------ | ------------------------ | --------------------------------------------------------------- |
+| `id`               | Always                   | The `id` prop, or the generated id                              |
+| `aria-describedby` | Something describes it   | The ids of the error, the hint and `describedBy`, in that order |
+| `aria-invalid`     | There is an error        | `true`                                                          |
+| `aria-labelledby`  | With `group` and `label` | The id of the label                                             |
+
+### Building a control on it
+
+A control that comes with Nuxt Core has a `<FormField>` as its root and passes its own `label`, `hint`, `error` and `id` props on to it:
+
+```vue
+<template>
+  <FormField
+    :id="props.id"
+    class="nc-example"
+    :class="attrs.class"
+    :style="attrs.style as StyleValue"
+    :label="props.label"
+    :hint="props.hint"
+    :error="props.error"
+    :described-by="describedBy"
+  >
+    <template #default="{ control }">
+      <input
+        v-bind="{ ...controlAttrs, ...control }"
+        v-model="model"
+        class="nc-example__control"
+        :name="props.name"
+      />
+    </template>
+  </FormField>
+</template>
+
+<script setup lang="ts">
+import type { StyleValue } from 'vue'
+
+defineOptions({ inheritAttrs: false })
+
+const props = defineProps<{
+  name: string
+  label: string
+  hint?: string
+  error?: string
+  id?: string
+}>()
+
+const model = defineModel<string>({ default: '' })
+
+const attrs = useAttrs()
+const controlAttrs = computed(() => {
+  const { class: _class, style: _style, ...rest } = attrs
+  return rest
+})
+const describedBy = computed(
+  () => attrs['aria-describedby'] as string | undefined,
+)
+</script>
+```
+
+- **Attributes:** `class` and `style` go to the root, everything else to the control. Bind `control` after the site's attributes: it already holds the site's `aria-describedby`, and leaves the site's `aria-invalid` alone while there is no error.
+- **Own descriptions:** a control that describes itself adds the id to `describedBy`, after the site's, as [`<FormInput>`](#forminput) does with its email suggestion. When it needs the control's id outside the slot, it calls `useId()` itself and passes the result as `id`.
+- **A label beside the control**, as in a switch or a checkbox: do not pass `label`, and render the label in the slot. A `<label>` there needs `:for="control.id"`.
+- **A group**, such as radio buttons: pass `group`, bind `control` to the element with the role, `<div role="radiogroup">`, and give each choice its own id and label.
+- **Styles:** `.nc-field` already styles the label, the hint, the error and the space between them. A control's stylesheet only styles the control, with its `[aria-invalid='true']` state.
+
+**Hooks:** the root `<div>` has the class `nc-field`; its parts are `nc-field__label`, the `<label>` (a `<span>` with `group`), `nc-field__hint` and `nc-field__error`. The error is always in the page and empty without an error, so style its spacing with `:not(:empty)`, and never hide it with `display: none`: screen readers would miss the first message. The invalid state is the control's own `[aria-invalid="true"]`.
+
+**Accessibility:** the `<label>` is linked to the control by its id, and names it for screen readers. A click on it does not focus the control: only a click on the control itself does. The error and the hint are the control's description, so screen readers read them when it gets focus, the error first. The error is also a polite live region: it is read out as soon as it appears or changes, without moving the focus. It is read without the name of the field, so write a message that stands on its own: "Enter your email address", not "Required". The message is text, never only a colour. An error does not stop the form from being sent.
+
 ## FormInput
 
 A single-line text field with its label. For several lines, use a textarea (roadmap phase 5).
@@ -428,6 +531,8 @@ A single-line text field with its label. For several lines, use a textarea (road
   type="email"
   name="email"
   label="Email"
+  hint="Only to send your invoice"
+  :error="emailError"
   autocomplete="email"
   required
 />
@@ -468,6 +573,8 @@ A single-line text field with its label. For several lines, use a textarea (road
 | --------------------- | --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `name`                | `string`                                                                                                                    | Required                                                                                          | The key of its value when the form is submitted                                                                                                           |
 | `label`               | `string`                                                                                                                    | Required                                                                                          | The visible label, and the accessible name                                                                                                                |
+| `hint`                | `string`                                                                                                                    | None                                                                                              | Help that is always shown under the field, such as the expected format; read with the field                                                               |
+| `error`               | `string`                                                                                                                    | None                                                                                              | What is wrong with the value, under the field: marks the input as invalid, and is read out as soon as it appears                                          |
 | `type`                | `'text' \| 'email' \| 'password' \| 'confirm-password' \| 'search' \| 'url' \| 'tel' \| 'number'`                           | `'text'`                                                                                          | The kind of text: it picks the mobile keyboard and the browser's checks                                                                                   |
 | `modelValue`          | `string`                                                                                                                    | `''`                                                                                              | The value; bound with `v-model`                                                                                                                           |
 | `id`                  | `string`                                                                                                                    | Unique                                                                                            | The input's id; a unique one is generated when it is not given                                                                                            |
@@ -545,9 +652,9 @@ By default (`focus-style="border"`), keyboard focus does not draw the [focus rin
 
 Other attributes, such as `required`, `disabled`, `aria-invalid` and `aria-describedby`, fall through to the `<input>`; `class` and `style` stay on the root, for the site's layout.
 
-**Hooks:** the root `<div>` has the class `nc-input`, `data-variant` (`default`, `floating`), `data-focus-style` (`ring`, `border`), `data-filled` while it has a value, `data-icon` while it shows an icon and, in `tel`, `data-country` with the picked country's code (`BE`); its parts are `nc-input__label`, `nc-input__field` (around the icon, the country picker and the input), `nc-input__icon`, a [`BaseIcon`](#baseicon), `nc-input__country`, the country picker of `tel`, with `data-open` while its list is open: `nc-input__country-button`, with `aria-expanded`, holds `nc-input__country-flag`, `nc-input__country-dial` (the calling code) and `nc-input__country-chevron`, a [`BaseIcon`](#baseicon); `nc-input__country-list`, the open list, holds `nc-input__country-search`, the search field, `nc-input__country-options`, the `<ul role="listbox">`, whose `nc-input__country-option` items have `aria-selected` (`true` on the picked country) and `data-active` (the one the arrows are on), each with a flag, `nc-input__country-name` and a dial, and `nc-input__country-empty`, the status that says when nothing matches (empty otherwise); `nc-input__suggestion`, the grey suggestion of `email`, over the input, whose `nc-input__suggestion-typed` holds the typed part, hidden, to push the suggestion after it; `nc-input__hint`, the `<kbd>` Tab key shown with it, while the root has `data-suggesting`; `nc-input__control`, the `<input>`, and `nc-input__toggle`, the show/hide `<button>` of a password, with `aria-pressed` (`true` while the password shows). Its states are the input's own: `:disabled`, `[readonly]` and `[aria-invalid="true"]`. A read-only input focused by a click or a tap also has `data-pointer-focus`, until it loses focus: browsers match `:focus-visible` on any focus of a text field, so this is how to keep its focus ring for keyboard users only. A click on the label does not focus the input, whatever its type: only a click on the input itself does.
+**Hooks:** the root is a [`FormField`](#formfield), whose label, hint and error it uses, with the class `nc-input` as well, `data-variant` (`default`, `floating`), `data-focus-style` (`ring`, `border`), `data-filled` while it has a value, `data-icon` while it shows an icon and, in `tel`, `data-country` with the picked country's code (`BE`); its parts are `nc-input__field` (around the icon, the country picker and the input), `nc-input__icon`, a [`BaseIcon`](#baseicon), `nc-input__country`, the country picker of `tel`, with `data-open` while its list is open: `nc-input__country-button`, with `aria-expanded`, holds `nc-input__country-flag`, `nc-input__country-dial` (the calling code) and `nc-input__country-chevron`, a [`BaseIcon`](#baseicon); `nc-input__country-list`, the open list, holds `nc-input__country-search`, the search field, `nc-input__country-options`, the `<ul role="listbox">`, whose `nc-input__country-option` items have `aria-selected` (`true` on the picked country) and `data-active` (the one the arrows are on), each with a flag, `nc-input__country-name` and a dial, and `nc-input__country-empty`, the status that says when nothing matches (empty otherwise); `nc-input__suggestion`, the grey suggestion of `email`, over the input, whose `nc-input__suggestion-typed` holds the typed part, hidden, to push the suggestion after it; `nc-input__hint`, the `<kbd>` Tab key shown with it, while the root has `data-suggesting`; `nc-input__control`, the `<input>`, and `nc-input__toggle`, the show/hide `<button>` of a password, with `aria-pressed` (`true` while the password shows). Its states are the input's own: `:disabled`, `[readonly]` and `[aria-invalid="true"]`. A read-only input focused by a click or a tap also has `data-pointer-focus`, until it loses focus: browsers match `:focus-visible` on any focus of a text field, so this is how to keep its focus ring for keyboard users only.
 
-**Accessibility:** a native `<input>` with a `<label>` linked by its id, so clicking the label focuses it and screen readers read the label as its name. Each input gets its own id from `useId()`, the same on the server and in the browser. A placeholder disappears as soon as the visitor types, so it never holds the label or an instruction. Set `aria-invalid="true"` and link the error message with `aria-describedby`; the red border alone tells nothing to someone who cannot see it. A field about the visitor (their name, email, phone, address) needs its exact `autocomplete` value, not the default `on`: browsers then fill it in, and [WCAG 1.3.5](https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose.html) asks for it. `password` defaults to `current-password`, to sign in; on a sign-up form, pass `new-password` to it, as `confirm-password` already has, so password managers suggest a new password instead of the saved one. The grey suggestion and the Tab key of `email` are hidden from screen readers. Instead, the input has `aria-autocomplete="inline"`, the ARIA way to say that it completes what is typed, and a description, `suggestDomainsLabel`, linked by `aria-describedby` after any description of the site's own, such as an error message: screen readers read "Suggests an email domain as you type; Tab fills it in" when the field gets focus. The icon is decorative and hidden from screen readers: the label names the field. The show/hide button is a toggle button, after the input in the tab order: screen readers announce it as "Show password, toggle button", pressed or not, and Space or Enter switches it. The country picker of `tel` follows the [combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/) of the ARIA practices. It is a button before the input in the tab order, named like "Country code: Belgium (+32)"; Enter, Space or the arrow keys open its list and move the focus to the search field. The search filters by name (accents ignored), ISO code or calling code, best matches first; the arrows, Page Up and Page Down move through the countries while the focus stays in the search, which names the current one through `aria-activedescendant`; Enter picks it and moves the focus to the number, and Escape closes the list and goes back to the button. Tab or a click elsewhere closes it too. When nothing matches, a status tells screen readers. A read-only or disabled `tel` disables its picker too.
+**Accessibility:** a native `<input>` with a `<label>` linked by its id, so screen readers read the label as its name. A click on the label does not focus the input, whatever its type: only a click on the input itself does. Each input gets its own id from `useId()`, the same on the server and in the browser. A placeholder disappears as soon as the visitor types, so it never holds the label or an instruction. Pass the message of an invalid value as `error`: it marks the input with `aria-invalid`, is read out as it appears, and is read again with the input, as [`FormField`](#formfield) explains. A site that shows its message elsewhere sets `aria-invalid="true"` and links the message with `aria-describedby` instead; the red border alone tells nothing to someone who cannot see it. A field about the visitor (their name, email, phone, address) needs its exact `autocomplete` value, not the default `on`: browsers then fill it in, and [WCAG 1.3.5](https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose.html) asks for it. `password` defaults to `current-password`, to sign in; on a sign-up form, pass `new-password` to it, as `confirm-password` already has, so password managers suggest a new password instead of the saved one. The grey suggestion and the Tab key of `email` are hidden from screen readers. Instead, the input has `aria-autocomplete="inline"`, the ARIA way to say that it completes what is typed, and a description, `suggestDomainsLabel`, linked by `aria-describedby` after the error, the hint and any description of the site's own: screen readers read "Suggests an email domain as you type; Tab fills it in" when the field gets focus. The icon is decorative and hidden from screen readers: the label names the field. The show/hide button is a toggle button, after the input in the tab order: screen readers announce it as "Show password, toggle button", pressed or not, and Space or Enter switches it. The country picker of `tel` follows the [combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/) of the ARIA practices. It is a button before the input in the tab order, named like "Country code: Belgium (+32)"; Enter, Space or the arrow keys open its list and move the focus to the search field. The search filters by name (accents ignored), ISO code or calling code, best matches first; the arrows, Page Up and Page Down move through the countries while the focus stays in the search, which names the current one through `aria-activedescendant`; Enter picks it and moves the focus to the number, and Escape closes the list and goes back to the button. Tab or a click elsewhere closes it too. When nothing matches, a status tells screen readers. A read-only or disabled `tel` disables its picker too.
 
 ## FormSwitch
 
@@ -555,11 +662,18 @@ An on/off control that applies at once, such as dark mode. For a choice submitte
 
 ```vue
 <FormSwitch v-model="isDark">Dark mode</FormSwitch>
+
+<FormSwitch v-model="alerts" hint="At most one a day" :error="alertsError">
+  Email alerts
+</FormSwitch>
 ```
 
-| Prop         | Type      | Default | Description                            |
-| ------------ | --------- | ------- | -------------------------------------- |
-| `modelValue` | `boolean` | `false` | Whether it is on; bound with `v-model` |
+| Prop         | Type      | Default | Description                                                                                                                 |
+| ------------ | --------- | ------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `modelValue` | `boolean` | `false` | Whether it is on; bound with `v-model`                                                                                      |
+| `hint`       | `string`  | None    | Help that is always shown under the switch; read with it                                                                    |
+| `error`      | `string`  | None    | What is wrong, such as a change that could not be saved: marks the switch as invalid, and is read out as soon as it appears |
+| `id`         | `string`  | Unique  | The button's id; a unique one is generated when it is not given                                                             |
 
 | Event               | Payload   | When                        |
 | ------------------- | --------- | --------------------------- |
@@ -569,9 +683,11 @@ An on/off control that applies at once, such as dark mode. For a choice submitte
 | --------- | ---------------------------- |
 | `default` | The visible label (optional) |
 
-**Hooks:** the root `<button>` has the class `nc-switch` and `aria-checked` (`true`, `false`); its parts are `nc-switch__track`, `nc-switch__thumb` and `nc-switch__label`. `disabled` falls through to the button.
+Other attributes, such as `disabled` and `aria-label`, fall through to the `<button>`; `class` and `style` stay on the root, for the site's layout.
 
-**Accessibility:** a `<button role="switch">`, so Tab focuses it, Space or Enter toggles it, and screen readers announce it as on or off. Its accessible name is the slot; without one, give it an `aria-label`. The track is hidden from assistive technology.
+**Hooks:** the root is a [`FormField`](#formfield), `nc-field`, whose hint and error it uses. In it, the `<button>` has the class `nc-switch`, `aria-checked` (`true`, `false`) and, with an error, `aria-invalid="true"`; its parts are `nc-switch__track`, `nc-switch__thumb` and `nc-switch__label`.
+
+**Accessibility:** a `<button role="switch">`, so Tab focuses it, Space or Enter toggles it, and screen readers announce it as on or off. Its accessible name is the slot; without one, give it an `aria-label`. The hint and the error are its description, as [`FormField`](#formfield) explains. The track is hidden from assistive technology.
 
 ## Layouts
 

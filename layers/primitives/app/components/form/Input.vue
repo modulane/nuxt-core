@@ -1,8 +1,13 @@
 <template>
-  <div
+  <FormField
+    :id="inputId"
     class="nc-input"
     :class="attrs.class"
-    :style="attrs.style"
+    :style="attrs.style as StyleValue"
+    :label="props.label"
+    :hint="props.hint"
+    :error="props.error"
+    :described-by="describedBy"
     :data-variant="props.variant"
     :data-focus-style="props.focusStyle"
     :data-filled="model !== '' || undefined"
@@ -10,51 +15,164 @@
     :data-suggesting="suggestion ? true : undefined"
     :data-country="isPhone ? country.code : undefined"
   >
-    <label :for="inputId" class="nc-input__label" @click="onLabelClick">{{
-      props.label
-    }}</label>
-    <div class="nc-input__field">
-      <BaseIcon v-if="hasIcon" class="nc-input__icon">
-        <slot name="icon">
-          <svg
-            viewBox="0 0 24 24"
-            width="1em"
-            height="1em"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-          >
-            <circle cx="11" cy="11" r="7" />
-            <path d="m20 20-4-4" />
-          </svg>
-        </slot>
-      </BaseIcon>
-      <div
-        v-if="isPhone"
-        class="nc-input__country"
-        :data-open="listOpen || undefined"
-        @focusout="onPickerFocusOut"
-      >
-        <button
-          ref="countryButton"
-          type="button"
-          class="nc-input__country-button"
-          :aria-label="`${props.countryLabel}: ${countryName(country.code)} (+${country.dial})`"
-          aria-haspopup="listbox"
-          :aria-expanded="listOpen"
-          :aria-controls="listOpen ? listId : undefined"
-          :disabled="isDisabled || props.readonly"
-          @click="listOpen ? closeList() : openList()"
-          @keydown="onButtonKeydown"
+    <template #default="{ control: fieldAttrs }">
+      <div class="nc-input__field">
+        <BaseIcon v-if="hasIcon" class="nc-input__icon">
+          <slot name="icon">
+            <svg
+              viewBox="0 0 24 24"
+              width="1em"
+              height="1em"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-4-4" />
+            </svg>
+          </slot>
+        </BaseIcon>
+        <div
+          v-if="isPhone"
+          class="nc-input__country"
+          :data-open="listOpen || undefined"
+          @focusout="onPickerFocusOut"
         >
-          <span class="nc-input__country-flag" aria-hidden="true">{{
-            flag(country.code)
-          }}</span>
-          <span class="nc-input__country-dial" aria-hidden="true"
-            >+{{ country.dial }}</span
+          <button
+            ref="countryButton"
+            type="button"
+            class="nc-input__country-button"
+            :aria-label="`${props.countryLabel}: ${countryName(country.code)} (+${country.dial})`"
+            aria-haspopup="listbox"
+            :aria-expanded="listOpen"
+            :aria-controls="listOpen ? listId : undefined"
+            :disabled="isDisabled || props.readonly"
+            @click="listOpen ? closeList() : openList()"
+            @keydown="onButtonKeydown"
           >
-          <BaseIcon class="nc-input__country-chevron">
+            <span class="nc-input__country-flag" aria-hidden="true">{{
+              flag(country.code)
+            }}</span>
+            <span class="nc-input__country-dial" aria-hidden="true"
+              >+{{ country.dial }}</span
+            >
+            <BaseIcon class="nc-input__country-chevron">
+              <svg
+                viewBox="0 0 24 24"
+                width="1em"
+                height="1em"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </BaseIcon>
+          </button>
+          <div v-if="listOpen" class="nc-input__country-list">
+            <input
+              ref="countrySearch"
+              v-model="query"
+              class="nc-input__country-search"
+              type="text"
+              role="combobox"
+              aria-expanded="true"
+              aria-autocomplete="list"
+              :aria-controls="listId"
+              :aria-activedescendant="
+                activeCode ? optionId(activeCode) : undefined
+              "
+              :aria-label="props.searchCountryLabel"
+              :placeholder="props.searchCountryLabel"
+              autocomplete="off"
+              spellcheck="false"
+              @keydown="onSearchKeydown"
+            />
+            <ul
+              :id="listId"
+              ref="optionList"
+              role="listbox"
+              class="nc-input__country-options"
+              :aria-label="props.countryLabel"
+            >
+              <li
+                v-for="option in filteredOptions"
+                :id="optionId(option.code)"
+                :key="option.code"
+                role="option"
+                class="nc-input__country-option"
+                :aria-selected="option.code === country.code"
+                :data-active="option.code === activeCode || undefined"
+                @mousedown.prevent
+                @pointermove="activeCode = option.code"
+                @click="pickCountry(option.code)"
+              >
+                <span class="nc-input__country-flag" aria-hidden="true">{{
+                  option.flag
+                }}</span>
+                <span class="nc-input__country-name">{{ option.name }}</span>
+                <span class="nc-input__country-dial">+{{ option.dial }}</span>
+              </li>
+            </ul>
+            <p class="nc-input__country-empty" role="status">
+              {{ filteredOptions.length ? '' : props.noCountryLabel }}
+            </p>
+          </div>
+        </div>
+        <!-- email: the suggested domain, in grey after what was typed; the typed
+        part is there, hidden, only to push the suggestion after it -->
+        <span v-if="suggestion" class="nc-input__suggestion" aria-hidden="true"
+          ><span class="nc-input__suggestion-typed">{{ model }}</span
+          >{{ suggestion }}</span
+        >
+        <!-- email: tells that Tab fills the suggestion in; screen readers get the
+        description instead -->
+        <kbd v-if="suggestion" class="nc-input__hint" aria-hidden="true"
+          >Tab</kbd
+        >
+        <!-- Hidden, and still read as the input's description -->
+        <span v-if="suggestsDomains" :id="hintId" hidden>{{
+          props.suggestDomainsLabel
+        }}</span>
+        <input
+          v-bind="{ ...controlAttrs, ...fieldAttrs }"
+          ref="control"
+          class="nc-input__control"
+          :value="isPhone ? national : model"
+          :type="nativeType"
+          :inputmode="props.type === 'number' ? 'numeric' : undefined"
+          :name="isPhone ? undefined : props.name"
+          :minlength="props.minlength"
+          :maxlength="props.maxlength"
+          :pattern="props.pattern"
+          :placeholder="placeholder"
+          :readonly="props.readonly"
+          :autocomplete="autocomplete"
+          :aria-autocomplete="suggestsDomains ? 'inline' : undefined"
+          :data-pointer-focus="pointerFocus || undefined"
+          @beforeinput="onBeforeInput"
+          @input="onInput"
+          @change="onCommit"
+          @keydown.enter="onCommit"
+          @keydown.tab.exact="acceptSuggestion"
+          @pointerdown="pointerFocus = props.readonly"
+          @focus="focused = true"
+          @blur="onBlur"
+        />
+        <button
+          v-if="isPassword"
+          type="button"
+          class="nc-input__toggle"
+          :aria-label="props.showPasswordLabel"
+          :aria-pressed="revealed"
+          :aria-controls="inputId"
+          :disabled="isDisabled"
+          @click="revealed = !revealed"
+        >
+          <BaseIcon>
             <svg
               viewBox="0 0 24 24"
               width="1em"
@@ -65,140 +183,27 @@
               stroke-linecap="round"
               stroke-linejoin="round"
             >
-              <path d="m6 9 6 6 6-6" />
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+              <circle cx="12" cy="12" r="3" />
+              <path v-if="revealed" d="m3 3 18 18" />
             </svg>
           </BaseIcon>
         </button>
-        <div v-if="listOpen" class="nc-input__country-list">
-          <input
-            ref="countrySearch"
-            v-model="query"
-            class="nc-input__country-search"
-            type="text"
-            role="combobox"
-            aria-expanded="true"
-            aria-autocomplete="list"
-            :aria-controls="listId"
-            :aria-activedescendant="
-              activeCode ? optionId(activeCode) : undefined
-            "
-            :aria-label="props.searchCountryLabel"
-            :placeholder="props.searchCountryLabel"
-            autocomplete="off"
-            spellcheck="false"
-            @keydown="onSearchKeydown"
-          />
-          <ul
-            :id="listId"
-            ref="optionList"
-            role="listbox"
-            class="nc-input__country-options"
-            :aria-label="props.countryLabel"
-          >
-            <li
-              v-for="option in filteredOptions"
-              :id="optionId(option.code)"
-              :key="option.code"
-              role="option"
-              class="nc-input__country-option"
-              :aria-selected="option.code === country.code"
-              :data-active="option.code === activeCode || undefined"
-              @mousedown.prevent
-              @pointermove="activeCode = option.code"
-              @click="pickCountry(option.code)"
-            >
-              <span class="nc-input__country-flag" aria-hidden="true">{{
-                option.flag
-              }}</span>
-              <span class="nc-input__country-name">{{ option.name }}</span>
-              <span class="nc-input__country-dial">+{{ option.dial }}</span>
-            </li>
-          </ul>
-          <p class="nc-input__country-empty" role="status">
-            {{ filteredOptions.length ? '' : props.noCountryLabel }}
-          </p>
-        </div>
       </div>
-      <!-- email: the suggested domain, in grey after what was typed; the typed
-      part is there, hidden, only to push the suggestion after it -->
-      <span v-if="suggestion" class="nc-input__suggestion" aria-hidden="true"
-        ><span class="nc-input__suggestion-typed">{{ model }}</span
-        >{{ suggestion }}</span
-      >
-      <!-- email: tells that Tab fills the suggestion in; screen readers get the
-      description instead -->
-      <kbd v-if="suggestion" class="nc-input__hint" aria-hidden="true">Tab</kbd>
-      <!-- Hidden, and still read as the input's description -->
-      <span v-if="suggestsDomains" :id="hintId" hidden>{{
-        props.suggestDomainsLabel
-      }}</span>
+      <!-- tel: the form sends the whole international number, +32470123456 -->
       <input
-        v-bind="controlAttrs"
-        :id="inputId"
-        ref="control"
-        class="nc-input__control"
-        :value="isPhone ? national : model"
-        :type="nativeType"
-        :inputmode="props.type === 'number' ? 'numeric' : undefined"
-        :name="isPhone ? undefined : props.name"
-        :minlength="props.minlength"
-        :maxlength="props.maxlength"
-        :pattern="props.pattern"
-        :placeholder="placeholder"
-        :readonly="props.readonly"
-        :autocomplete="autocomplete"
-        :aria-autocomplete="suggestsDomains ? 'inline' : undefined"
-        :aria-describedby="describedBy"
-        :data-pointer-focus="pointerFocus || undefined"
-        @beforeinput="onBeforeInput"
-        @input="onInput"
-        @change="onCommit"
-        @keydown.enter="onCommit"
-        @keydown.tab.exact="acceptSuggestion"
-        @pointerdown="pointerFocus = props.readonly"
-        @focus="focused = true"
-        @blur="onBlur"
-      />
-      <button
-        v-if="isPassword"
-        type="button"
-        class="nc-input__toggle"
-        :aria-label="props.showPasswordLabel"
-        :aria-pressed="revealed"
-        :aria-controls="inputId"
+        v-if="isPhone"
+        type="hidden"
+        :name="props.name"
+        :value="model"
         :disabled="isDisabled"
-        @click="revealed = !revealed"
-      >
-        <BaseIcon>
-          <svg
-            viewBox="0 0 24 24"
-            width="1em"
-            height="1em"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
-            <circle cx="12" cy="12" r="3" />
-            <path v-if="revealed" d="m3 3 18 18" />
-          </svg>
-        </BaseIcon>
-      </button>
-    </div>
-    <!-- tel: the form sends the whole international number, +32470123456 -->
-    <input
-      v-if="isPhone"
-      type="hidden"
-      :name="props.name"
-      :value="model"
-      :disabled="isDisabled"
-    />
-  </div>
+      />
+    </template>
+  </FormField>
 </template>
 
 <script lang="ts" setup>
+import type { StyleValue } from 'vue'
 import {
   COUNTRIES,
   findCountry,
@@ -285,8 +290,13 @@ const props = withDefaults(
     suggestDomainsLabel?: string
     id?: string
     name: string
-    // The accessible name, and the only text the input renders
+    // The visible label, and the accessible name
     label: string
+    // Help that is always shown under the field, such as the expected format
+    hint?: string
+    // What is wrong with the value: marks the input as invalid, and is read out
+    // as soon as it appears
+    error?: string
   }>(),
   {
     type: 'text',
@@ -326,12 +336,6 @@ const isPhone = computed(() => props.type === 'tel')
 // :focus-visible on any focus of a text field, even one that cannot be typed in,
 // so CSS alone cannot keep the focus ring for keyboard users only.
 const pointerFocus = ref(false)
-
-// A click on the label does not focus the input: only the input itself does.
-// The label still names it for screen readers.
-const onLabelClick = (event: MouseEvent) => {
-  event.preventDefault()
-}
 
 // password and confirm-password: shown as text while the toggle is pressed
 const revealed = ref(false)
@@ -846,7 +850,8 @@ const isDisabled = computed(
 const autoId = useId()
 const inputId = computed(() => props.id ?? autoId)
 
-// email: the suggestion's description, after the site's own, such as an error
+// Read after the field's error and hint: the site's own descriptions, then the
+// one of the email suggestion
 const hintId = computed(() => `${inputId.value}-domains`)
 const describedBy = computed(
   () =>

@@ -817,7 +817,7 @@
             focus-style="ring"
             name="ring-invalid"
             label="Invalid"
-            aria-invalid="true"
+            error="Enter your name"
           />
         </BaseGrid>
 
@@ -847,7 +847,7 @@
             name="invalid"
             label="Invalid"
             autocomplete="email"
-            aria-invalid="true"
+            error="Enter an email address, such as ada@example.com"
           />
           <FormInput
             v-model="inputValues.number"
@@ -923,6 +923,58 @@
         </form>
 
         <pre class="usage"><code>{{ inputSnippet }}</code></pre>
+
+        <h3 class="subheading">Form fields</h3>
+        <p class="muted">
+          Every control takes a hint and an error. The switch shows and hides
+          the errors: a screen reader reads each one as it appears, and again
+          with its control.
+        </p>
+        <FormSwitch v-model="showErrors">Show the errors</FormSwitch>
+        <BaseGrid :columns="{ md: 2 }" :gap="4">
+          <FormInput
+            v-model="fields.email"
+            type="email"
+            name="field-email"
+            label="Email"
+            autocomplete="email"
+            hint="Only for the invoice"
+            :error="fieldError('Enter your email address')"
+          />
+          <FormInput
+            v-model="fields.phone"
+            variant="floating"
+            type="tel"
+            name="field-phone"
+            label="Phone, floating label"
+            autocomplete="tel"
+            hint="Only for the delivery"
+            :error="fieldError('Enter your phone number')"
+          />
+          <FormField
+            v-slot="{ control }"
+            label="Budget: a control of the site's own, in a field"
+            hint="In thousands of euros"
+            :error="fieldError('Choose a budget of at least 60')"
+          >
+            <input
+              v-bind="control"
+              v-model="fields.budget"
+              type="range"
+              name="field-budget"
+            />
+          </FormField>
+          <div>
+            <FormSwitch
+              v-model="fields.alerts"
+              hint="At most one a day"
+              :error="fieldError('The alerts could not be saved')"
+              >Email alerts</FormSwitch
+            >
+          </div>
+        </BaseGrid>
+
+        <pre class="usage"><code>{{ fieldSnippet }}</code></pre>
 
         <h3 class="subheading">Inventory</h3>
         <table class="table">
@@ -1260,8 +1312,22 @@ const inputSnippet = `<FormInput v-model="name" name="name" label="Name" autocom
 <FormInput v-model="phone" type="tel" name="phone" label="Phone" autocomplete="tel" />
 <FormInput v-model="phone" type="tel" name="phone" label="Phone" :countries="['BE', 'NL', 'LU']" />
 
-<!-- Link the error message, so screen readers read it -->
-<FormInput type="email" name="email" label="Email" aria-invalid="true" aria-describedby="email-error" />`
+<!-- A hint, and an error message screen readers read out -->
+<FormInput type="email" name="email" label="Email" hint="Only for the invoice" :error="emailError" />`
+const fields = reactive({
+  email: '',
+  phone: '',
+  budget: '50',
+  alerts: false,
+})
+const showErrors = ref(false)
+const fieldError = (message: string) => (showErrors.value ? message : undefined)
+const fieldSnippet = `<FormInput name="email" label="Email" hint="Only for the invoice" :error="emailError" />
+
+<!-- Around a control of your own -->
+<FormField v-slot="{ control }" label="Budget" hint="In thousands of euros" :error="budgetError">
+  <input v-bind="control" v-model="budget" type="range" name="budget" />
+</FormField>`
 
 // Mirrors the inventory in docs/components.md
 const components = [
@@ -1279,6 +1345,7 @@ const components = [
   { name: 'BaseSpinner', status: 'ready', phase: 4 },
   { name: 'BaseAlert', status: 'ready', phase: 4 },
   { name: 'BaseImage', status: 'ready', phase: 4 },
+  { name: 'FormField', status: 'ready', phase: 5 },
   { name: 'FormInput', status: 'ready', phase: 5 },
   { name: 'FormTextarea', status: 'stub', phase: 5 },
   { name: 'FormSwitch', status: 'ready', phase: 5 },

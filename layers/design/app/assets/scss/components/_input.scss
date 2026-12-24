@@ -23,17 +23,10 @@ $country-size: calc(
 );
 
 // Styles <FormInput> through its hooks: .nc-input, its parts, and the control's
-// disabled, readonly and aria-invalid states. The border focus style, the
-// default, replaces the global focus ring; the ring focus style keeps it.
+// disabled, readonly and aria-invalid states. Its label, hint and error are the
+// ones of <FormField>, in _field.scss. The border focus style, the default,
+// replaces the global focus ring; the ring focus style keeps it.
 .nc-input {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-
-  &__label {
-    font-weight: var(--font-weight-medium);
-  }
-
   &__field {
     position: relative;
     display: flex;
@@ -234,6 +227,11 @@ $country-size: calc(
     z-index: var(--z-dropdown);
   }
 
+  // An invalid number marks the whole field, not only its second half
+  &__country:has(+ &__control[aria-invalid='true']) {
+    border-color: var(--color-danger);
+  }
+
   &__country + &__control {
     border-start-start-radius: 0;
     border-end-start-radius: 0;
@@ -399,7 +397,7 @@ $country-size: calc(
   isolation: isolate;
   padding-block-start: $label-row;
 
-  .nc-input__label {
+  .nc-field__label {
     position: absolute;
     // Above the field, which is positioned too and comes after it
     z-index: 1;
@@ -417,7 +415,7 @@ $country-size: calc(
   }
 
   &:not(:focus-within, [data-filled]) {
-    .nc-input__label {
+    .nc-field__label {
       inset-block-start: calc(
         #{$label-row} + var(--border-width-thin) + var(--space-2)
       );
@@ -435,14 +433,14 @@ $country-size: calc(
     }
   }
 
-  &[data-icon]:not(:focus-within, [data-filled]) .nc-input__label {
+  &[data-icon]:not(:focus-within, [data-filled]) .nc-field__label {
     inset-inline-start: calc(
       var(--border-width-thin) + var(--space-3) * 2 + 1em
     );
   }
 
   // tel: the label rests after the country picker, where the number goes
-  &[data-country]:not(:focus-within, [data-filled]) .nc-input__label {
+  &[data-country]:not(:focus-within, [data-filled]) .nc-field__label {
     inset-inline-start: calc(
       var(--border-width-thin) + #{$country-size} + var(--border-width-thin) +
         var(--space-3)
@@ -455,7 +453,7 @@ $country-size: calc(
 
   // A browser that fills the field when the page loads sends no event, so the
   // label is raised from the CSS; an enhancement, where :has() is supported
-  &:has(.nc-input__control:autofill) .nc-input__label {
+  &:has(.nc-input__control:autofill) .nc-field__label {
     inset-block-start: 0;
     inset-inline-start: 0;
     max-inline-size: 100%;

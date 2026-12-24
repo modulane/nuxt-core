@@ -1,6 +1,13 @@
 @use '../abstracts' as *;
 
-// Styles <FormSwitch> through its hooks: .nc-switch, its parts and aria-checked
+// The field around the switch sits in a line of text or a row, as a button does
+.nc-field:has(> .nc-switch) {
+  display: inline-flex;
+  align-items: flex-start;
+}
+
+// Styles <FormSwitch> through its hooks: .nc-switch, its parts, aria-checked and
+// aria-invalid
 .nc-switch {
   @include reset-button;
 
@@ -49,6 +56,11 @@
     background: var(--color-primary-contrast);
   }
 
+  // Colour alone carries no meaning: the error message says what is wrong
+  &[aria-invalid='true'] &__track {
+    border-color: var(--color-danger);
+  }
+
   // Forced colours drop the backgrounds, and with them the thumb and the checked
   // track. Draw both with system colours instead.
   @include forced-colors {
@@ -57,7 +69,8 @@
       forced-color-adjust: none;
     }
 
-    &__track {
+    &__track,
+    &[aria-invalid='true'] &__track {
       border-color: CanvasText;
       background: Canvas;
     }
