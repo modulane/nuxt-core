@@ -12,6 +12,17 @@ const options = [
 const props = { options, name: 'contact', label: 'Contact me by' }
 
 describe('FormRadioGroup', () => {
+  it('shows its choices as cards, or as a plain list', async () => {
+    const wrapper = await mountSuspended(FormRadioGroup, {
+      props: { name: 'reply', label: 'Answer me by', options: [] },
+    })
+
+    expect(wrapper.attributes('data-variant')).toBe('card')
+
+    await wrapper.setProps({ variant: 'plain' })
+    expect(wrapper.attributes('data-variant')).toBe('plain')
+  })
+
   it('renders native radios sharing a name, none checked', async () => {
     const wrapper = await mountSuspended(FormRadioGroup, { props })
     const radios = wrapper.findAll('input')

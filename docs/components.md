@@ -875,6 +875,7 @@ One choice among a few, all of them visible: a group of native radio buttons.
 | `required`   | `boolean`                                                | `false`  | A choice must be picked: the browser blocks the form until one is                                     |
 | `disabled`   | `boolean`                                                | `false`  | Disables every choice; one choice is disabled by its own `disabled` in `options`                      |
 | `form`       | `string`                                                 | None     | The id of the `<form>` the radios belong to, when they are outside it                                 |
+| `variant`    | `'card' \| 'plain'`                                      | `'card'` | `card`: each choice in a box, side by side where there is room; `plain`: a list                       |
 
 | Event               | Payload  | When                    |
 | ------------------- | -------- | ----------------------- |
@@ -882,9 +883,11 @@ One choice among a few, all of them visible: a group of native radio buttons.
 
 It has no slots.
 
+With the design system, a `card` is a bordered box that a click picks anywhere, with the picked one outlined in `--color-primary`. Use `variant="plain"` in a narrow column of many short choices.
+
 **Attributes:** `class` and `style` go to the root, for the site's layout. Every other attribute and listener, such as `aria-describedby`, `data-*` or `@change`, goes to the `role="radiogroup"` element, where the `input` and `change` events of the radios bubble to. `required`, `disabled`, `form` and `name` are props because they belong to the radios.
 
-**Hooks:** the root is a [`FormField`](#formfield), whose label, hint and error it uses, with the class `nc-radio-group` as well. In it, `nc-radio-group__options` is the `role="radiogroup"` element, with `aria-invalid="true"`, `aria-required="true"` and `aria-disabled="true"` when they apply. Each `nc-radio-group__option` holds `nc-radio-group__control`, the `<input type="radio">`, and `nc-radio-group__label`, its `<label>`. The states of a choice are the input's own: `:checked` and `:disabled`.
+**Hooks:** the root is a [`FormField`](#formfield), whose label, hint and error it uses, with the class `nc-radio-group` as well and `data-variant` (`card`, `plain`). In it, `nc-radio-group__options` is the `role="radiogroup"` element, with `aria-invalid="true"`, `aria-required="true"` and `aria-disabled="true"` when they apply. Each `nc-radio-group__option` holds `nc-radio-group__control`, the `<input type="radio">`, and `nc-radio-group__label`, its `<label>`. The states of a choice are the input's own: `:checked` and `:disabled`.
 
 **Accessibility:** it follows the [radio group pattern](https://www.w3.org/WAI/ARIA/apg/patterns/radio/) of the ARIA practices with native radios, so the keyboard is the browser's: Tab moves into the group, on the picked choice, and out of it; the arrows move to the next or previous choice and pick it, going round at the ends and skipping disabled ones; Space picks the focused one. The group is a `role="radiogroup"` named by its visible label, in place of a `<fieldset>` and `<legend>`, as every [`FormField`](#formfield) group is. The hint and the error describe the group. A click on a choice's label picks it; a click on the group's label does nothing.
 

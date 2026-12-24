@@ -460,6 +460,7 @@
           <li class="card">
             <FormRadioGroup
               v-model="radios.disabled"
+              variant="plain"
               name="radio-disabled"
               label="Disabled group"
               :options="radioStates"
