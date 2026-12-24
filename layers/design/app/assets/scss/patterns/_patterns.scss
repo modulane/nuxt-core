@@ -25,6 +25,8 @@
 
 // A page's large title, for a heading of any level
 .nc-page-title {
+  color: var(--color-heading);
+  font-family: var(--font-family-heading);
   font-size: fluid(40px, 64px);
   font-weight: var(--font-weight-bold);
   line-height: 1.04;
@@ -90,6 +92,13 @@
   color: var(--color-primary);
   font-family: var(--font-family-mono);
   font-size: 0.8125rem;
+  // Also inside a paragraph, where other links stay underlined: its arrow and
+  // lettering set it apart
+  text-decoration-line: none;
+
+  @include hover {
+    text-decoration-line: underline;
+  }
 }
 
 // A line led by an accent dot: "Updated 2 hours ago"

@@ -449,36 +449,38 @@
           These parts build as they come into view (data-build), unless you ask
           your system for less motion.
         </p>
-        <p class="nc-eyebrow" data-build>Eyebrow</p>
-        <p class="nc-page-title" data-build="type">A page title</p>
-        <p class="nc-lead" data-build>
-          The lead paragraph under it, in the muted colour.
-        </p>
-        <BaseCard data-build>
-          <p data-build-in>A card slides in, then its own parts follow.</p>
-          <p data-build-in><span data-count>42</span> releases</p>
-        </BaseCard>
-        <h4 class="nc-section-heading" data-build>
-          Section heading
-          <span class="nc-section-heading__aside">with a note</span>
-        </h4>
-        <ul class="nc-chips" role="list">
-          <li><BaseBadge>Nuxt</BaseBadge></li>
-          <li><BaseBadge>TypeScript</BaseBadge></li>
-          <li><BaseBadge>SCSS</BaseBadge></li>
-        </ul>
-        <p class="nc-status-dot">Synced 2 hours ago</p>
-        <p>
-          <button
-            type="button"
-            class="nc-pill"
-            :aria-pressed="pressed"
-            @click="pressed = !pressed"
-          >
-            Filter
-          </button>
-          <a class="nc-more-link" href="#components">All components →</a>
-        </p>
+        <div class="nc-stack">
+          <p class="nc-eyebrow" data-build>Eyebrow</p>
+          <p class="nc-page-title" data-build="type">A page title</p>
+          <p class="nc-lead" data-build>
+            The lead paragraph under it, in the muted colour.
+          </p>
+          <BaseCard data-build>
+            <p data-build-in>A card slides in, then its own parts follow.</p>
+            <p data-build-in><span data-count>42</span> releases</p>
+          </BaseCard>
+          <h4 class="nc-section-heading" data-build>
+            Section heading
+            <span class="nc-section-heading__aside">with a note</span>
+          </h4>
+          <ul class="nc-chips" role="list">
+            <li><BaseBadge>Nuxt</BaseBadge></li>
+            <li><BaseBadge>TypeScript</BaseBadge></li>
+            <li><BaseBadge>SCSS</BaseBadge></li>
+          </ul>
+          <p class="nc-status-dot">Synced 2 hours ago</p>
+          <p>
+            <button
+              type="button"
+              class="nc-pill"
+              :aria-pressed="pressed"
+              @click="pressed = !pressed"
+            >
+              Filter
+            </button>
+            <a class="nc-more-link" href="#components">All components →</a>
+          </p>
+        </div>
 
         <h3 class="subheading">Radio states</h3>
         <p class="muted">
