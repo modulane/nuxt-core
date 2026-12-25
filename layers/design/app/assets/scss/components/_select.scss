@@ -28,7 +28,9 @@
   &__control {
     appearance: none;
     inline-size: 100%;
-    padding: var(--space-2) var(--space-3);
+    // Some browsers ignore the line height of a select
+    min-block-size: var(--control-height);
+    padding: $control-padding-block var(--space-3);
     // Room for the chevron, so a long choice never runs under it
     padding-inline-end: calc(var(--space-3) * 2 + 1em);
     border: var(--border-width-thin) solid var(--color-border-strong);

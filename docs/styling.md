@@ -219,7 +219,7 @@ The dark shadows are much stronger, or they would not show on a dark background.
 | ------------------------- | -------------------------------- | ----------------------------------------------------------- |
 | `--container-max-width`   | `max(1112px, min(88vw, 1440px))` | Maximum width of [`.nc-container`](#nc-container)           |
 | `--container-gutter`      | 1.5rem                           | Room on each side of the container                          |
-| `--control-height`        | 3rem                             | Minimum height of a medium button                           |
+| `--control-height`        | 3rem                             | Height of a medium button, a field and a radio card         |
 | `--control-font-size`     | 0.9375rem                        | Text of a medium button and of a radio card                 |
 | `--grid-min-column-width` | 16rem                            | Default minimum column width of [`.nc-grid--fit`](#nc-grid) |
 | `--auth-max-width`        | 28rem                            | Maximum width of the [auth layout](#page-layouts)'s column  |

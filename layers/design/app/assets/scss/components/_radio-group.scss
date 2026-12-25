@@ -84,7 +84,7 @@
     position: relative;
     align-items: center;
     gap: var(--space-3);
-    min-block-size: 3.25rem;
+    min-block-size: var(--control-height);
     padding-inline: var(--space-4);
     border: var(--border-width-thin) solid var(--color-border);
     border-radius: var(--radius-md);
