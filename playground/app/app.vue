@@ -291,6 +291,29 @@
             <code>{{ layer }}</code>
           </li>
         </ul>
+
+        <h3 class="subheading">Scrollbars</h3>
+        <p class="muted">
+          Every scrollbar takes the <code>--scrollbar-*</code> tokens, the
+          page's as well as this box's. The second box is in the other scheme.
+        </p>
+        <div class="scrollers">
+          <div
+            v-for="scheme in [undefined, isDark ? 'light' : 'dark']"
+            :key="scheme ?? 'page'"
+            class="scroller"
+            :data-color-scheme="scheme"
+            tabindex="0"
+            role="region"
+            :aria-label="
+              scheme ? `Scrolling box, ${scheme} scheme` : 'Scrolling box'
+            "
+          >
+            <p v-for="line in 12" :key="line" class="scroller__line">
+              Line {{ line }}: long enough to scroll sideways as well as down.
+            </p>
+          </div>
+        </div>
       </section>
 
       <section id="motion" class="section" aria-labelledby="motion-title">
@@ -418,6 +441,39 @@
               >Disabled, on</FormSwitch
             >
             <code>disabled, aria-checked="true"</code>
+          </li>
+        </ul>
+
+        <h3 class="subheading">Radio states</h3>
+        <p class="muted">
+          In forced colours, the system's own radio buttons are shown.
+        </p>
+        <ul class="grid">
+          <li class="card">
+            <FormRadioGroup
+              v-model="radios.picked"
+              name="radio-picked"
+              label="One picked, one disabled"
+              :options="radioStates"
+            />
+          </li>
+          <li class="card">
+            <FormRadioGroup
+              v-model="radios.disabled"
+              name="radio-disabled"
+              label="Disabled group"
+              :options="radioStates"
+              disabled
+            />
+          </li>
+          <li class="card">
+            <FormRadioGroup
+              v-model="radios.invalid"
+              name="radio-invalid"
+              label="Invalid group"
+              :options="radioStates"
+              error="Choose an option"
+            />
           </li>
         </ul>
       </section>
@@ -704,6 +760,530 @@
 
         <pre class="usage"><code>{{ imageSnippet }}</code></pre>
 
+        <h3 class="subheading">Inputs</h3>
+        <p class="muted">
+          One per type: each brings its own mobile keyboard and browser
+          validation. Email suggests a domain as you type, in grey; Tab fills it
+          in.
+        </p>
+        <BaseGrid :columns="{ md: 2 }" :gap="4">
+          <FormInput
+            v-for="input in inputs"
+            :key="input.type"
+            :type="input.type"
+            :name="input.name"
+            :label="input.label"
+            :autocomplete="input.autocomplete"
+          />
+        </BaseGrid>
+
+        <h3 class="subheading">Floating label</h3>
+        <p class="muted">
+          An alternative style: the label rests inside the empty field, and
+          moves above it on focus or once filled.
+        </p>
+        <BaseGrid :columns="{ md: 2 }" :gap="4">
+          <FormInput
+            v-model="floating.name"
+            variant="floating"
+            name="floating-name"
+            label="Name"
+            autocomplete="name"
+          />
+          <FormInput
+            v-model="floating.email"
+            variant="floating"
+            type="email"
+            name="floating-email"
+            label="Email, filled"
+            autocomplete="email"
+          />
+          <FormInput
+            v-model="floating.search"
+            variant="floating"
+            type="search"
+            name="floating-q"
+            label="Search, with its icon"
+            autocomplete="off"
+          />
+          <FormInput
+            v-model="floating.password"
+            variant="floating"
+            type="password"
+            name="floating-password"
+            label="Password, with its toggle"
+          />
+        </BaseGrid>
+
+        <h3 class="subheading">Ring focus</h3>
+        <p class="muted">
+          An alternative focus style: tab to a field, and the global ring is
+          drawn around it instead of its own border thickening.
+        </p>
+        <BaseGrid :columns="{ md: 2 }" :gap="4">
+          <FormInput
+            v-model="ringFocus.name"
+            focus-style="ring"
+            name="ring-name"
+            label="Name"
+            autocomplete="name"
+          />
+          <FormInput
+            v-model="ringFocus.email"
+            focus-style="ring"
+            variant="floating"
+            type="email"
+            name="ring-email"
+            label="Email, floating label"
+            autocomplete="email"
+          />
+          <FormInput
+            v-model="ringFocus.phone"
+            focus-style="ring"
+            type="tel"
+            name="ring-phone"
+            label="Phone, with its country picker"
+            autocomplete="tel"
+          />
+          <FormInput
+            v-model="ringFocus.invalid"
+            focus-style="ring"
+            name="ring-invalid"
+            label="Invalid"
+            error="Enter your name"
+          />
+        </BaseGrid>
+
+        <h3 class="subheading">Input states</h3>
+        <BaseGrid :columns="{ md: 2 }" :gap="4">
+          <FormInput
+            v-model="inputValues.placeholder"
+            name="placeholder"
+            label="With a placeholder"
+            placeholder="ada@example.com"
+          />
+          <FormInput
+            v-model="inputValues.readonly"
+            name="readonly"
+            label="Read-only"
+            readonly
+          />
+          <FormInput
+            v-model="inputValues.disabled"
+            name="disabled"
+            label="Disabled"
+            disabled
+          />
+          <FormInput
+            v-model="inputValues.invalid"
+            type="email"
+            name="invalid"
+            label="Invalid"
+            autocomplete="email"
+            error="Enter an email address, such as ada@example.com"
+          />
+          <FormInput
+            v-model="inputValues.number"
+            type="number"
+            name="postcode"
+            label="Number: digits only"
+            autocomplete="postal-code"
+          />
+          <FormInput
+            v-model="inputValues.website"
+            type="url"
+            name="homepage"
+            label="URL: type github.com, then leave the field"
+          />
+          <FormInput
+            v-model="inputValues.newPassword"
+            type="password"
+            name="new-password"
+            label="New password"
+            autocomplete="new-password"
+          />
+          <FormInput
+            v-model="inputValues.confirmation"
+            type="confirm-password"
+            name="password-confirmation"
+            label="Confirm the password"
+            :match="inputValues.newPassword"
+          />
+        </BaseGrid>
+
+        <h3 class="subheading">Website and phone</h3>
+        <p class="muted">
+          The website must be an http or https address on a real domain. The
+          phone field opens on your country, and a number typed with its calling
+          code (+33, +1 876, 0044) picks its own once you leave the field. Send
+          the form to see the browser's messages. The values below are what
+          v-model gets.
+        </p>
+        <p class="muted">
+          Your country, from useVisitorCountry():
+          <code>{{ visitorCountry ?? 'not known' }}</code>
+        </p>
+        <form @submit.prevent="checked = true">
+          <BaseGrid :columns="{ md: 2 }" :gap="4">
+            <FormInput
+              v-model="checks.website"
+              type="url"
+              name="check-website"
+              label="Website: try example, or localhost"
+              autocomplete="url"
+            />
+            <FormInput
+              v-model="checks.phone"
+              type="tel"
+              name="check-phone"
+              label="Phone: type 0470 12 34 56, or +33 6 12 34 56 78"
+              autocomplete="tel"
+            />
+            <FormInput
+              v-model="checks.floating"
+              variant="floating"
+              type="tel"
+              name="check-floating"
+              label="Phone, floating label"
+            />
+          </BaseGrid>
+          <p class="muted">
+            Website: <code>{{ checks.website || '—' }}</code> · Phone:
+            <code>{{ checks.phone || '—' }}</code>
+          </p>
+          <BaseButton type="submit">Send</BaseButton>
+          <span v-if="checked" class="muted"> Valid: sent.</span>
+        </form>
+
+        <pre class="usage"><code>{{ inputSnippet }}</code></pre>
+
+        <h3 class="subheading">Checkbox</h3>
+        <p class="muted">
+          Click a label or press Space. "All toppings" is indeterminate while
+          only some are checked.
+        </p>
+        <BaseGrid :columns="{ md: 2 }" :gap="4">
+          <fieldset class="checkbox-group">
+            <legend>Toppings</legend>
+            <FormCheckbox
+              :model-value="allToppings"
+              :indeterminate="someToppings && !allToppings"
+              :label="someToppings ? 'Unselect all' : 'All toppings'"
+              @update:model-value="toggleToppings"
+            />
+            <FormCheckbox
+              v-for="topping in toppings"
+              :key="topping.name"
+              v-model="topping.checked"
+              name="topping"
+              :value="topping.name"
+              :label="topping.name"
+            />
+          </fieldset>
+          <div>
+            <FormCheckbox
+              v-model="terms"
+              name="terms"
+              hint="Needed to send the form"
+              :error="fieldError('Accept the terms to continue')"
+              >I accept the <a href="#components">terms of use</a></FormCheckbox
+            >
+            <FormCheckbox label="Disabled" disabled />
+            <FormCheckbox
+              label="Disabled, checked"
+              :model-value="true"
+              disabled
+            />
+            <FormCheckbox
+              label="Disabled, indeterminate"
+              indeterminate
+              disabled
+            />
+          </div>
+        </BaseGrid>
+
+        <pre class="usage"><code>{{ checkboxSnippet }}</code></pre>
+
+        <h3 class="subheading">Textarea</h3>
+        <p class="muted">
+          The first one grows and shrinks with its text (auto-resize), the
+          second resizes by hand (resizable), and the others keep their height.
+        </p>
+        <BaseGrid :columns="{ md: 2 }" :gap="4">
+          <FormTextarea
+            v-model="textareas.auto"
+            name="textarea-auto"
+            label="Auto height"
+            hint="Type a few lines"
+            rows="2"
+            auto-resize
+          />
+          <FormTextarea
+            v-model="textareas.resizable"
+            name="textarea-resizable"
+            label="Resizable"
+            hint="Drag its corner"
+            rows="2"
+            resizable
+          />
+          <FormTextarea
+            v-model="textareas.floating"
+            variant="floating"
+            name="textarea-floating"
+            label="Floating label"
+            rows="2"
+          />
+          <FormTextarea
+            v-model="textareas.ring"
+            focus-style="ring"
+            name="textarea-ring"
+            label="Focus ring"
+            placeholder="A few lines"
+            rows="2"
+          />
+          <FormTextarea
+            v-model="textareas.invalid"
+            name="textarea-invalid"
+            label="Invalid"
+            error="Enter your message"
+            rows="2"
+          />
+          <FormTextarea
+            v-model="textareas.readonly"
+            name="textarea-readonly"
+            label="Read-only"
+            rows="2"
+            readonly
+          />
+          <FormTextarea
+            v-model="textareas.disabled"
+            name="textarea-disabled"
+            label="Disabled"
+            rows="2"
+            disabled
+          />
+        </BaseGrid>
+
+        <pre class="usage"><code>{{ textareaSnippet }}</code></pre>
+
+        <h3 class="subheading">Form fields</h3>
+        <p class="muted">
+          Every control takes a hint and an error. The switch shows and hides
+          the errors: a screen reader reads each one as it appears, and again
+          with its control.
+        </p>
+        <FormSwitch v-model="showErrors">Show the errors</FormSwitch>
+        <BaseGrid :columns="{ md: 2 }" :gap="4">
+          <FormInput
+            v-model="fields.email"
+            type="email"
+            name="field-email"
+            label="Email"
+            autocomplete="email"
+            hint="Only for the invoice"
+            :error="fieldError('Enter your email address')"
+          />
+          <FormInput
+            v-model="fields.phone"
+            variant="floating"
+            type="tel"
+            name="field-phone"
+            label="Phone, floating label"
+            autocomplete="tel"
+            hint="Only for the delivery"
+            :error="fieldError('Enter your phone number')"
+          />
+          <FormField
+            v-slot="{ control }"
+            label="Budget: a control of the site's own, in a field"
+            hint="In thousands of euros"
+            :error="fieldError('Choose a budget of at least 60')"
+          >
+            <input
+              v-bind="control"
+              v-model="fields.budget"
+              type="range"
+              name="field-budget"
+            />
+          </FormField>
+          <div>
+            <FormSwitch
+              v-model="fields.alerts"
+              hint="At most one a day"
+              :error="fieldError('The alerts could not be saved')"
+              >Email alerts</FormSwitch
+            >
+          </div>
+        </BaseGrid>
+
+        <pre class="usage"><code>{{ fieldSnippet }}</code></pre>
+
+        <h3 class="subheading">Radio group</h3>
+        <p class="muted">
+          Tab moves into the group and the arrow keys pick a choice. “Show the
+          errors” shows its error too. Picked:
+          <code>{{ contact || 'nothing' }}</code>
+        </p>
+        <FormRadioGroup
+          v-model="contact"
+          name="contact"
+          label="Contact me by"
+          hint="We reply within a day"
+          :error="fieldError('Choose how we should reach you')"
+          :options="contactOptions"
+          required
+        />
+
+        <pre class="usage"><code>{{ radioSnippet }}</code></pre>
+
+        <h3 class="subheading">Selects</h3>
+        <p class="muted">
+          A native select: a phone opens its own picker. Sending the form
+          without a subject is blocked by the browser; the budget is optional,
+          and its empty choice undoes it.
+        </p>
+        <form @submit.prevent="selects.sent = true">
+          <BaseGrid :columns="{ md: 2 }" :gap="4">
+            <FormSelect
+              v-model="selects.subject"
+              name="select-subject"
+              label="Subject, required"
+              placeholder="Choose a subject"
+              :options="subjects"
+              required
+            />
+            <FormSelect
+              v-model="selects.budget"
+              name="select-budget"
+              label="Budget, numbers"
+              placeholder="No budget yet"
+              hint="Without VAT"
+              :options="budgets"
+            />
+            <FormSelect
+              v-model="selects.contact"
+              name="select-contact"
+              label="Already chosen, ring focus"
+              focus-style="ring"
+              :options="contacts"
+            />
+            <FormSelect
+              name="select-disabled"
+              label="Disabled"
+              placeholder="Choose a subject"
+              :options="subjects"
+              disabled
+            />
+            <FormSelect
+              v-model="selects.invalid"
+              name="select-invalid"
+              label="Invalid"
+              placeholder="Choose a subject"
+              :options="subjects"
+              error="Choose what your message is about"
+            />
+          </BaseGrid>
+          <p class="muted">
+            Subject: <code>{{ JSON.stringify(selects.subject) }}</code> ·
+            Budget:
+            <code>{{ JSON.stringify(selects.budget) }}</code>
+          </p>
+          <BaseButton type="submit">Send</BaseButton>
+          <span v-if="selects.sent" class="muted"> Valid: sent.</span>
+        </form>
+
+        <pre class="usage"><code>{{ selectSnippet }}</code></pre>
+
+        <h3 class="subheading">Contact form, with validation</h3>
+        <p class="muted">
+          Every form component with useFormValidation(). Leave a field with a
+          mistake in it: it says what is wrong, and follows as you correct it.
+          Send the form empty: every field does, and the first one gets the
+          focus. The server checks again; the one of this demo refuses
+          <code>taken@example.com</code>.
+        </p>
+        <form ref="contactForm" @submit.prevent="sendMessage">
+          <BaseStack :gap="4">
+            <p>Every field is required, unless it says optional.</p>
+            <BaseGrid :columns="{ md: 2 }" :gap="4">
+              <FormInput
+                v-model="message.name"
+                name="name"
+                label="Name"
+                autocomplete="name"
+                :error="errors.name"
+                required
+              />
+              <FormInput
+                v-model="message.email"
+                type="email"
+                name="email"
+                label="Email"
+                autocomplete="email"
+                hint="We only use it to answer you"
+                :error="errors.email"
+                required
+              />
+              <FormInput
+                v-model="message.phone"
+                type="tel"
+                name="phone"
+                label="Phone, optional"
+                autocomplete="tel"
+                :error="errors.phone"
+              />
+              <FormSelect
+                v-model="message.subject"
+                name="subject"
+                label="Subject"
+                placeholder="Choose a subject"
+                :options="subjects"
+                :error="errors.subject"
+                required
+              />
+            </BaseGrid>
+            <FormRadioGroup
+              v-model="message.reply"
+              name="reply"
+              label="Answer me by"
+              :options="contacts"
+              :error="errors.reply"
+              required
+            />
+            <FormTextarea
+              v-model="message.text"
+              name="text"
+              label="Message"
+              rows="5"
+              minlength="10"
+              hint="At least 10 characters"
+              :error="errors.text"
+              auto-resize
+              required
+            />
+            <FormCheckbox
+              v-model="message.privacy"
+              name="privacy"
+              label="I agree that my details are kept to answer me"
+              :error="errors.privacy"
+              required
+            />
+            <FormSwitch v-model="message.newsletter" name="newsletter"
+              >Send me the newsletter too, optional</FormSwitch
+            >
+            <div>
+              <BaseButton type="submit" :loading="sending"
+                >Send the message</BaseButton
+              >
+            </div>
+            <BaseAlert v-if="messageSent" status="success" announce>
+              Thank you, your message was sent.
+            </BaseAlert>
+          </BaseStack>
+        </form>
+
+        <pre class="usage"><code>{{ validationSnippet }}</code></pre>
+
         <h3 class="subheading">Inventory</h3>
         <table class="table">
           <thead>
@@ -773,6 +1353,17 @@ const switches = reactive({
   disabledOff: false,
   disabledOn: true,
 })
+
+const radios = reactive({
+  picked: 'first',
+  disabled: 'first',
+  invalid: '',
+})
+const radioStates = [
+  { value: 'first', label: 'First' },
+  { value: 'second', label: 'Second' },
+  { value: 'third', label: 'Third, disabled', disabled: true },
+]
 
 // The visitor settings the design system follows
 const mediaFeatures = [
@@ -990,6 +1581,224 @@ const imageSnippet = `<BaseImage src="/team.jpg" alt="The team" width="1200" hei
 
 <!-- Above the fold -->
 <BaseImage src="/hero.jpg" alt="…" width="1920" height="1080" priority />`
+const inputs = [
+  { type: 'text', name: 'name', label: 'Name', autocomplete: 'name' },
+  { type: 'email', name: 'email', label: 'Email', autocomplete: 'email' },
+  { type: 'tel', name: 'phone', label: 'Phone', autocomplete: 'tel' },
+  { type: 'url', name: 'website', label: 'Website', autocomplete: 'url' },
+  {
+    type: 'password',
+    name: 'password',
+    label: 'Password',
+    autocomplete: 'current-password',
+  },
+  // A search box is not about the visitor: nothing to fill in
+  { type: 'search', name: 'q', label: 'Search', autocomplete: 'off' },
+] as const
+const floating = reactive({
+  name: '',
+  email: 'ada@example.com',
+  search: '',
+  password: '',
+})
+const ringFocus = reactive({
+  name: '',
+  email: '',
+  phone: '',
+  invalid: 'not valid',
+})
+const inputValues = reactive({
+  placeholder: '',
+  readonly: 'Shown, not editable',
+  disabled: 'Not available',
+  invalid: 'not an email',
+  number: '01000',
+  website: '',
+  newPassword: '',
+  confirmation: '',
+})
+const checks = reactive({
+  website: '',
+  phone: '',
+  floating: '',
+})
+const checked = ref(false)
+const visitorCountry = useVisitorCountry()
+const inputSnippet = `<FormInput v-model="name" name="name" label="Name" autocomplete="name" />
+<FormInput v-model="email" type="email" name="email" label="Email" autocomplete="email" required />
+
+<!-- v-model gets +32470123456 for 0470 12 34 56 -->
+<FormInput v-model="phone" type="tel" name="phone" label="Phone" autocomplete="tel" />
+<FormInput v-model="phone" type="tel" name="phone" label="Phone" :countries="['BE', 'NL', 'LU']" />
+
+<!-- A hint, and an error message screen readers read out -->
+<FormInput type="email" name="email" label="Email" hint="Only for the invoice" :error="emailError" />`
+const toppings = ref([
+  { name: 'Cheese', checked: true },
+  { name: 'Mushrooms', checked: false },
+  { name: 'Olives', checked: false },
+])
+const allToppings = computed(() => toppings.value.every(t => t.checked))
+const someToppings = computed(() => toppings.value.some(t => t.checked))
+// Ticks every topping when none is, and clears them otherwise
+const toggleToppings = () => {
+  const checked = !someToppings.value
+  for (const topping of toppings.value) topping.checked = checked
+}
+const terms = ref(false)
+const checkboxSnippet = `<FormCheckbox v-model="accepted" name="terms" label="I accept the terms" required />
+
+<!-- Partly checked while only some are selected; a click then clears them -->
+<FormCheckbox :model-value="all" :indeterminate="some && !all" :label="some ? 'Unselect all' : 'Select all'" @update:model-value="toggleAll" />`
+
+const textareas = reactive({
+  auto: '',
+  resizable: '',
+  floating: '',
+  ring: '',
+  invalid: '',
+  readonly: 'Shown, not editable',
+  disabled: 'Not available',
+})
+const textareaSnippet = `<FormTextarea v-model="message" name="message" label="Message" rows="5" required />
+
+<!-- Grows with its text -->
+<FormTextarea v-model="message" name="message" label="Message" auto-resize />
+
+<!-- The visitor can drag its corner -->
+<FormTextarea v-model="message" name="message" label="Message" resizable />`
+const fields = reactive({
+  email: '',
+  phone: '',
+  budget: '50',
+  alerts: false,
+})
+const showErrors = ref(false)
+const fieldError = (message: string) => (showErrors.value ? message : undefined)
+const fieldSnippet = `<FormInput name="email" label="Email" hint="Only for the invoice" :error="emailError" />
+
+<!-- Around a control of your own -->
+<FormField v-slot="{ control }" label="Budget" hint="In thousands of euros" :error="budgetError">
+  <input v-bind="control" v-model="budget" type="range" name="budget" />
+</FormField>`
+
+const contact = ref('')
+const contactOptions = [
+  { value: 'email', label: 'Email' },
+  { value: 'phone', label: 'Phone' },
+  {
+    value: 'post',
+    label: 'A letter, sent to the postal address on your account',
+  },
+]
+const radioSnippet = `<FormRadioGroup
+  v-model="contact"
+  name="contact"
+  label="Contact me by"
+  :options="[{ value: 'email', label: 'Email' }, { value: 'phone', label: 'Phone' }]"
+  required
+/>`
+
+const subjects = [
+  { value: 'quote', label: 'A quote' },
+  { value: 'support', label: 'Help with a project' },
+  { value: 'job', label: 'A job (no openings now)', disabled: true },
+  { value: 'other', label: 'Something else' },
+]
+const budgets = [
+  { value: 5000, label: 'Up to €5,000' },
+  { value: 20000, label: '€5,000 to €20,000' },
+  { value: 50000, label: 'More than €20,000' },
+]
+const contacts = [
+  { value: 'email', label: 'By email' },
+  { value: 'phone', label: 'By phone' },
+]
+const selects = reactive({
+  subject: '',
+  budget: null as number | null,
+  contact: 'phone',
+  invalid: '',
+  sent: false,
+})
+const selectSnippet = `<FormSelect
+  v-model="subject"
+  name="subject"
+  label="Subject"
+  placeholder="Choose a subject"
+  :options="[
+    { value: 'quote', label: 'A quote' },
+    { value: 'job', label: 'A job (no openings now)', disabled: true },
+  ]"
+  required
+/>`
+
+const emptyMessage = () => ({
+  name: '',
+  email: '',
+  phone: '',
+  subject: '',
+  reply: '',
+  text: '',
+  privacy: false,
+  newsletter: false,
+})
+const message = reactive(emptyMessage())
+const sending = ref(false)
+const messageSent = ref(false)
+const { errors, setErrors } = useFormValidation(
+  useTemplateRef<HTMLFormElement>('contactForm'),
+  {
+    messages: {
+      name: 'Enter your name',
+      email: {
+        valueMissing: 'Enter your email address',
+        typeMismatch: 'Enter an email address, such as name@example.com',
+      },
+      subject: 'Choose a subject',
+      reply: 'Choose how we should answer you',
+      text: {
+        valueMissing: 'Enter your message',
+        tooShort: 'Write a message of at least 10 characters',
+      },
+      privacy: 'Agree that we keep your details, so we can answer you',
+    },
+  },
+)
+// Only runs once every field is valid
+const sendMessage = async () => {
+  messageSent.value = false
+  sending.value = true
+  // Stands for the site's request to its server
+  await new Promise(resolve => setTimeout(resolve, 600))
+  sending.value = false
+
+  if (message.email === 'taken@example.com') {
+    setErrors({ email: 'This address is refused: enter another email address' })
+    return
+  }
+  messageSent.value = true
+  Object.assign(message, emptyMessage())
+}
+const validationSnippet = `<form ref="form" @submit.prevent="send">
+  <FormInput v-model="email" type="email" name="email" label="Email" :error="errors.email" required />
+  <BaseButton type="submit">Send</BaseButton>
+</form>
+
+const { errors, setErrors } = useFormValidation(useTemplateRef('form'), {
+  messages: {
+    email: {
+      valueMissing: 'Enter your email address',
+      typeMismatch: 'Enter an email address, such as name@example.com',
+    },
+  },
+})
+
+// Only runs once every field is valid; the server can still refuse one
+const send = async () => {
+  const refused = await sendToServer(email.value)
+  if (refused) setErrors({ email: 'This address is already registered' })
+}`
 
 // Mirrors the inventory in docs/components.md
 const components = [
@@ -1007,9 +1816,13 @@ const components = [
   { name: 'BaseSpinner', status: 'ready', phase: 4 },
   { name: 'BaseAlert', status: 'ready', phase: 4 },
   { name: 'BaseImage', status: 'ready', phase: 4 },
-  { name: 'FormInput', status: 'stub', phase: 5 },
-  { name: 'FormTextarea', status: 'stub', phase: 5 },
+  { name: 'FormField', status: 'ready', phase: 5 },
+  { name: 'FormInput', status: 'ready', phase: 5 },
+  { name: 'FormCheckbox', status: 'ready', phase: 5 },
+  { name: 'FormSelect', status: 'ready', phase: 5 },
+  { name: 'FormTextarea', status: 'ready', phase: 5 },
   { name: 'FormSwitch', status: 'ready', phase: 5 },
+  { name: 'FormRadioGroup', status: 'ready', phase: 5 },
   { name: 'NavigationAppHeader', status: 'stub', phase: 7 },
   { name: 'NavigationAppFooter', status: 'stub', phase: 7 },
 ]
@@ -1028,6 +1841,12 @@ code {
 
 .muted {
   color: var(--color-text-muted);
+}
+
+.checkbox-group {
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
 .header {
@@ -1254,6 +2073,24 @@ code {
     color: var(--color-text-muted);
     font: inherit;
     cursor: pointer;
+  }
+}
+
+.scrollers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--space-4);
+}
+
+.scroller {
+  block-size: 10rem;
+  overflow: auto;
+  padding: var(--space-3);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  &__line {
+    white-space: nowrap;
   }
 }
 

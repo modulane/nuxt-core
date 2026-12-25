@@ -49,13 +49,39 @@ describe('FormSwitch', () => {
     expect(wrapper.emitted('update:modelValue')).toEqual([[true]])
   })
 
-  it('passes classes and attributes through to the button', async () => {
+  it('passes attributes to the button, and classes to the root', async () => {
     const wrapper = await mountSuspended(FormSwitch, {
+      props: { id: 'dark' },
       attrs: { class: 'custom', disabled: true },
     })
     const button = wrapper.get('button')
 
-    expect(button.classes()).toContain('custom')
+    expect(wrapper.classes()).toEqual(['nc-field', 'custom'])
+    expect(button.classes()).toEqual(['nc-switch'])
+    expect(button.attributes('id')).toBe('dark')
     expect(button.attributes('disabled')).toBeDefined()
+    expect(wrapper.attributes('disabled')).toBeUndefined()
+  })
+
+  it('shows its hint and error, and keeps its slot as its label', async () => {
+    const wrapper = await mountSuspended(FormSwitch, {
+      props: {
+        id: 'news',
+        hint: 'One email a month',
+        error: 'Could not be saved',
+      },
+      attrs: { 'aria-describedby': 'site-note' },
+      slots: { default: () => 'Newsletter' },
+    })
+    const button = wrapper.get('button')
+
+    expect(button.attributes('aria-invalid')).toBe('true')
+    expect(button.attributes('aria-describedby')).toBe(
+      'news-error news-hint site-note',
+    )
+    expect(wrapper.get('#news-hint').text()).toBe('One email a month')
+    expect(wrapper.get('#news-error').text()).toBe('Could not be saved')
+    expect(wrapper.find('label').exists()).toBe(false)
+    expect(button.text()).toBe('Newsletter')
   })
 })

@@ -8,27 +8,31 @@ The components are the [primitives layer](architecture.md#the-parts), `@modulane
 
 Nuxt registers components with their folder as a prefix, so the name to use in templates is the one in the first column.
 
-| Component               | File                                                        | Status | Purpose                          |
-| ----------------------- | ----------------------------------------------------------- | ------ | -------------------------------- |
-| `<BaseContainer>`       | `layers/primitives/app/components/base/Container.vue`       | Ready  | Centres content, limits width    |
-| `<BaseGrid>`            | `layers/primitives/app/components/base/Grid.vue`            | Ready  | Lays content out in columns      |
-| `<BaseStack>`           | `layers/primitives/app/components/base/Stack.vue`           | Ready  | Spaces content vertically        |
-| `<BaseCluster>`         | `layers/primitives/app/components/base/Cluster.vue`         | Ready  | Lays content out in a row        |
-| `<BaseButton>`          | `layers/primitives/app/components/base/Button.vue`          | Ready  | Triggers an action               |
-| `<BaseLink>`            | `layers/primitives/app/components/base/Link.vue`            | Ready  | Goes to another page             |
-| `<BaseCard>`            | `layers/primitives/app/components/base/Card.vue`            | Ready  | Groups one piece of content      |
-| `<BaseBadge>`           | `layers/primitives/app/components/base/Badge.vue`           | Ready  | A short status or count label    |
-| `<BaseIcon>`            | `layers/primitives/app/components/base/Icon.vue`            | Ready  | Sizes and labels an SVG icon     |
-| `<BaseDivider>`         | `layers/primitives/app/components/base/Divider.vue`         | Ready  | Separates content                |
-| `<BaseAvatar>`          | `layers/primitives/app/components/base/Avatar.vue`          | Ready  | A person's picture or initials   |
-| `<BaseSpinner>`         | `layers/primitives/app/components/base/Spinner.vue`         | Ready  | Shows that something is loading  |
-| `<BaseAlert>`           | `layers/primitives/app/components/base/Alert.vue`           | Ready  | A static message in a status     |
-| `<BaseImage>`           | `layers/primitives/app/components/base/Image.vue`           | Ready  | An image that does not shift     |
-| `<FormInput>`           | `layers/primitives/app/components/form/Input.vue`           | Stub   | Text inputs (roadmap phase 5)    |
-| `<FormTextarea>`        | `layers/primitives/app/components/form/Textarea.vue`        | Stub   | Multi-line text inputs (phase 5) |
-| `<FormSwitch>`          | `layers/primitives/app/components/form/Switch.vue`          | Ready  | On/off toggle                    |
-| `<NavigationAppHeader>` | `layers/primitives/app/components/navigation/AppHeader.vue` | Stub   | Site header (roadmap phase 7)    |
-| `<NavigationAppFooter>` | `layers/primitives/app/components/navigation/AppFooter.vue` | Stub   | Site footer (roadmap phase 7)    |
+| Component               | File                                                        | Status | Purpose                         |
+| ----------------------- | ----------------------------------------------------------- | ------ | ------------------------------- |
+| `<BaseContainer>`       | `layers/primitives/app/components/base/Container.vue`       | Ready  | Centres content, limits width   |
+| `<BaseGrid>`            | `layers/primitives/app/components/base/Grid.vue`            | Ready  | Lays content out in columns     |
+| `<BaseStack>`           | `layers/primitives/app/components/base/Stack.vue`           | Ready  | Spaces content vertically       |
+| `<BaseCluster>`         | `layers/primitives/app/components/base/Cluster.vue`         | Ready  | Lays content out in a row       |
+| `<BaseButton>`          | `layers/primitives/app/components/base/Button.vue`          | Ready  | Triggers an action              |
+| `<BaseLink>`            | `layers/primitives/app/components/base/Link.vue`            | Ready  | Goes to another page            |
+| `<BaseCard>`            | `layers/primitives/app/components/base/Card.vue`            | Ready  | Groups one piece of content     |
+| `<BaseBadge>`           | `layers/primitives/app/components/base/Badge.vue`           | Ready  | A short status or count label   |
+| `<BaseIcon>`            | `layers/primitives/app/components/base/Icon.vue`            | Ready  | Sizes and labels an SVG icon    |
+| `<BaseDivider>`         | `layers/primitives/app/components/base/Divider.vue`         | Ready  | Separates content               |
+| `<BaseAvatar>`          | `layers/primitives/app/components/base/Avatar.vue`          | Ready  | A person's picture or initials  |
+| `<BaseSpinner>`         | `layers/primitives/app/components/base/Spinner.vue`         | Ready  | Shows that something is loading |
+| `<BaseAlert>`           | `layers/primitives/app/components/base/Alert.vue`           | Ready  | A static message in a status    |
+| `<BaseImage>`           | `layers/primitives/app/components/base/Image.vue`           | Ready  | An image that does not shift    |
+| `<FormField>`           | `layers/primitives/app/components/form/Field.vue`           | Ready  | Label, hint, error on a control |
+| `<FormInput>`           | `layers/primitives/app/components/form/Input.vue`           | Ready  | A labelled single-line field    |
+| `<FormTextarea>`        | `layers/primitives/app/components/form/Textarea.vue`        | Ready  | A labelled text of many lines   |
+| `<FormCheckbox>`        | `layers/primitives/app/components/form/Checkbox.vue`        | Ready  | A yes-or-no choice in a form    |
+| `<FormSelect>`          | `layers/primitives/app/components/form/Select.vue`          | Ready  | One choice from a list          |
+| `<FormSwitch>`          | `layers/primitives/app/components/form/Switch.vue`          | Ready  | On/off toggle                   |
+| `<FormRadioGroup>`      | `layers/primitives/app/components/form/RadioGroup.vue`      | Ready  | One choice among a few          |
+| `<NavigationAppHeader>` | `layers/primitives/app/components/navigation/AppHeader.vue` | Stub   | Site header (roadmap phase 7)   |
+| `<NavigationAppFooter>` | `layers/primitives/app/components/navigation/AppFooter.vue` | Stub   | Site footer (roadmap phase 7)   |
 
 **Ready** components have an API documented below. **Stubs** are placeholders that reserve the structure: they render an empty `<div>` and must not be used yet.
 
@@ -418,17 +422,405 @@ No events, no slots. `srcset`, `sizes` and the props of the component in `as` fa
 
 **Accessibility:** `alt` is required, so it is never forgotten: describe what the image shows, or pass `''` for an image that is only decoration.
 
+## FormField
+
+The label, the hint and the error message around one form control. Every form control of Nuxt Core has one inside and takes the same `label`, `hint` and `error` props, so a site writes one tag per field. Use `<FormField>` itself around a control Nuxt Core does not have, or one from another library.
+
+```vue
+<FormField
+  v-slot="{ control }"
+  label="Budget"
+  hint="In euros, without VAT"
+  :error="budgetError"
+>
+  <input v-bind="control" v-model="budget" type="range" name="budget" />
+</FormField>
+```
+
+| Prop          | Type      | Default | Description                                                                                                               |
+| ------------- | --------- | ------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `label`       | `string`  | None    | The visible label, and the accessible name of the control. Leave it out for a control that has its own, such as a switch  |
+| `hint`        | `string`  | None    | Help that is always shown under the control, such as the expected format                                                  |
+| `error`       | `string`  | None    | What is wrong with the value, under the hint. The control is invalid while there is one; an empty string is no error      |
+| `id`          | `string`  | Unique  | The control's id; a unique one is generated when it is not given                                                          |
+| `describedBy` | `string`  | None    | The ids of other elements that describe the control, separated by spaces; read after the error and the hint               |
+| `group`       | `boolean` | `false` | For what a `<label>` cannot name: a group of controls, such as radio buttons, or a control that is no native form element |
+
+It emits no events.
+
+| Slot      | Content                                                                                                                                         |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `default` | The control. The slot gives `control`, the attributes that link it to the label, the hint and the error: bind them to the control with `v-bind` |
+
+`control` holds only what applies:
+
+| Attribute          | When                     | Value                                                           |
+| ------------------ | ------------------------ | --------------------------------------------------------------- |
+| `id`               | Always                   | The `id` prop, or the generated id                              |
+| `aria-describedby` | Something describes it   | The ids of the error, the hint and `describedBy`, in that order |
+| `aria-invalid`     | There is an error        | `true`                                                          |
+| `aria-labelledby`  | With `group` and `label` | The id of the label                                             |
+
+### Building a control on it
+
+A control that comes with Nuxt Core has a `<FormField>` as its root and passes its own `label`, `hint`, `error` and `id` props on to it:
+
+```vue
+<template>
+  <FormField
+    :id="props.id"
+    class="nc-example"
+    :class="attrs.class"
+    :style="attrs.style as StyleValue"
+    :label="props.label"
+    :hint="props.hint"
+    :error="props.error"
+    :described-by="describedBy"
+  >
+    <template #default="{ control }">
+      <input
+        v-bind="{ ...controlAttrs, ...control }"
+        v-model="model"
+        class="nc-example__control"
+        :name="props.name"
+      />
+    </template>
+  </FormField>
+</template>
+
+<script setup lang="ts">
+import type { StyleValue } from 'vue'
+
+defineOptions({ inheritAttrs: false })
+
+const props = defineProps<{
+  name: string
+  label: string
+  hint?: string
+  error?: string
+  id?: string
+}>()
+
+const model = defineModel<string>({ default: '' })
+
+const attrs = useAttrs()
+const controlAttrs = computed(() => {
+  const { class: _class, style: _style, ...rest } = attrs
+  return rest
+})
+const describedBy = computed(
+  () => attrs['aria-describedby'] as string | undefined,
+)
+</script>
+```
+
+- **Attributes:** `class` and `style` go to the root, everything else to the control. Bind `control` after the site's attributes: it already holds the site's `aria-describedby`, and leaves the site's `aria-invalid` alone while there is no error.
+- **Own descriptions:** a control that describes itself adds the id to `describedBy`, after the site's, as [`<FormInput>`](#forminput) does with its email suggestion. When it needs the control's id outside the slot, it calls `useId()` itself and passes the result as `id`.
+- **A label beside the control**, as in a switch or a checkbox: do not pass `label`, and render the label in the slot. A `<label>` there needs `:for="control.id"`.
+- **A group**, such as radio buttons: pass `group`, bind `control` to the element with the role, `<div role="radiogroup">`, and give each choice its own id and label.
+- **Styles:** `.nc-field` already styles the label, the hint, the error and the space between them. A control's stylesheet only styles the control, with its `[aria-invalid='true']` state.
+
+**Hooks:** the root `<div>` has the class `nc-field`; its parts are `nc-field__label`, the `<label>` (a `<span>` with `group`), `nc-field__hint` and `nc-field__error`. The error is always in the page and empty without an error, so style its spacing with `:not(:empty)`, and never hide it with `display: none`: screen readers would miss the first message. The invalid state is the control's own `[aria-invalid="true"]`.
+
+**Accessibility:** the `<label>` is linked to the control by its id, and names it for screen readers. A click on it does not focus the control: only a click on the control itself does. The error and the hint are the control's description, so screen readers read them when it gets focus, the error first. The error is also a polite live region: it is read out as soon as it appears or changes, without moving the focus. It is read without the name of the field, so write a message that stands on its own: "Enter your email address", not "Required". The message is text, never only a colour. An error does not stop the form from being sent. [`useFormValidation()`](composables.md#useformvalidation) fills the errors of a whole form from the browser's own checks.
+
+## FormInput
+
+A single-line text field with its label. For several lines, use [`<FormTextarea>`](#formtextarea).
+
+```vue
+<FormInput
+  v-model="email"
+  type="email"
+  name="email"
+  label="Email"
+  hint="Only to send your invoice"
+  :error="emailError"
+  autocomplete="email"
+  required
+/>
+
+<!-- A postcode, a quantity, a card number: digits only -->
+<FormInput v-model="postcode" type="number" name="postcode" label="Postcode" />
+
+<!-- github.com is saved as https://github.com -->
+<FormInput v-model="website" type="url" name="website" label="Website" />
+
+<!-- A country picker on the visitor's country: 0470 12 34 56 in Belgium is saved as +32470123456 -->
+<FormInput
+  v-model="phone"
+  type="tel"
+  name="phone"
+  label="Phone"
+  autocomplete="tel"
+/>
+
+<!-- Sign up: the browser blocks the form until both match -->
+<FormInput
+  v-model="password"
+  type="password"
+  name="password"
+  label="Password"
+  autocomplete="new-password"
+/>
+<FormInput
+  v-model="confirmation"
+  type="confirm-password"
+  name="password-confirmation"
+  label="Confirm the password"
+  :match="password"
+/>
+```
+
+| Prop                  | Type                                                                                                                        | Default                                                                                           | Description                                                                                                                                               |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`                | `string`                                                                                                                    | Required                                                                                          | The key of its value when the form is submitted                                                                                                           |
+| `label`               | `string`                                                                                                                    | Required                                                                                          | The visible label, and the accessible name                                                                                                                |
+| `hint`                | `string`                                                                                                                    | None                                                                                              | Help that is always shown under the field, such as the expected format; read with the field                                                               |
+| `error`               | `string`                                                                                                                    | None                                                                                              | What is wrong with the value, under the field: marks the input as invalid, and is read out as soon as it appears                                          |
+| `type`                | `'text' \| 'email' \| 'password' \| 'confirm-password' \| 'search' \| 'url' \| 'tel' \| 'number'`                           | `'text'`                                                                                          | The kind of text: it picks the mobile keyboard and the browser's checks                                                                                   |
+| `modelValue`          | `string`                                                                                                                    | `''`                                                                                              | The value; bound with `v-model`                                                                                                                           |
+| `id`                  | `string`                                                                                                                    | Unique                                                                                            | The input's id; a unique one is generated when it is not given                                                                                            |
+| `minlength`           | `number`                                                                                                                    | None                                                                                              | The fewest characters it accepts, once the visitor has typed                                                                                              |
+| `maxlength`           | `number`                                                                                                                    | None                                                                                              | The most characters it accepts; typing stops there                                                                                                        |
+| `pattern`             | `string`                                                                                                                    | None                                                                                              | A regular expression the whole value must match                                                                                                           |
+| `placeholder`         | `string`                                                                                                                    | None; `'https://'` for `url`                                                                      | An example of the expected value; never a replacement for the label                                                                                       |
+| `readonly`            | `boolean`                                                                                                                   | `false`                                                                                           | Shown and submitted, but not editable                                                                                                                     |
+| `autocomplete`        | `string`, one of the [autofill values](https://developer.mozilla.org/docs/Web/HTML/Reference/Attributes/autocomplete#value) | `'current-password'` for `password`, `'new-password'` for `confirm-password`, `'on'` for the rest | What the field asks for, so browsers can fill it in: `name`, `email`, `tel`, `postal-code`, `current-password`, `new-password`, `one-time-code`, or `off` |
+| `match`               | `string`                                                                                                                    | None                                                                                              | `confirm-password`: the password it must equal                                                                                                            |
+| `mismatchMessage`     | `string`                                                                                                                    | `'The passwords do not match'`                                                                    | `confirm-password`: the message the browser shows while they differ; translate it for other languages                                                     |
+| `invalidUrlMessage`   | `string`                                                                                                                    | `'Enter a website address, such as https://example.com'`                                          | `url`: the message the browser shows for a value that is not a website; translate it for other languages                                                  |
+| `invalidPhoneMessage` | `string`                                                                                                                    | `'Enter a valid phone number'`                                                                    | `tel`: the message the browser shows for a number too short or too long; translate it for other languages                                                 |
+| `defaultCountry`      | `string`                                                                                                                    | The visitor's country                                                                             | `tel`: the country it opens on, as an ISO 3166-1 code, whatever the visitor's country                                                                     |
+| `countries`           | `string[]`                                                                                                                  | All                                                                                               | `tel`: the countries offered, as ISO 3166-1 codes, such as `['BE', 'NL', 'FR', 'LU', 'DE']`; the first is the fallback                                    |
+| `countryLabel`        | `string`                                                                                                                    | `'Country code'`                                                                                  | `tel`: the accessible name of the country button and list; translate it for other languages                                                               |
+| `searchCountryLabel`  | `string`                                                                                                                    | `'Search a country'`                                                                              | `tel`: the placeholder and accessible name of the country search; translate it for other languages                                                        |
+| `noCountryLabel`      | `string`                                                                                                                    | `'No country found'`                                                                              | `tel`: what the list says when the search matches no country; translate it for other languages                                                            |
+| `locale`              | `string`                                                                                                                    | `'en'`                                                                                            | `tel`: the language of the country names, as a BCP 47 tag such as `'fr'` or `'nl-BE'`                                                                     |
+| `showPasswordLabel`   | `string`                                                                                                                    | `'Show password'`                                                                                 | `password` and `confirm-password`: the accessible name of the show/hide button; translate it for other languages                                          |
+| `variant`             | `'default' \| 'floating'`                                                                                                   | `'default'`                                                                                       | `floating`: the label rests inside the empty field, and moves above it on focus or once filled                                                            |
+| `focusStyle`          | `'ring' \| 'border'`                                                                                                        | `'border'`                                                                                        | `border`: keyboard focus thickens the field's own border; `ring`: the global focus ring is drawn around the field                                         |
+| `suggestDomains`      | `boolean`                                                                                                                   | `true`                                                                                            | `email`: suggests a common domain after what is typed, in grey; Tab fills it in                                                                           |
+| `suggestDomainsLabel` | `string`                                                                                                                    | `'Suggests an email domain as you type; Tab fills it in'`                                         | `email`: the description screen readers read for the suggestion; translate it for other languages                                                         |
+
+Some types do more than the native ones:
+
+- **`number`** takes digits only, for whole numbers such as a postcode, a quantity or a card number. It renders a text field with a numeric keyboard (`inputmode="numeric"`), not `type="number"`: no spinner, the scroll wheel cannot change it, and leading zeros stay. A typed character that is not a digit is refused; a paste or autofill keeps only its digits. For decimals or negative numbers, use `text` with a `pattern`.
+- **`email`** suggests the rest of the address while the visitor types, in grey after their text, and shows `name@gmail.com` as its placeholder. Before the `@`, it suggests `@gmail.com`; after it, the first of `gmail.com`, `outlook.com`, `hotmail.com`, `yahoo.com` and `icloud.com` that starts with what follows the `@`, so `ada@ou` suggests `ada@outlook.com`. Once the domain matches none of them, nothing is suggested. While a suggestion shows, a small Tab key at the end of the field says that Tab fills it in, and moves on to the next field, as Tab always does; Shift+Tab, a click elsewhere or Enter keep only what was typed, so an address on another domain is never changed by accident. The suggestion shows only while the field has focus, never in a read-only one. `:suggest-domains="false"` turns it off, with the placeholder, the Tab key and the description.
+- **`url`** is for a website. It shows `https://` as its placeholder. When the visitor leaves the field or presses Enter, a value without a scheme gets `https://` in front: `github.com` becomes `https://github.com`, before the browser checks it. A value with a scheme stays as it is. The browser then blocks the form and shows `invalidUrlMessage` unless the value is an `http` or `https` address on a domain with a top-level domain: `example`, `localhost`, an IP address, `ftp:`, `mailto:` and `javascript:` are refused, and so is a user name before the host (`https://bank.com@evil.com`), a common way to hide where a link goes. An empty field is left to `required`.
+- **`tel`** puts a country picker before the number, with each country's flag and calling code. It opens on `defaultCountry` when given; otherwise on the visitor's country, from [`useVisitorCountry()`](composables.md#usevisitorcountry); otherwise on the first of `countries`, or the United States in the full list. A country found after the page has loaded replaces the first one only while the visitor has not typed or picked. The visitor types the number as they know it, `0470 12 34 56`, and `v-model` gets the whole international number ([E.164](https://en.wikipedia.org/wiki/E.164)): `+32470123456`, without the leading 0 (Italy, the Vatican, San Marino and Côte d'Ivoire keep theirs).
+
+  A number typed with its calling code, `+33 6 12 34 56 78` or `0033…`, stays as typed, and `v-model` already gets the right number. The flag does not move while the visitor types: when they leave the field or press Enter, the number picks its country, and the field keeps what follows the code. Calling codes are prefix-free: `+25` is no country, and `+255` is Tanzania. Some countries share a code: `+1 876` is Jamaica, while `+1 212` is the United States, and the picked country, then the visitor's, wins among the others (Canada stays Canada at `+1 416`). A value set through `v-model` shows in its country too. The form sends the international number under `name`. The browser blocks the form and shows `invalidPhoneMessage` while the calling code matches no country, or the number has fewer than 4 digits after it, or more than 15 in all. The flags are emoji. Windows has none and shows the two letters of the country (BE) instead, so the design layer ships a font that holds only the flags, [Twemoji](https://github.com/twitter/twemoji) art under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), downloaded (78 kB) only once a flag is on screen; with the primitives alone, load your own.
+
+- **`confirm-password`** is a password field for the second entry of a new password. While its value differs from `match`, the browser blocks the form and shows `mismatchMessage`. An empty field is left to `required`.
+- **`password`** and **`confirm-password`** have a button at the end of the field that shows the password as text, and hides it again. The password is hidden again when its form is sent, so the browser never saves it as plain text. The button is disabled with the input.
+
+`minlength` and `maxlength` work on every type.
+
+Every type but the passwords cleans what the visitor types, pastes or fills in, as it comes, with [`useSanitize()`](composables.md#usesanitize): control characters and the invisible characters used to hide or reverse text (zero-width spaces, bidirectional overrides, hidden tag text) are removed; emoji keep theirs. `email` and `url` also lose every space, `number` keeps its digits, and `tel` its digits, the spaces between them and a `+` at the start. When the visitor leaves the field or presses Enter, `text`, `search`, `email` and `url` lose their outer spaces and take the canonical Unicode form (NFC), so `é` is stored the same whichever way it was typed. A password is never changed: it must stay exactly what the visitor chose. This keeps the value clean, but it does not make it safe: the server checks and escapes every value it receives, since a request does not have to come from this form.
+
+`variant="floating"` is an alternative style; the default stays as it is. While the field is empty and has no focus, the label rests inside it, in the muted colour, where the placeholder would be; on focus or once filled, it moves to its usual place above the field. The space above is kept either way, so nothing around it moves. The placeholder shows only once the label has moved. Keep these labels short: they stay on one line, cut with an ellipsis. A field the browser fills in when the page loads raises its label too, where `:has()` is supported (Firefox from 121). In `tel`, the resting label sits after the country picker, where the number goes.
+
+```vue
+<FormInput
+  v-model="email"
+  variant="floating"
+  type="email"
+  name="email"
+  label="Email"
+  autocomplete="email"
+/>
+```
+
+By default (`focus-style="border"`), keyboard focus does not draw the [focus ring](styling.md#borders-and-focus-ring) around the field with a gap: the field's own border grows to `--focus-ring-width` and takes `--focus-ring-color`, inside the field, so nothing around it moves. An invalid field keeps its danger colour, and in `tel` the country picker's border shows the focus of its button, and the country search thickens its own. It works with either `variant`. In forced colours, which drop the thicker border, the outline comes back in the system colour. `focus-style="ring"` draws the global ring instead, like every other focusable element.
+
+```vue
+<FormInput v-model="email" focus-style="ring" name="email" label="Email" />
+```
+
+| Event               | Payload  | When                                                                                               |
+| ------------------- | -------- | -------------------------------------------------------------------------------------------------- |
+| `update:modelValue` | `string` | The visitor types, `url` adds `https://`, `tel` changes country, or the value is cleaned on change |
+
+| Slot   | Content                                                                                     |
+| ------ | ------------------------------------------------------------------------------------------- |
+| `icon` | A decorative icon at the start of the field. `search` shows a magnifier unless you pass one |
+
+```vue
+<!-- Your own icon, here from @nuxt/icon -->
+<FormInput type="search" name="q" label="Search">
+  <template #icon><Icon name="ph:magnifying-glass" /></template>
+</FormInput>
+```
+
+Other attributes, such as `required`, `disabled`, `aria-invalid` and `aria-describedby`, fall through to the `<input>`; `class` and `style` stay on the root, for the site's layout.
+
+**Hooks:** the root is a [`FormField`](#formfield), whose label, hint and error it uses, with the class `nc-input` as well, `data-variant` (`default`, `floating`), `data-focus-style` (`ring`, `border`), `data-filled` while it has a value, `data-icon` while it shows an icon and, in `tel`, `data-country` with the picked country's code (`BE`), and `data-name` on its `<input>`, with the name its hidden input sends the number under; its parts are `nc-input__field` (around the icon, the country picker and the input), `nc-input__icon`, a [`BaseIcon`](#baseicon), `nc-input__country`, the country picker of `tel`, with `data-open` while its list is open: `nc-input__country-button`, with `aria-expanded`, holds `nc-input__country-flag`, `nc-input__country-dial` (the calling code) and `nc-input__country-chevron`, a [`BaseIcon`](#baseicon); `nc-input__country-list`, the open list, holds `nc-input__country-search`, the search field, `nc-input__country-options`, the `<ul role="listbox">`, whose `nc-input__country-option` items have `aria-selected` (`true` on the picked country) and `data-active` (the one the arrows are on), each with a flag, `nc-input__country-name` and a dial, and `nc-input__country-empty`, the status that says when nothing matches (empty otherwise); `nc-input__suggestion`, the grey suggestion of `email`, over the input, whose `nc-input__suggestion-typed` holds the typed part, hidden, to push the suggestion after it; `nc-input__hint`, the `<kbd>` Tab key shown with it, while the root has `data-suggesting`; `nc-input__control`, the `<input>`, and `nc-input__toggle`, the show/hide `<button>` of a password, with `aria-pressed` (`true` while the password shows). Its states are the input's own: `:disabled`, `[readonly]` and `[aria-invalid="true"]`. A read-only input focused by a click or a tap also has `data-pointer-focus`, until it loses focus: browsers match `:focus-visible` on any focus of a text field, so this is how to keep its focus ring for keyboard users only.
+
+**Accessibility:** a native `<input>` with a `<label>` linked by its id, so screen readers read the label as its name. A click on the label does not focus the input, whatever its type: only a click on the input itself does. Each input gets its own id from `useId()`, the same on the server and in the browser. A placeholder disappears as soon as the visitor types, so it never holds the label or an instruction. Pass the message of an invalid value as `error`: it marks the input with `aria-invalid`, is read out as it appears, and is read again with the input, as [`FormField`](#formfield) explains. A site that shows its message elsewhere sets `aria-invalid="true"` and links the message with `aria-describedby` instead; the red border alone tells nothing to someone who cannot see it. A field about the visitor (their name, email, phone, address) needs its exact `autocomplete` value, not the default `on`: browsers then fill it in, and [WCAG 1.3.5](https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose.html) asks for it. `password` defaults to `current-password`, to sign in; on a sign-up form, pass `new-password` to it, as `confirm-password` already has, so password managers suggest a new password instead of the saved one. The grey suggestion and the Tab key of `email` are hidden from screen readers. Instead, the input has `aria-autocomplete="inline"`, the ARIA way to say that it completes what is typed, and a description, `suggestDomainsLabel`, linked by `aria-describedby` after the error, the hint and any description of the site's own: screen readers read "Suggests an email domain as you type; Tab fills it in" when the field gets focus. The icon is decorative and hidden from screen readers: the label names the field. The show/hide button is a toggle button, after the input in the tab order: screen readers announce it as "Show password, toggle button", pressed or not, and Space or Enter switches it. The country picker of `tel` follows the [combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/) of the ARIA practices. It is a button before the input in the tab order, named like "Country code: Belgium (+32)"; Enter, Space or the arrow keys open its list and move the focus to the search field. The search filters by name (accents ignored), ISO code or calling code, best matches first; the arrows, Page Up and Page Down move through the countries while the focus stays in the search, which names the current one through `aria-activedescendant`; Enter picks it and moves the focus to the number, and Escape closes the list and goes back to the button. Tab or a click elsewhere closes it too. When nothing matches, a status tells screen readers. A read-only or disabled `tel` disables its picker too.
+
+## FormCheckbox
+
+A yes-or-no choice that is sent with a form, such as accepting terms, or one choice among several that can all be selected. For a setting that applies at once, use [`<FormSwitch>`](#formswitch).
+
+```vue
+<FormCheckbox
+  v-model="newsletter"
+  name="newsletter"
+  label="Email me the news"
+/>
+
+<FormCheckbox v-model="accepted" name="terms" required :error="termsError">
+  I accept the <BaseLink to="/terms">terms</BaseLink>
+</FormCheckbox>
+
+<!-- "Select all", partly checked while only some are: a click then clears them -->
+<FormCheckbox
+  :model-value="allSelected"
+  :indeterminate="someSelected && !allSelected"
+  :label="someSelected ? 'Unselect all' : 'All toppings'"
+  @update:model-value="toggleAll"
+/>
+```
+
+| Prop            | Type      | Default | Description                                                                               |
+| --------------- | --------- | ------- | ----------------------------------------------------------------------------------------- |
+| `modelValue`    | `boolean` | `false` | Whether it is checked; bound with `v-model`                                               |
+| `indeterminate` | `boolean` | `false` | Shows it as partly checked, whatever `modelValue` is, for as long as it is `true`         |
+| `label`         | `string`  | None    | The visible label, and the accessible name                                                |
+| `hint`          | `string`  | None    | Help that is always shown under the checkbox; read with it                                |
+| `error`         | `string`  | None    | What is wrong, such as terms not accepted: marks the checkbox as invalid, and is read out |
+| `id`            | `string`  | Unique  | The input's id; a unique one is generated when it is not given                            |
+
+| Event                  | Payload   | When                                                                              |
+| ---------------------- | --------- | --------------------------------------------------------------------------------- |
+| `update:modelValue`    | `boolean` | The user checks or unchecks it                                                    |
+| `update:indeterminate` | `false`   | The user checks or unchecks it; with `v-model:indeterminate`, it leaves the state |
+
+| Slot      | Content                                                       |
+| --------- | ------------------------------------------------------------- |
+| `default` | The label, instead of the `label` prop, such as to link in it |
+
+Other attributes, such as `name`, `value`, `required`, `disabled` and `aria-label`, fall through to the `<input>`; `class` and `style` stay on the root, for the site's layout. As with any native checkbox, a form sends it only while it is checked, as `value`, or `on` without one. The browser cannot render the indeterminate state on the server: it appears when the page hydrates.
+
+**Hooks:** the root is a [`FormField`](#formfield), `nc-field`, with the class `nc-checkbox`; its hint and error are the field's. Its parts are `nc-checkbox__choice`, the row of the box and its label, `nc-checkbox__control`, the `<input>`, and `nc-checkbox__label`. The states are the input's own: `:checked`, `:indeterminate`, `:disabled` and, with an error, `[aria-invalid="true"]`. An indeterminate box can also match `:checked`, so style `:indeterminate` after it.
+
+**Accessibility:** a native `<input type="checkbox">`, following the [checkbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/): Tab focuses it, Space toggles it, and screen readers announce it as checked, not checked or partly checked. A click on the label toggles it too. Without a `label` or a slot, give it an `aria-label`. A link in the label is part of the accessible name, and a click on it follows the link without toggling the box. Several checkboxes on one topic go in a `<fieldset>` with a `<legend>` that names them.
+
+## FormSelect
+
+One choice from a list, in a native `<select>` with its label: phones open their own picker, and the keyboard and screen readers work as they do everywhere else.
+
+```vue
+<FormSelect
+  v-model="subject"
+  name="subject"
+  label="Subject"
+  placeholder="Choose a subject"
+  :options="[
+    { value: 'quote', label: 'A quote' },
+    { value: 'support', label: 'Help with a project' },
+    { value: 'job', label: 'A job (no openings now)', disabled: true },
+  ]"
+  :error="subjectError"
+  required
+/>
+```
+
+| Prop          | Type                              | Default    | Description                                                                                                              |
+| ------------- | --------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `modelValue`  | The type of the values, or `null` | `''`       | The value of the choice; bound with `v-model`. `''`, `null` and `undefined` mean that nothing is chosen                  |
+| `options`     | `{ value, label, disabled? }[]`   | Required   | The choices, in order. A `value` is a string, a number or a boolean; a `disabled` one is shown but cannot be chosen      |
+| `placeholder` | `string`                          | None       | The text of an empty first choice, such as "Choose a subject"                                                            |
+| `name`        | `string`                          | Required   | The name the choice is sent under in a form                                                                              |
+| `label`       | `string`                          | Required   | The visible label, and the accessible name                                                                               |
+| `hint`        | `string`                          | None       | Help that is always shown under the field, and read with it                                                              |
+| `error`       | `string`                          | None       | What is wrong with the choice: marks the select as invalid, and is read out as soon as it appears                        |
+| `id`          | `string`                          | Unique     | The select's id; a unique one is generated when it is not given                                                          |
+| `focusStyle`  | `'ring' \| 'border'`              | `'border'` | `border`: keyboard focus thickens the field's own border; `ring`: the global focus ring, as on [`FormInput`](#forminput) |
+
+| Event               | Payload                          | When                       |
+| ------------------- | -------------------------------- | -------------------------- |
+| `update:modelValue` | The value of the choice, or `''` | The visitor picks a choice |
+
+It has no slots.
+
+- **Nothing chosen:** the select never picks the first option by itself. While the value is none of the options, it shows the empty choice: the `placeholder`, or a blank one that goes away once something is chosen. The value itself is left alone, so options that load later find their choice.
+- **`required`:** the browser blocks the form while the empty choice is selected. Without `required`, the `placeholder` stays in the list for the visitor to undo their choice; `v-model` then gets `''`. An option of your own with the value `''`, such as "No preference", counts as a choice: use it instead of a `placeholder`, not with one.
+- **Values that are not strings:** `v-model` gets the option's value in its own type, so `{ value: 2, label: 'Two' }` gives the number `2`. A form that the browser sends itself carries text, as always. Values are compared as text, so `1` and `'1'` cannot be two options of one select.
+- **One choice only:** `multiple` is not supported, nor are groups of options.
+- **Beside floating labels:** there is no floating variant. A select always shows its label above the field, where the label of a filled [floating input](#forminput) is, so the two line up in one form.
+
+Other attributes, such as `required`, `disabled`, `autocomplete` (`country`, for a country) and `aria-describedby`, fall through to the `<select>`; `class` and `style` stay on the root, for the site's layout.
+
+**Hooks:** the root is a [`FormField`](#formfield), whose label, hint and error it uses, with the class `nc-select` as well, `data-focus-style` (`ring`, `border`) and `data-filled` while one of the options is chosen; its parts are `nc-select__field`, around the select, on which the design system draws the chevron, and `nc-select__control`, the `<select>`. Its states are the select's own: `:disabled` and `[aria-invalid="true"]`.
+
+**Accessibility:** a native `<select>` with a `<label>` linked by its id, so screen readers read the label as its name. The browser provides the keyboard: the arrow keys and typing the first letters move through the choices, and Space opens the list. The hint and the error are its description, as [`FormField`](#formfield) explains. The empty choice is no label: it disappears with a choice, so the question belongs in `label`.
+
+## FormTextarea
+
+A text field of several lines with its label, such as the message of a contact form.
+
+```vue
+<FormTextarea
+  v-model="message"
+  name="message"
+  label="Message"
+  hint="A few lines are enough"
+  :error="messageError"
+  rows="5"
+  required
+  auto-resize
+/>
+```
+
+| Prop         | Type                      | Default     | Description                                                                                                         |
+| ------------ | ------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------- |
+| `modelValue` | `string`                  | `''`        | The text; bound with `v-model`                                                                                      |
+| `name`       | `string`                  | Required    | The key of its value when the form is submitted                                                                     |
+| `label`      | `string`                  | Required    | The visible label, and the accessible name                                                                          |
+| `hint`       | `string`                  | None        | Help that is always shown under the field; read with the field                                                      |
+| `error`      | `string`                  | None        | What is wrong with the value, under the field: marks the textarea as invalid, and is read out as soon as it appears |
+| `id`         | `string`                  | Unique      | The textarea's id; a unique one is generated when it is not given                                                   |
+| `autoResize` | `boolean`                 | `false`     | The height follows the text                                                                                         |
+| `resizable`  | `boolean`                 | `false`     | The visitor can drag its corner to change its height; also accepted as `resizeable`                                 |
+| `variant`    | `'default' \| 'floating'` | `'default'` | `floating` rests the label inside the empty field, as on [`<FormInput>`](#forminput)                                |
+| `focusStyle` | `'ring' \| 'border'`      | `'border'`  | How keyboard focus shows, as on [`<FormInput>`](#forminput)                                                         |
+
+| Event               | Payload  | When                                                 |
+| ------------------- | -------- | ---------------------------------------------------- |
+| `update:modelValue` | `string` | The visitor types, or the value is cleaned on change |
+
+It has no slots. Other attributes, such as `rows`, `placeholder`, `required`, `maxlength`, `disabled`, `readonly` and `autocomplete`, fall through to the `<textarea>`; `class` and `style` stay on the root, for the site's layout.
+
+With `autoResize`, the field grows and shrinks as its text changes, whether the visitor types it or the site sets it, and when its width changes. It is never shorter than it would be without it (`rows`, or a `min-height`), and a `max-height` still applies: the field scrolls beyond it. It works without the design layer.
+
+A textarea has no resize handle unless it is `resizable`, with or without the design layer, and the handle only changes its height. It cannot be dragged shorter than its `rows` or the text in it; when the text already scrolls, it cannot be dragged shorter than it was. With `autoResize` there is none either way: the field already follows its text.
+
+As [`<FormInput>`](#forminput) does, it cleans what the visitor types, pastes or fills in with [`useSanitize()`](composables.md#usesanitize), keeping line breaks and tabs; on change, it also loses its outer spaces and takes the canonical Unicode form (NFC). The server still checks and escapes every value it receives.
+
+**Hooks:** the root is a [`FormField`](#formfield), whose label, hint and error it uses, with the class `nc-textarea` as well, `data-variant` (`default`, `floating`), `data-focus-style` (`ring`, `border`), `data-filled` while it has a value and `data-auto-resize` with `autoResize`; its parts are `nc-textarea__field`, around the `<textarea>`, `nc-textarea__control`. Its states are the textarea's own: `:disabled`, `[readonly]` and `[aria-invalid="true"]`. A read-only textarea focused by a click or a tap also has `data-pointer-focus`, until it loses focus, as on [`<FormInput>`](#forminput).
+
+**Accessibility:** a native `<textarea>` with a `<label>` linked by its id. Tab moves on to the next field rather than typing a tab, and Enter starts a new line. The hint and the error are its description, as [`FormField`](#formfield) explains.
+
 ## FormSwitch
 
-An on/off control that applies at once, such as dark mode. For a choice submitted with a form, use a checkbox instead (roadmap phase 5).
+An on/off control that applies at once, such as dark mode. For a choice submitted with a form, use a [`<FormCheckbox>`](#formcheckbox) instead.
 
 ```vue
 <FormSwitch v-model="isDark">Dark mode</FormSwitch>
+
+<FormSwitch v-model="alerts" hint="At most one a day" :error="alertsError">
+  Email alerts
+</FormSwitch>
 ```
 
-| Prop         | Type      | Default | Description                            |
-| ------------ | --------- | ------- | -------------------------------------- |
-| `modelValue` | `boolean` | `false` | Whether it is on; bound with `v-model` |
+| Prop         | Type      | Default | Description                                                                                                                 |
+| ------------ | --------- | ------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `modelValue` | `boolean` | `false` | Whether it is on; bound with `v-model`                                                                                      |
+| `hint`       | `string`  | None    | Help that is always shown under the switch; read with it                                                                    |
+| `error`      | `string`  | None    | What is wrong, such as a change that could not be saved: marks the switch as invalid, and is read out as soon as it appears |
+| `id`         | `string`  | Unique  | The button's id; a unique one is generated when it is not given                                                             |
 
 | Event               | Payload   | When                        |
 | ------------------- | --------- | --------------------------- |
@@ -438,9 +830,55 @@ An on/off control that applies at once, such as dark mode. For a choice submitte
 | --------- | ---------------------------- |
 | `default` | The visible label (optional) |
 
-**Hooks:** the root `<button>` has the class `nc-switch` and `aria-checked` (`true`, `false`); its parts are `nc-switch__track`, `nc-switch__thumb` and `nc-switch__label`. `disabled` falls through to the button.
+Other attributes, such as `disabled` and `aria-label`, fall through to the `<button>`; `class` and `style` stay on the root, for the site's layout.
 
-**Accessibility:** a `<button role="switch">`, so Tab focuses it, Space or Enter toggles it, and screen readers announce it as on or off. Its accessible name is the slot; without one, give it an `aria-label`. The track is hidden from assistive technology.
+**Hooks:** the root is a [`FormField`](#formfield), `nc-field`, whose hint and error it uses. In it, the `<button>` has the class `nc-switch`, `aria-checked` (`true`, `false`) and, with an error, `aria-invalid="true"`; its parts are `nc-switch__track`, `nc-switch__thumb` and `nc-switch__label`.
+
+**Accessibility:** a `<button role="switch">`, so Tab focuses it, Space or Enter toggles it, and screen readers announce it as on or off. Its accessible name is the slot; without one, give it an `aria-label`. The hint and the error are its description, as [`FormField`](#formfield) explains. The track is hidden from assistive technology.
+
+## FormRadioGroup
+
+One choice among a few, all of them visible: a group of native radio buttons.
+
+```vue
+<FormRadioGroup
+  v-model="contact"
+  name="contact"
+  label="Contact me by"
+  :options="[
+    { value: 'email', label: 'Email' },
+    { value: 'phone', label: 'Phone' },
+    { value: 'post', label: 'Post', disabled: true },
+  ]"
+  required
+  :error="contactError"
+/>
+```
+
+| Prop         | Type                                                     | Default  | Description                                                                                           |
+| ------------ | -------------------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
+| `modelValue` | `string`                                                 | `''`     | The value of the picked choice, empty while none is; bound with `v-model`                             |
+| `options`    | `{ value: string; label: string; disabled?: boolean }[]` | Required | The choices, in the order they are shown; each `value` must be different                              |
+| `name`       | `string`                                                 | Required | The name the form sends. It is what groups the radios, so two groups of one form need different names |
+| `label`      | `string`                                                 | Required | The visible label of the group, and its accessible name                                               |
+| `hint`       | `string`                                                 | None     | Help that is always shown under the choices                                                           |
+| `error`      | `string`                                                 | None     | What is wrong: marks the group as invalid, and is read out as soon as it appears                      |
+| `id`         | `string`                                                 | Unique   | The id of the element with `role="radiogroup"`; the radios' ids start with it                         |
+| `required`   | `boolean`                                                | `false`  | A choice must be picked: the browser blocks the form until one is                                     |
+| `disabled`   | `boolean`                                                | `false`  | Disables every choice; one choice is disabled by its own `disabled` in `options`                      |
+| `form`       | `string`                                                 | None     | The id of the `<form>` the radios belong to, when they are outside it                                 |
+
+| Event               | Payload  | When                    |
+| ------------------- | -------- | ----------------------- |
+| `update:modelValue` | `string` | The user picks a choice |
+
+It has no slots.
+
+**Attributes:** `class` and `style` go to the root, for the site's layout. Every other attribute and listener, such as `aria-describedby`, `data-*` or `@change`, goes to the `role="radiogroup"` element, where the `input` and `change` events of the radios bubble to. `required`, `disabled`, `form` and `name` are props because they belong to the radios.
+
+**Hooks:** the root is a [`FormField`](#formfield), whose label, hint and error it uses, with the class `nc-radio-group` as well. In it, `nc-radio-group__options` is the `role="radiogroup"` element, with `aria-invalid="true"`, `aria-required="true"` and `aria-disabled="true"` when they apply. Each `nc-radio-group__option` holds `nc-radio-group__control`, the `<input type="radio">`, and `nc-radio-group__label`, its `<label>`. The states of a choice are the input's own: `:checked` and `:disabled`.
+
+**Accessibility:** it follows the [radio group pattern](https://www.w3.org/WAI/ARIA/apg/patterns/radio/) of the ARIA practices with native radios, so the keyboard is the browser's: Tab moves into the group, on the picked choice, and out of it; the arrows move to the next or previous choice and pick it, going round at the ends and skipping disabled ones; Space picks the focused one. The group is a `role="radiogroup"` named by its visible label, in place of a `<fieldset>` and `<legend>`, as every [`FormField`](#formfield) group is. The hint and the error describe the group. A click on a choice's label picks it; a click on the group's label does nothing.
 
 ## Layouts
 

@@ -1,0 +1,32 @@
+@use '../abstracts' as *;
+
+// Styles <FormField> through its hooks: .nc-field and its parts. Every form
+// control has one as its root. The parts are spaced with margins, not a gap: the
+// error is always there, and takes no space while it is empty.
+.nc-field {
+  display: flex;
+  flex-direction: column;
+
+  &__label {
+    margin-block-end: var(--space-1);
+    font-weight: var(--font-weight-medium);
+  }
+
+  &__hint,
+  &__error {
+    font-size: var(--font-size-sm);
+    overflow-wrap: break-word;
+  }
+
+  &__hint {
+    margin-block-start: var(--space-1);
+    color: var(--color-text-muted);
+  }
+
+  // Never display: none while empty: screen readers would miss the first error
+  &__error:not(:empty) {
+    margin-block-start: var(--space-1);
+    color: var(--color-danger);
+    font-weight: var(--font-weight-medium);
+  }
+}
