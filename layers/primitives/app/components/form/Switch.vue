@@ -1,7 +1,7 @@
 <template>
   <FormField
     :id="props.id"
-    :class="attrs.class"
+    :class="['nc-switch-field', attrs.class]"
     :style="attrs.style as StyleValue"
     :hint="props.hint"
     :error="props.error"

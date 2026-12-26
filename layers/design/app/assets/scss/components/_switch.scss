@@ -1,7 +1,8 @@
 @use '../abstracts' as *;
 
-// The field around the switch sits in a line of text or a row, as a button does
-.nc-field:has(> .nc-switch) {
+// The field around the switch sits in a line of text or a row, as a button
+// does. By its own class: :has() is newer than the browsers supported.
+.nc-field.nc-switch-field {
   display: inline-flex;
   align-items: flex-start;
 }

@@ -56,7 +56,7 @@ describe('FormSwitch', () => {
     })
     const button = wrapper.get('button')
 
-    expect(wrapper.classes()).toEqual(['nc-field', 'custom'])
+    expect(wrapper.classes()).toEqual(['nc-field', 'nc-switch-field', 'custom'])
     expect(button.classes()).toEqual(['nc-switch'])
     expect(button.attributes('id')).toBe('dark')
     expect(button.attributes('disabled')).toBeDefined()

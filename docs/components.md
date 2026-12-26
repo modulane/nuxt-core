@@ -832,7 +832,7 @@ An on/off control that applies at once, such as dark mode. For a choice submitte
 
 Other attributes, such as `disabled` and `aria-label`, fall through to the `<button>`; `class` and `style` stay on the root, for the site's layout.
 
-**Hooks:** the root is a [`FormField`](#formfield), `nc-field`, whose hint and error it uses. In it, the `<button>` has the class `nc-switch`, `aria-checked` (`true`, `false`) and, with an error, `aria-invalid="true"`; its parts are `nc-switch__track`, `nc-switch__thumb` and `nc-switch__label`.
+**Hooks:** the root is a [`FormField`](#formfield), with the classes `nc-field` and `nc-switch-field`, whose hint and error it uses. In it, the `<button>` has the class `nc-switch`, `aria-checked` (`true`, `false`) and, with an error, `aria-invalid="true"`; its parts are `nc-switch__track`, `nc-switch__thumb` and `nc-switch__label`.
 
 **Accessibility:** a `<button role="switch">`, so Tab focuses it, Space or Enter toggles it, and screen readers announce it as on or off. Its accessible name is the slot; without one, give it an `aria-label`. The hint and the error are its description, as [`FormField`](#formfield) explains. The track is hidden from assistive technology.
 
