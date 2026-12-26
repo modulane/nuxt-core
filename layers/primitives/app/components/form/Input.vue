@@ -824,6 +824,9 @@ const moveActive = (step: number) => {
 }
 
 const onSearchKeydown = (event: KeyboardEvent) => {
+  // Enter and the arrows belong to an input method while it composes text
+  if (event.isComposing) return
+
   const steps: Record<string, number> = {
     ArrowDown: 1,
     ArrowUp: -1,

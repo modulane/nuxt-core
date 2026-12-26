@@ -417,6 +417,19 @@ describe('FormInput', () => {
     expect(wrapper.get('input').attributes('inputmode')).toBe('decimal')
   })
 
+  it('leaves the Enter that ends a composition in the search alone', async () => {
+    const wrapper = await mountSuspended(FormInput, {
+      props: { ...required, type: 'tel', defaultCountry: 'BE' },
+    })
+    await wrapper.get('.nc-input__country-button').trigger('click')
+
+    await wrapper
+      .get('.nc-input__country-search')
+      .trigger('keydown', { key: 'Enter', isComposing: true })
+
+    expect(wrapper.find('.nc-input__country-list').exists()).toBe(true)
+  })
+
   it('accepts a website, with or without its scheme', async () => {
     const wrapper = await mountSuspended(FormInput, {
       props: { ...required, type: 'url' },
