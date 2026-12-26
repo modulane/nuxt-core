@@ -56,6 +56,7 @@ describe('the page building itself', () => {
       100,
     )
     below = part('<p data-build>Further down</p>', 3000)
+    const once = part('<p data-build data-build-once>Once, further</p>', 3000)
     await run()
 
     await vi.waitFor(() => expect(seen.hasAttribute('data-built')).toBe(true))
@@ -63,6 +64,9 @@ describe('the page building itself', () => {
     expect(seen.dataset.buildSide).toBeDefined()
     expect(seen.querySelector('p')!.hasAttribute('data-built')).toBe(true)
     expect(below.hasAttribute('data-built')).toBe(false)
+    // Marked once, it still waits to be on screen
+    expect(once.hasAttribute('data-built')).toBe(false)
+    once.remove()
 
     // Scrolled up the screen, it builds
     place(below, 200)

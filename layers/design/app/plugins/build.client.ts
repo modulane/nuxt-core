@@ -399,13 +399,14 @@ export default defineNuxtPlugin(() => {
       const built = part.hasAttribute('data-built')
       const started = built && (starts.get(part) ?? 0) <= now
       const side = bottom <= leaveTop ? 'top' : top >= leaveBottom && 'bottom'
-      const once =
-        part.hasAttribute('data-build-once') ||
-        part.contains(document.activeElement)
-      if (side && !once) {
+      // A focused part builds wherever it is; one marked once still waits for
+      // the build line, and only never leaves
+      const focused = part.contains(document.activeElement)
+      const stays = focused || part.hasAttribute('data-build-once')
+      if (side && !stays) {
         if (built && !(started && typing.has(part))) leaving.push([part, side])
       } else if (!built) {
-        if (top < buildLine || once) coming.push(part)
+        if (top < buildLine || focused) coming.push(part)
       } else if (!started) waiting.push(part)
       else typed = Math.max(typed, (typing.get(part)?.end ?? 0) - now)
     }
