@@ -440,6 +440,24 @@ describe('FormInput', () => {
     expect(wrapper.attributes('data-country')).toBe('BE')
   })
 
+  it('closes the country list from its button without moving focus first', async () => {
+    const wrapper = await mountSuspended(FormInput, {
+      props: { ...required, type: 'tel' },
+    })
+    const button = wrapper.get('.nc-input__country-button')
+    const press = () => {
+      const event = new MouseEvent('mousedown', { cancelable: true })
+      button.element.dispatchEvent(event)
+      return event.defaultPrevented
+    }
+
+    await button.trigger('click')
+    expect(press()).toBe(true)
+
+    await button.trigger('click')
+    expect(wrapper.find('.nc-input__country-list').exists()).toBe(false)
+  })
+
   it('accepts a website, with or without its scheme', async () => {
     const wrapper = await mountSuspended(FormInput, {
       props: { ...required, type: 'url' },

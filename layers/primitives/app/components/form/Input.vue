@@ -48,7 +48,8 @@
             :aria-expanded="listOpen"
             :aria-controls="listOpen ? listId : undefined"
             :disabled="isDisabled || props.readonly"
-            @click="listOpen ? closeList() : openList()"
+            @mousedown.prevent
+            @click="onButtonClick"
             @keydown="onButtonKeydown"
           >
             <span class="nc-input__country-flag" aria-hidden="true">{{
@@ -72,7 +73,14 @@
               </svg>
             </BaseIcon>
           </button>
-          <div v-if="listOpen" class="nc-input__country-list">
+          <!-- A press on anything but the search field and the countries keeps
+          the focus where it is: Safari focuses no clicked button, so the list
+          would close on the press and open again on the click -->
+          <div
+            v-if="listOpen"
+            class="nc-input__country-list"
+            @mousedown.self.prevent
+          >
             <input
               ref="countrySearch"
               v-model="query"
@@ -117,7 +125,7 @@
                 <span class="nc-input__country-dial">+{{ option.dial }}</span>
               </li>
             </ul>
-            <p class="nc-input__country-empty" role="status">
+            <p class="nc-input__country-empty" role="status" @mousedown.prevent>
               {{ filteredOptions.length ? '' : props.noCountryLabel }}
             </p>
           </div>
@@ -808,6 +816,13 @@ const openList = async () => {
 
 const closeList = () => {
   listOpen.value = false
+}
+
+const onButtonClick = () => {
+  if (!listOpen.value) return openList()
+  // Before the search field, which has the focus, is gone
+  countryButton.value?.focus()
+  closeList()
 }
 
 const onButtonKeydown = (event: KeyboardEvent) => {
