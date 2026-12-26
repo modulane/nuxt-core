@@ -1181,6 +1181,25 @@ describe('FormInput', () => {
       }
     })
 
+    it('drops the trunk prefix of each country', async () => {
+      for (const [code, typed, sent] of [
+        ['US', '1 415 555 2671', '+14155552671'],
+        ['RU', '8 912 345 67 89', '+79123456789'],
+        ['RU', '800 123 45 67', '+78001234567'],
+        ['HU', '06 20 123 4567', '+36201234567'],
+        ['BY', '8 029 123 45 67', '+375291234567'],
+        ['LT', '8 612 34567', '+37061234567'],
+      ]) {
+        const wrapper = await mountSuspended(FormInput, {
+          props: { ...phone, defaultCountry: code },
+        })
+
+        await wrapper.get('.nc-input__control').setValue(typed)
+
+        expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([sent])
+      }
+    })
+
     it('keeps the picked country among those that share a code', async () => {
       const wrapper = await mountSuspended(FormInput, {
         props: { ...phone, defaultCountry: 'CA' },

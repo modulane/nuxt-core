@@ -106,8 +106,35 @@ export const findCountry = (
   return { country, rest: digits.slice(country.dial.length) }
 }
 
-// The digits after the calling code: 0470 12 34 56 in Belgium is 470123456
+// Trunk prefixes other than 0, dialled before a number inside its country, with
+// the length of what follows the calling code. The length tells the prefix from
+// a number that starts the same way, such as Russia's 800 numbers. From the
+// metadata of Google's libphonenumber.
+const TRUNKS: Record<string, { prefixes: string[]; length: number }> = {
+  BY: { prefixes: ['80'], length: 9 },
+  KZ: { prefixes: ['8'], length: 10 },
+  LT: { prefixes: ['8'], length: 8 },
+  MH: { prefixes: ['1'], length: 7 },
+  RU: { prefixes: ['8'], length: 10 },
+  TM: { prefixes: ['8'], length: 8 },
+}
+const NORTH_AMERICA = { prefixes: ['1'], length: 10 }
+
+// The digits after the calling code: 0470 12 34 56 in Belgium is 470123456,
+// and 1 415 555 2671 in the United States is 4155552671
 export const nationalDigits = (national: string, code: string) => {
   const digits = national.replace(/\D/g, '')
+  // Hungary's 06 needs no length: no number starts with 0 there
+  if (code === 'HU' && digits.startsWith('06')) return digits.slice(2)
+
+  const dial = COUNTRIES.find(country => country.code === code)?.dial
+  const trunk = TRUNKS[code] ?? (dial === '1' ? NORTH_AMERICA : undefined)
+  const prefix = trunk?.prefixes.find(
+    prefix =>
+      digits.startsWith(prefix) &&
+      digits.length === prefix.length + trunk.length,
+  )
+  if (prefix) return digits.slice(prefix.length)
+
   return KEEPS_LEADING_ZERO.has(code) ? digits : digits.replace(/^0/, '')
 }
