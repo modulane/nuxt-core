@@ -430,6 +430,16 @@ describe('FormInput', () => {
     expect(wrapper.find('.nc-input__country-list').exists()).toBe(true)
   })
 
+  it('follows a default country that arrives after the field', async () => {
+    const wrapper = await mountSuspended(FormInput, {
+      props: { ...required, type: 'tel' },
+    })
+
+    await wrapper.setProps({ defaultCountry: 'BE' })
+
+    expect(wrapper.attributes('data-country')).toBe('BE')
+  })
+
   it('accepts a website, with or without its scheme', async () => {
     const wrapper = await mountSuspended(FormInput, {
       props: { ...required, type: 'url' },

@@ -584,9 +584,12 @@ const national = ref('')
 // Once the visitor has typed or picked a country, or v-model gave one with its
 // calling code, the country found later never replaces it
 let chosen = false
-watch(visitorCountry, () => {
-  if (!chosen) country.value = startCountry()
-})
+watch(
+  [visitorCountry, () => props.defaultCountry, () => props.countries],
+  () => {
+    if (!chosen) country.value = startCountry()
+  },
+)
 
 // The number from v-model had no calling code: until the visitor touches it, it
 // is read as one of the country shown, and v-model gets the whole number back,
