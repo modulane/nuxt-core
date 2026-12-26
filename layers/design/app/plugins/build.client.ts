@@ -228,8 +228,6 @@ function buildInside(card: HTMLElement, delay: number, again: boolean): void {
 export default defineNuxtPlugin(() => {
   const root = document.documentElement
   if (!root.classList.contains('nc-build')) return
-  // Turns off the CSS fallback that shows every part if this script never runs
-  root.classList.add('nc-build-ready')
   const appConfig = useAppConfig() as { nuxtCore?: { scrollHint?: string } }
 
   // A card slides in from the side of the screen it sits on. A full-width one
@@ -496,6 +494,14 @@ export default defineNuxtPlugin(() => {
 
   // Typing rewrites text nodes, which must wait until Vue has hydrated them
   onNuxtReady(() => {
+    // The script took so long that the CSS fallback has shown the parts: they
+    // stay, rather than vanish to build over again
+    const shown = Array.from(
+      document.querySelectorAll('[data-build]:not([data-built])'),
+    ).some(part => Number(getComputedStyle(part).opacity) > 0)
+    if (shown) return root.classList.remove('nc-build')
+    // Turns off that fallback, now that the parts are watched
+    root.classList.add('nc-build-ready')
     watch(document)
     // Parts that appear later: a new page, a filtered list, data loaded on the
     // client

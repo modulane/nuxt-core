@@ -73,4 +73,18 @@ describe('the page building itself', () => {
     window.dispatchEvent(new Event('scroll'))
     await vi.waitFor(() => expect(below.hasAttribute('data-built')).toBe(true))
   })
+
+  it('leaves the page alone once the CSS fallback has shown it', async () => {
+    root.classList.remove('nc-build-ready')
+    root.classList.add('nc-build')
+    // Below the build line, so the plugins of the earlier tests leave it waiting
+    const late = part('<p data-build style="opacity: 1">Already read</p>', 3000)
+    await run()
+
+    await vi.waitFor(() =>
+      expect(root.classList.contains('nc-build')).toBe(false),
+    )
+    expect(root.classList.contains('nc-build-ready')).toBe(false)
+    late.remove()
+  })
 })
