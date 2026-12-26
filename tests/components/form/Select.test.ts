@@ -11,6 +11,24 @@ const options = [
 const required = { name: 'subject', label: 'Subject', options }
 
 describe('FormSelect', () => {
+  it('selects its own empty option while its value is null', async () => {
+    const wrapper = await mountSuspended(FormSelect, {
+      props: {
+        name: 'size',
+        label: 'Size',
+        modelValue: null,
+        options: [
+          { value: '', label: 'No preference' },
+          { value: 'l', label: 'Large' },
+        ],
+      },
+    })
+    const select = wrapper.get('select').element as HTMLSelectElement
+
+    expect(select.selectedIndex).toBe(0)
+    expect(select.options[0]!.textContent?.trim()).toBe('No preference')
+  })
+
   it('renders a select with its hooks and options by default', async () => {
     const wrapper = await mountSuspended(FormSelect, {
       props: { ...required, modelValue: 'quote' },

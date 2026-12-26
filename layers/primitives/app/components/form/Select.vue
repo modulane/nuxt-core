@@ -96,7 +96,8 @@ const isFilled = computed(() =>
 // A value that is none of the options shows the empty choice, and stays in the
 // model: the options may still be loading
 const selected = computed({
-  get: () => (isFilled.value ? model.value : ''),
+  // null would match no option, not even one whose value is ''
+  get: () => (isFilled.value ? (model.value ?? '') : ''),
   set: value => {
     model.value = value
   },
