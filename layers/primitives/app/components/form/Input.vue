@@ -138,7 +138,7 @@
           props.suggestDomainsLabel
         }}</span>
         <input
-          v-bind="{ ...controlAttrs, ...fieldAttrs }"
+          v-bind="{ ...typeAttrs, ...controlAttrs, ...fieldAttrs }"
           ref="control"
           class="nc-input__control"
           :value="isPhone ? national : model"
@@ -206,7 +206,7 @@
 </template>
 
 <script lang="ts" setup>
-import type { StyleValue } from 'vue'
+import type { InputHTMLAttributes, StyleValue } from 'vue'
 import {
   COUNTRIES,
   findCountry,
@@ -910,6 +910,16 @@ const controlAttrs = computed(() => {
   const { class: _class, style: _style, ...rest } = attrs
   return rest
 })
+// What a type adds to the input, which the site's own attributes override
+const typeAttrs = computed<InputHTMLAttributes>(() => {
+  // A shown password is a text field, which a phone would capitalise and
+  // correct, and a spell checker could send to its server
+  if (isPassword.value) {
+    return { spellcheck: 'false', autocapitalize: 'off', autocorrect: 'off' }
+  }
+  return {}
+})
+
 // A disabled input disables its toggle and its country picker too
 const isDisabled = computed(
   () => attrs.disabled !== undefined && attrs.disabled !== false,

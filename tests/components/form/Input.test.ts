@@ -394,6 +394,20 @@ describe('FormInput', () => {
     expect(input.element.validity.customError).toBe(false)
   })
 
+  it('keeps a shown password from being corrected or spell checked', async () => {
+    const wrapper = await mountSuspended(FormInput, {
+      props: { ...required, type: 'password' },
+    })
+
+    await wrapper.get('button').trigger('click')
+    const input = wrapper.get('input')
+
+    expect(input.attributes('type')).toBe('text')
+    expect(input.attributes('spellcheck')).toBe('false')
+    expect(input.attributes('autocapitalize')).toBe('off')
+    expect(input.attributes('autocorrect')).toBe('off')
+  })
+
   it('accepts a website, with or without its scheme', async () => {
     const wrapper = await mountSuspended(FormInput, {
       props: { ...required, type: 'url' },
