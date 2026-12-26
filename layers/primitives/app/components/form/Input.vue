@@ -486,9 +486,12 @@ const acceptSuggestion = (event: KeyboardEvent) => {
   model.value = input.value
 }
 
-// url: what the value becomes once it has a scheme
+// url: what the value becomes once it has a scheme. A dotted name followed by
+// a number, example.com:8080, is a host and its port, not a scheme.
+const SCHEME = /^[a-z][a-z\d+.-]*:/i
+const HOST_PORT = /^[^/?#:]+\.[^/?#:]+:\d+(?:[/?#]|$)/
 const withScheme = (value: string) =>
-  value && !/^[a-z][a-z\d+.-]*:/i.test(value)
+  value && (!SCHEME.test(value) || HOST_PORT.test(value))
     ? `https://${value.replace(/^\/+/, '')}`
     : value
 

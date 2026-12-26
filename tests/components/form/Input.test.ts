@@ -388,6 +388,8 @@ describe('FormInput', () => {
     expect(await valid('github.com')).toBe(true)
     expect(await valid('https://www.example.co.uk/path?q=1#top')).toBe(true)
     expect(await valid('http://xn--bcher-kva.example')).toBe(true)
+    expect(await valid('example.com:8080')).toBe(true)
+    expect(await valid('example.com:8080/path')).toBe(true)
     expect(await valid('')).toBe(true)
   })
 
