@@ -458,6 +458,25 @@ describe('FormInput', () => {
     expect(wrapper.find('.nc-input__country-list').exists()).toBe(false)
   })
 
+  it('sends a change event once another country is picked', async () => {
+    const wrapper = await mountSuspended(FormInput, {
+      props: { ...required, type: 'tel', defaultCountry: 'BE' },
+    })
+    let changes = 0
+    wrapper
+      .get('.nc-input__control')
+      .element.addEventListener('change', () => changes++)
+
+    await wrapper.get('.nc-input__country-button').trigger('click')
+    const search = wrapper.get('.nc-input__country-search')
+    await search.setValue('france')
+    await search.trigger('keydown', { key: 'Enter' })
+    await flushPromises()
+
+    expect(wrapper.attributes('data-country')).toBe('FR')
+    expect(changes).toBe(1)
+  })
+
   it('accepts a website, with or without its scheme', async () => {
     const wrapper = await mountSuspended(FormInput, {
       props: { ...required, type: 'url' },

@@ -706,7 +706,8 @@ const onPhoneCommit = (input: HTMLInputElement) => {
 }
 
 // tel: picks a country; the number stays, in the new country
-const pickCountry = (code: string) => {
+const pickCountry = async (code: string) => {
+  const changed = code !== country.value.code
   const international = parseInternational(national.value)
   if (international) {
     national.value = international.rest ?? international.digits
@@ -718,6 +719,12 @@ const pickCountry = (code: string) => {
   model.value = composed.value
   closeList()
   control.value?.focus()
+
+  // The number changed, so the field says so: useFormValidation() drops the
+  // server's error on it. Once the field shows the number, which is read again.
+  if (!changed) return
+  await nextTick()
+  control.value?.dispatchEvent(new Event('change', { bubbles: true }))
 }
 
 // tel: the country list. A button opens it, with a search field that filters
