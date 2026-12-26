@@ -143,7 +143,6 @@
           class="nc-input__control"
           :value="isPhone ? national : model"
           :type="nativeType"
-          :inputmode="props.type === 'number' ? 'numeric' : undefined"
           :name="isPhone ? undefined : props.name"
           :data-name="isPhone ? props.name : undefined"
           :minlength="props.minlength"
@@ -917,6 +916,7 @@ const typeAttrs = computed<InputHTMLAttributes>(() => {
   if (isPassword.value) {
     return { spellcheck: 'false', autocapitalize: 'off', autocorrect: 'off' }
   }
+  if (props.type === 'number') return { inputmode: 'numeric' as const }
   return {}
 })
 

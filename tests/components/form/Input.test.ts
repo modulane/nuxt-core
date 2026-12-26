@@ -408,6 +408,15 @@ describe('FormInput', () => {
     expect(input.attributes('autocorrect')).toBe('off')
   })
 
+  it("keeps the site's own inputmode", async () => {
+    const wrapper = await mountSuspended(FormInput, {
+      props: required,
+      attrs: { inputmode: 'decimal' },
+    })
+
+    expect(wrapper.get('input').attributes('inputmode')).toBe('decimal')
+  })
+
   it('accepts a website, with or without its scheme', async () => {
     const wrapper = await mountSuspended(FormInput, {
       props: { ...required, type: 'url' },
