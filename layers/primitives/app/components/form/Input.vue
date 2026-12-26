@@ -555,12 +555,18 @@ const startCountry = () =>
 const country = shallowRef<Country>(startCountry())
 const national = ref('')
 
-// Once the visitor has typed or picked a country, or the value came from
-// v-model, the country found later never replaces theirs
+// Once the visitor has typed or picked a country, or v-model gave one with its
+// calling code, the country found later never replaces it
 let chosen = false
 watch(visitorCountry, () => {
-  if (!chosen && !national.value.trim()) country.value = startCountry()
+  if (!chosen) country.value = startCountry()
 })
+
+// The number from v-model had no calling code: until the visitor touches it, it
+// is read as one of the country shown, and v-model gets the whole number back,
+// which is what the form sends
+let bare = false
+let mounted = false
 
 // A number written with its calling code, +33 6 12… or 0033 6 12…: its digits,
 // its country once the calling code is complete, and what follows the calling
@@ -606,7 +612,8 @@ const composed = computed(() => {
 // Shows a number set from outside: v-model, or a reset
 const showNumber = (value: string) => {
   const international = parseInternational(value)
-  if (value) chosen = true
+  bare = value !== '' && !international
+  if (international) chosen = true
 
   if (international?.country) {
     country.value = international.country
@@ -624,6 +631,19 @@ watch(
   { immediate: true },
 )
 
+const completeNumber = () => {
+  if (bare && composed.value) model.value = composed.value
+}
+// Once the page is ready: the visitor's country is known by then, or guessed
+onMounted(async () => {
+  await nextTick()
+  mounted = true
+  completeNumber()
+})
+watch(composed, () => {
+  if (mounted) completeNumber()
+})
+
 // The field keeps what the visitor types: digits, the spaces between them, and
 // a + at the start. v-model already gets the right number for a calling code
 // typed in front (+33…, 0033…), but the flag waits for the visitor to leave the
@@ -631,6 +651,7 @@ watch(
 const onPhoneInput = (input: HTMLInputElement) => {
   strip(input, value => value.replace(/[^\d +]|(?<!^\s*)\+/g, ''))
   chosen = true
+  bare = false
 
   national.value = input.value
   model.value = composed.value
@@ -655,6 +676,7 @@ const pickCountry = (code: string) => {
   }
 
   chosen = true
+  bare = false
   country.value = offered(code) ?? country.value
   model.value = composed.value
   closeList()

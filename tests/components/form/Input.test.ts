@@ -2,6 +2,7 @@
 import { h, nextTick } from 'vue'
 import { afterEach, describe, expect, it } from 'vitest'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
+import { flushPromises } from '@vue/test-utils'
 import { FormInput } from '#components'
 
 const required = { name: 'email', label: 'Email' }
@@ -1215,6 +1216,28 @@ describe('FormInput', () => {
 
         expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([sent])
       }
+    })
+
+    it('adds the calling code to a v-model number that has none', async () => {
+      const wrapper = await mountSuspended(FormInput, {
+        props: {
+          ...phone,
+          defaultCountry: 'BE',
+          modelValue: '0470 12 34 56',
+        },
+      })
+      await flushPromises()
+
+      expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([
+        '+32470123456',
+      ])
+      expect(
+        wrapper.get<HTMLInputElement>('input[type="hidden"]').element.value,
+      ).toBe('+32470123456')
+      // What the visitor sees stays as it was stored
+      expect(
+        wrapper.get<HTMLInputElement>('.nc-input__control').element.value,
+      ).toBe('0470 12 34 56')
     })
 
     it('keeps the picked country among those that share a code', async () => {
