@@ -600,6 +600,8 @@ A single-line text field with its label. For several lines, use [`<FormTextarea>
 | `showPasswordLabel`   | `string`                                                                                                                    | `'Show password'`                                                                                 | `password` and `confirm-password`: the accessible name of the show/hide button; translate it for other languages                                          |
 | `variant`             | `'default' \| 'floating'`                                                                                                   | `'default'`                                                                                       | `floating`: the label rests inside the empty field, and moves above it on focus or once filled                                                            |
 | `focusStyle`          | `'ring' \| 'border'`                                                                                                        | `'border'`                                                                                        | `border`: keyboard focus thickens the field's own border; `ring`: the global focus ring is drawn around the field                                         |
+| `tooShortMessage`     | `string`                                                                                                                    | `'Enter at least {length} characters'`                                                            | Shown for a value the field tidied to below `minlength`; `{length}` is the limit                                                                          |
+| `tooLongMessage`      | `string`                                                                                                                    | `'Enter at most {length} characters'`                                                             | The same for `maxlength`                                                                                                                                  |
 | `suggestDomains`      | `boolean`                                                                                                                   | `true`                                                                                            | `email`: suggests a common domain after what is typed, in grey; Tab fills it in                                                                           |
 | `suggestDomainsLabel` | `string`                                                                                                                    | `'Suggests an email domain as you type; Tab fills it in'`                                         | `email`: the description screen readers read for the suggestion; translate it for other languages                                                         |
 
@@ -774,18 +776,20 @@ A text field of several lines with its label, such as the message of a contact f
 />
 ```
 
-| Prop         | Type                      | Default     | Description                                                                                                         |
-| ------------ | ------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------- |
-| `modelValue` | `string`                  | `''`        | The text; bound with `v-model`                                                                                      |
-| `name`       | `string`                  | Required    | The key of its value when the form is submitted                                                                     |
-| `label`      | `string`                  | Required    | The visible label, and the accessible name                                                                          |
-| `hint`       | `string`                  | None        | Help that is always shown under the field; read with the field                                                      |
-| `error`      | `string`                  | None        | What is wrong with the value, under the field: marks the textarea as invalid, and is read out as soon as it appears |
-| `id`         | `string`                  | Unique      | The textarea's id; a unique one is generated when it is not given                                                   |
-| `autoResize` | `boolean`                 | `false`     | The height follows the text                                                                                         |
-| `resizable`  | `boolean`                 | `false`     | The visitor can drag its corner to change its height                                                                |
-| `variant`    | `'default' \| 'floating'` | `'default'` | `floating` rests the label inside the empty field, as on [`<FormInput>`](#forminput)                                |
-| `focusStyle` | `'ring' \| 'border'`      | `'border'`  | How keyboard focus shows, as on [`<FormInput>`](#forminput)                                                         |
+| Prop              | Type                      | Default                                | Description                                                                                                         |
+| ----------------- | ------------------------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `modelValue`      | `string`                  | `''`                                   | The text; bound with `v-model`                                                                                      |
+| `name`            | `string`                  | Required                               | The key of its value when the form is submitted                                                                     |
+| `label`           | `string`                  | Required                               | The visible label, and the accessible name                                                                          |
+| `hint`            | `string`                  | None                                   | Help that is always shown under the field; read with the field                                                      |
+| `error`           | `string`                  | None                                   | What is wrong with the value, under the field: marks the textarea as invalid, and is read out as soon as it appears |
+| `id`              | `string`                  | Unique                                 | The textarea's id; a unique one is generated when it is not given                                                   |
+| `autoResize`      | `boolean`                 | `false`                                | The height follows the text                                                                                         |
+| `resizable`       | `boolean`                 | `false`                                | The visitor can drag its corner to change its height                                                                |
+| `variant`         | `'default' \| 'floating'` | `'default'`                            | `floating` rests the label inside the empty field, as on [`<FormInput>`](#forminput)                                |
+| `focusStyle`      | `'ring' \| 'border'`      | `'border'`                             | How keyboard focus shows, as on [`<FormInput>`](#forminput)                                                         |
+| `tooShortMessage` | `string`                  | `'Enter at least {length} characters'` | Shown for a value the field tidied to below `minlength`; `{length}` is the limit                                    |
+| `tooLongMessage`  | `string`                  | `'Enter at most {length} characters'`  | The same for `maxlength`                                                                                            |
 
 | Event               | Payload  | When                                                 |
 | ------------------- | -------- | ---------------------------------------------------- |
