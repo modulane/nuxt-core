@@ -23,6 +23,7 @@
           :name="props.name"
           :value="model"
           :data-pointer-focus="pointerFocus || undefined"
+          :data-rule="brokenLength"
           @input="onInput"
           @change="onChange"
           @pointerdown="onPointerDown"
@@ -35,6 +36,7 @@
 
 <script setup lang="ts">
 import type { StyleValue } from 'vue'
+import { lengthRule } from '#layers/nuxt-core-primitives/app/data/length-rule'
 
 // Attributes such as rows, required, placeholder and aria-* go to the
 // <textarea>; class and style stay on the root, for the site's layout
@@ -62,6 +64,10 @@ const props = withDefaults(
     variant?: 'default' | 'floating'
     // How keyboard focus shows: the field's own border, or the global ring
     focusStyle?: 'ring' | 'border'
+    // The messages for a value that breaks minlength or maxlength once it has
+    // been tidied up, which the browser does not check; {length} is the limit
+    tooShortMessage?: string
+    tooLongMessage?: string
   }>(),
   {
     hint: undefined,
@@ -69,6 +75,8 @@ const props = withDefaults(
     id: undefined,
     variant: 'default',
     focusStyle: 'border',
+    tooShortMessage: 'Enter at least {length} characters',
+    tooLongMessage: 'Enter at most {length} characters',
   },
 )
 
@@ -105,6 +113,7 @@ const onInput = (event: Event) => {
       multiline: true,
     })
     input.value = value
+    tidied.value = value
     input.setSelectionRange(kept.length, kept.length)
   }
 
@@ -120,10 +129,28 @@ const onChange = (event: Event) => {
 
   if (value !== input.value) {
     input.value = value
+    tidied.value = value
     model.value = value
     fit()
   }
 }
+
+// What the field holds since the component last changed it, and the length rule
+// it breaks, if any: the browser then blocks the form with its message
+const tidied = ref<string>()
+const brokenLength = computed(() =>
+  lengthRule(model.value, tidied.value, attrs.minlength, attrs.maxlength),
+)
+watch(brokenLength, rule => {
+  const [message, limit] =
+    rule === 'tooShort'
+      ? [props.tooShortMessage, attrs.minlength]
+      : [props.tooLongMessage, attrs.maxlength]
+  // Only while it applies, so a site's own custom validity is left alone
+  control.value?.setCustomValidity(
+    rule ? message.replace('{length}', String(limit)) : '',
+  )
+})
 
 // The height that shows all of the text, and never less than the rows give. The
 // textarea collapses to be measured, then gets its height back.

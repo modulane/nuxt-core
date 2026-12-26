@@ -172,6 +172,24 @@ describe('FormTextarea', () => {
     expect(textarea.element.style.height).toBe('')
   })
 
+  it('checks the length of a value it trimmed', async () => {
+    const wrapper = await mountSuspended(FormTextarea, {
+      props: { ...base, tooShortMessage: 'At least {length}' },
+      attrs: { minlength: 4 },
+    })
+    const textarea = wrapper.get('textarea')
+
+    await textarea.setValue('hey ')
+    await textarea.trigger('change')
+
+    expect(textarea.element.value).toBe('hey')
+    expect(textarea.element.validationMessage).toBe('At least 4')
+    expect(textarea.attributes('data-rule')).toBe('tooShort')
+
+    await textarea.setValue('hello')
+    expect(textarea.element.validity.customError).toBe(false)
+  })
+
   it('follows its text with autoResize, typed or set by the site', async () => {
     const wrapper = await mountSuspended(FormTextarea, {
       props: { ...base, autoResize: true },

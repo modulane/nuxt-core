@@ -27,6 +27,11 @@ const RULES: FormRule[] = [
 // What the elements of a form have in common, as far as it is used here
 type Control = HTMLInputElement
 
+// A component that tidied a value up from script says which rule it breaks in
+// data-rule, since the browser only checks lengths on what the visitor typed
+const breaks = (control: Control, rule: FormRule) =>
+  control.validity[rule] || control.dataset?.rule === rule
+
 // The phone field gives its name to a hidden input, and carries it as data-name
 const nameOf = (control: Control) => control.name || control.dataset?.name || ''
 // v-model follows their `change`, which comes right after their `input`
@@ -78,7 +83,7 @@ export const useFormValidation = (
     const messages = toValue(options.messages)?.[nameOf(control)]
     if (typeof messages === 'string') return messages
 
-    const rule = RULES.find(rule => control.validity[rule] && messages?.[rule])
+    const rule = RULES.find(rule => breaks(control, rule) && messages?.[rule])
     return (rule && messages?.[rule]) || control.validationMessage
   }
 

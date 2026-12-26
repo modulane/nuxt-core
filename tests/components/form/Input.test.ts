@@ -375,6 +375,25 @@ describe('FormInput', () => {
     expect(input.element.value).toBe('')
   })
 
+  it('checks the length of a value it trimmed', async () => {
+    const wrapper = await mountSuspended(FormInput, {
+      props: { ...required, minlength: 4 },
+    })
+    const input = wrapper.get('input')
+
+    await input.setValue('hey ')
+    await input.trigger('change')
+    await nextTick()
+
+    expect(input.element.value).toBe('hey')
+    expect(input.element.validationMessage).toBe(
+      'Enter at least 4 characters',
+    )
+
+    await input.setValue('hello')
+    expect(input.element.validity.customError).toBe(false)
+  })
+
   it('accepts a website, with or without its scheme', async () => {
     const wrapper = await mountSuspended(FormInput, {
       props: { ...required, type: 'url' },

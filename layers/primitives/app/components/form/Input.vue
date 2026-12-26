@@ -154,6 +154,7 @@
           :autocomplete="autocomplete"
           :aria-autocomplete="suggestsDomains ? 'inline' : undefined"
           :data-pointer-focus="pointerFocus || undefined"
+          :data-rule="brokenLength"
           @beforeinput="onBeforeInput"
           @input="onInput"
           @change="onCommit"
@@ -214,6 +215,7 @@ import {
   prefixesOf,
   type Country,
 } from '#layers/nuxt-core-primitives/app/data/countries'
+import { lengthRule } from '#layers/nuxt-core-primitives/app/data/length-rule'
 
 // Attributes such as required, disabled and aria-* go to the
 // <input>; class and style stay on the root, for the site's layout
@@ -265,6 +267,10 @@ const props = withDefaults(
     invalidUrlMessage?: string
     // tel: the message the browser shows for a number that cannot be one
     invalidPhoneMessage?: string
+    // The messages for a value that breaks minlength or maxlength once it has
+    // been tidied up, which the browser does not check; {length} is the limit
+    tooShortMessage?: string
+    tooLongMessage?: string
     // tel: the country it opens on, as an ISO code; the visitor's country by
     // default
     defaultCountry?: string
@@ -308,6 +314,8 @@ const props = withDefaults(
     mismatchMessage: 'The passwords do not match',
     invalidUrlMessage: 'Enter a website address, such as https://example.com',
     invalidPhoneMessage: 'Enter a valid phone number',
+    tooShortMessage: 'Enter at least {length} characters',
+    tooLongMessage: 'Enter at most {length} characters',
     defaultCountry: undefined,
     countries: undefined,
     countryLabel: 'Country code',
@@ -385,8 +393,21 @@ const strip = (input: HTMLInputElement, clean: (value: string) => string) => {
   const caret = input.selectionStart
   const kept = caret === null ? null : clean(input.value.slice(0, caret))
   input.value = value
+  tidied.value = value
   if (kept !== null) input.setSelectionRange(kept.length, kept.length)
 }
+
+// What the field holds since the component last changed it, and the length rule
+// it breaks, if any
+const tidied = ref<string>()
+const brokenLength = computed(() =>
+  lengthRule(
+    isPhone.value ? national.value : model.value,
+    tidied.value,
+    props.minlength,
+    props.maxlength,
+  ),
+)
 
 // number: refuse a typed character that is not a digit
 const onBeforeInput = (event: InputEvent) => {
@@ -434,6 +455,7 @@ const onCommit = (event: Event) => {
 
   if (value !== input.value) {
     input.value = value
+    tidied.value = value
     model.value = value
   }
 }
@@ -483,6 +505,7 @@ const acceptSuggestion = (event: KeyboardEvent) => {
 
   const input = event.target as HTMLInputElement
   input.value = sanitize(input.value + suggestion.value)
+  tidied.value = input.value
   model.value = input.value
 }
 
@@ -834,6 +857,13 @@ const onPickerFocusOut = (event: FocusEvent) => {
 // The browser blocks the form and shows the message while the value is wrong.
 // An empty field is left to `required`.
 const validationMessage = computed(() => {
+  if (brokenLength.value === 'tooShort') {
+    return props.tooShortMessage.replace('{length}', String(props.minlength))
+  }
+  if (brokenLength.value === 'tooLong') {
+    return props.tooLongMessage.replace('{length}', String(props.maxlength))
+  }
+
   if (props.type === 'confirm-password') {
     const mismatch = model.value !== '' && model.value !== (props.match ?? '')
     return mismatch ? props.mismatchMessage : ''
