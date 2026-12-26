@@ -1,6 +1,6 @@
 // Colours every scrollbar with the scheme's tokens. Style only: the scrollbar
-// stays the browser's own, with its native width, so it is as easy to grab and
-// works with the keyboard and assistive technologies as before.
+// stays the browser's own, and works with the keyboard and assistive
+// technologies as before.
 //
 // `scrollbar-color` is inherited. Like the page colours in _typography.scss, it is
 // also set on every element that switches scheme, because its var() values are
@@ -8,6 +8,15 @@
 :root,
 [data-color-scheme] {
   scrollbar-color: var(--scrollbar-thumb-color) var(--scrollbar-track-color);
+}
+
+// The page's scrollbar is thin, and its room is kept on a page too short to
+// scroll: every page has the same width, so nothing moves sideways between
+// pages. Not `overflow-y: scroll`, which would stop `overflow: hidden` on
+// <body>, the usual scroll lock behind a dialog, from reaching the window.
+:root {
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
 }
 
 // Safari has no `scrollbar-color`: it gets the same colours through the WebKit

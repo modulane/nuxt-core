@@ -154,12 +154,12 @@ A `<button>` that triggers an action: submit a form, open a menu, save. To go to
 </BaseButton>
 ```
 
-| Prop      | Type                              | Default     | Description                                                     |
-| --------- | --------------------------------- | ----------- | --------------------------------------------------------------- |
-| `type`    | `'button' \| 'submit' \| 'reset'` | `'button'`  | The button's type; `button`, so it never submits by accident    |
-| `variant` | `'primary' \| 'secondary'`        | `'primary'` | The visual style                                                |
-| `size`    | `'sm' \| 'md' \| 'lg'`            | `'md'`      | The size                                                        |
-| `loading` | `boolean`                         | `false`     | Blocks clicks and shows a spinner, while the button keeps focus |
+| Prop      | Type                                    | Default     | Description                                                                     |
+| --------- | --------------------------------------- | ----------- | ------------------------------------------------------------------------------- |
+| `type`    | `'button' \| 'submit' \| 'reset'`       | `'button'`  | The button's type; `button`, so it never submits by accident                    |
+| `variant` | `'primary' \| 'secondary' \| 'outline'` | `'primary'` | `primary`: the accent fill; `secondary`: a surface; `outline`: an accent border |
+| `size`    | `'sm' \| 'md' \| 'lg'`                  | `'md'`      | The size                                                                        |
+| `loading` | `boolean`                               | `false`     | Blocks clicks and shows a spinner, while the button keeps focus                 |
 
 | Event   | Payload      | When                                  |
 | ------- | ------------ | ------------------------------------- |
@@ -171,7 +171,7 @@ A `<button>` that triggers an action: submit a form, open a menu, save. To go to
 | `start`   | An icon before the label |
 | `end`     | An icon after the label  |
 
-**Hooks:** the root `<button>` has the class `nc-button`, `data-variant` (`primary`, `secondary`), `data-size` (`sm`, `md`, `lg`) and `data-loading` while loading. Its parts are `nc-button__label`, `nc-button__start`, `nc-button__end` and `nc-button__spinner`. `disabled` falls through to the button.
+**Hooks:** the root `<button>` has the class `nc-button`, `data-variant` (`primary`, `secondary`, `outline`), `data-size` (`sm`, `md`, `lg`) and `data-loading` while loading. Its parts are `nc-button__label`, `nc-button__start`, `nc-button__end` and `nc-button__spinner`. `disabled` falls through to the button.
 
 **Accessibility:** a real `<button>`, so Tab focuses it and Enter or Space activates it. Its accessible name is the label; a button with only an icon needs an `aria-label`. While loading it has `aria-disabled="true"` rather than `disabled`, so it keeps keyboard focus, and its decorative spinner leaves the name unchanged.
 
@@ -237,11 +237,13 @@ No events.
 
 **Hooks:** the root element has the class `nc-card`, and `data-linked` with `to`. Its parts are `nc-card__header`, `nc-card__media`, `nc-card__body` and `nc-card__footer`, each only when its slot is used, and `nc-card__link`, the [`BaseLink`](#baselink) around the header of a linked card.
 
+The design system stands a card on the page with a shadow, raises a linked one under the pointer, and lights its border where a mouse or a trackpad points: a small client plugin gives the card `--pointer-x` and `--pointer-y`, from 0 to 1 across it. Forced colours drop the glow.
+
 **Accessibility:** the header comes before the media in the markup, so screen readers meet the title first; the design system shows the media on top. The card renders no heading itself: put the heading level that fits the page in the header slot. A linked card's link is its header, so its accessible name is the title, not the whole card; the design system stretches it over the card. A linked card holds no other link or button, except in the footer.
 
 ## BaseBadge
 
-A short label beside other content, such as "New", "Draft" or "3 unread", neutral or in a [status colour](styling.md#status-colours). It is not interactive.
+A short label beside other content, such as "New", "Draft" or "3 unread", neutral or in a [status colour](styling.md#status-colours). It is not interactive. The design system shows a neutral one as a tag on `--color-chip`, and a status as a pill, both in the mono font.
 
 ```vue
 <BaseBadge status="success">In stock</BaseBadge>
@@ -661,6 +663,8 @@ Other attributes, such as `required`, `disabled`, `aria-invalid` and `aria-descr
 
 **Accessibility:** a native `<input>` with a `<label>` linked by its id, so screen readers read the label as its name. A click on the label does not focus the input, whatever its type: only a click on the input itself does. Each input gets its own id from `useId()`, the same on the server and in the browser. A placeholder disappears as soon as the visitor types, so it never holds the label or an instruction. Pass the message of an invalid value as `error`: it marks the input with `aria-invalid`, is read out as it appears, and is read again with the input, as [`FormField`](#formfield) explains. A site that shows its message elsewhere sets `aria-invalid="true"` and links the message with `aria-describedby` instead; the red border alone tells nothing to someone who cannot see it. A field about the visitor (their name, email, phone, address) needs its exact `autocomplete` value, not the default `on`: browsers then fill it in, and [WCAG 1.3.5](https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose.html) asks for it. `password` defaults to `current-password`, to sign in; on a sign-up form, pass `new-password` to it, as `confirm-password` already has, so password managers suggest a new password instead of the saved one. The grey suggestion and the Tab key of `email` are hidden from screen readers. Instead, the input has `aria-autocomplete="inline"`, the ARIA way to say that it completes what is typed, and a description, `suggestDomainsLabel`, linked by `aria-describedby` after the error, the hint and any description of the site's own: screen readers read "Suggests an email domain as you type; Tab fills it in" when the field gets focus. The icon is decorative and hidden from screen readers: the label names the field. The show/hide button is a toggle button, after the input in the tab order: screen readers announce it as "Show password, toggle button", pressed or not, and Space or Enter switches it. The country picker of `tel` follows the [combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/) of the ARIA practices. It is a button before the input in the tab order, named like "Country code: Belgium (+32)"; Enter, Space or the arrow keys open its list and move the focus to the search field. The search filters by name (accents ignored), ISO code or calling code, best matches first; the arrows, Page Up and Page Down move through the countries while the focus stays in the search, which names the current one through `aria-activedescendant`; Enter picks it and moves the focus to the number, and Escape closes the list and goes back to the button. Tab or a click elsewhere closes it too. When nothing matches, a status tells screen readers. A read-only or disabled `tel` disables its picker too.
 
+**In the design system**, a field's label is semibold. A required control's label gets a star in the accent colour, where `:has()` is supported (Firefox from 121); screen readers hear "required" from the control instead. Say which fields are optional in their label or hint if the form needs it.
+
 ## FormCheckbox
 
 A yes-or-no choice that is sent with a form, such as accepting terms, or one choice among several that can all be selected. For a setting that applies at once, use [`<FormSwitch>`](#formswitch).
@@ -871,6 +875,7 @@ One choice among a few, all of them visible: a group of native radio buttons.
 | `required`   | `boolean`                                                | `false`  | A choice must be picked: the browser blocks the form until one is                                     |
 | `disabled`   | `boolean`                                                | `false`  | Disables every choice; one choice is disabled by its own `disabled` in `options`                      |
 | `form`       | `string`                                                 | None     | The id of the `<form>` the radios belong to, when they are outside it                                 |
+| `variant`    | `'card' \| 'plain'`                                      | `'card'` | `card`: each choice in a box, side by side where there is room; `plain`: a list                       |
 
 | Event               | Payload  | When                    |
 | ------------------- | -------- | ----------------------- |
@@ -878,9 +883,11 @@ One choice among a few, all of them visible: a group of native radio buttons.
 
 It has no slots.
 
+With the design system, a `card` is a bordered box that a click picks anywhere, with the picked one outlined in `--color-primary`. Use `variant="plain"` in a narrow column of many short choices.
+
 **Attributes:** `class` and `style` go to the root, for the site's layout. Every other attribute and listener, such as `aria-describedby`, `data-*` or `@change`, goes to the `role="radiogroup"` element, where the `input` and `change` events of the radios bubble to. `required`, `disabled`, `form` and `name` are props because they belong to the radios.
 
-**Hooks:** the root is a [`FormField`](#formfield), whose label, hint and error it uses, with the class `nc-radio-group` as well. In it, `nc-radio-group__options` is the `role="radiogroup"` element, with `aria-invalid="true"`, `aria-required="true"` and `aria-disabled="true"` when they apply. Each `nc-radio-group__option` holds `nc-radio-group__control`, the `<input type="radio">`, and `nc-radio-group__label`, its `<label>`. The states of a choice are the input's own: `:checked` and `:disabled`.
+**Hooks:** the root is a [`FormField`](#formfield), whose label, hint and error it uses, with the class `nc-radio-group` as well and `data-variant` (`card`, `plain`). In it, `nc-radio-group__options` is the `role="radiogroup"` element, with `aria-invalid="true"`, `aria-required="true"` and `aria-disabled="true"` when they apply. Each `nc-radio-group__option` holds `nc-radio-group__control`, the `<input type="radio">`, and `nc-radio-group__label`, its `<label>`. The states of a choice are the input's own: `:checked` and `:disabled`.
 
 **Accessibility:** it follows the [radio group pattern](https://www.w3.org/WAI/ARIA/apg/patterns/radio/) of the ARIA practices with native radios, so the keyboard is the browser's: Tab moves into the group, on the picked choice, and out of it; the arrows move to the next or previous choice and pick it, going round at the ends and skipping disabled ones; Space picks the focused one. The group is a `role="radiogroup"` named by its visible label, in place of a `<fieldset>` and `<legend>`, as every [`FormField`](#formfield) group is. The hint and the error describe the group. A click on a choice's label picks it; a click on the group's label does nothing.
 

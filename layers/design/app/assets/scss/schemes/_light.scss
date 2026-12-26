@@ -9,10 +9,10 @@
   --color-primary-hover: #4338ca;
   --color-primary-active: #3730a3;
 
-  --color-secondary: #1e293b;
-  --color-secondary-contrast: #ffffff;
-  --color-secondary-hover: #0f172a;
-  --color-secondary-active: #020617;
+  --color-secondary: var(--color-surface);
+  --color-secondary-contrast: var(--color-heading);
+  --color-secondary-hover: var(--color-surface);
+  --color-secondary-active: var(--color-background);
 
   --color-success: #15803d;
   --color-success-contrast: #ffffff;
@@ -28,6 +28,9 @@
 
   --color-background: #ffffff;
   --color-surface: #f8fafc;
+
+  --color-heading: #020617;
+  --color-chip: #eef2f7;
 
   --color-text: #0f172a;
   --color-text-muted: #64748b;
@@ -47,7 +50,10 @@
   /* Shadows */
 
   // Tinted with the hue of --color-text rather than pure black
-  --shadow-sm: 0 1px 2px rgb(15 23 42 / 6%);
-  --shadow-md: 0 1px 3px rgb(15 23 42 / 6%), 0 4px 12px rgb(15 23 42 / 8%);
-  --shadow-lg: 0 4px 6px rgb(15 23 42 / 5%), 0 12px 32px rgb(15 23 42 / 12%);
+  --shadow-sm: 0 1px 2px rgb(15 23 42 / 8%);
+  --shadow-md: 0 1px 3px rgb(15 23 42 / 8%), 0 4px 14px rgb(15 23 42 / 10%);
+  --shadow-lg: 0 4px 6px rgb(15 23 42 / 6%), 0 14px 36px rgb(15 23 42 / 15%);
+  // A light surface needs no lit edge
+  --shadow-edge: inset 0 0 0 transparent;
+  --shadow-well: inset 0 1px 2px rgb(15 23 42 / 10%);
 }

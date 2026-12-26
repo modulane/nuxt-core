@@ -22,7 +22,7 @@ const props = withDefaults(
   defineProps<{
     // 'button' by default, so it never submits a form by accident
     type?: 'button' | 'submit' | 'reset'
-    variant?: 'primary' | 'secondary'
+    variant?: 'primary' | 'secondary' | 'outline'
     size?: 'sm' | 'md' | 'lg'
     // Blocks clicks and shows a spinner, while keeping keyboard focus
     loading?: boolean

@@ -48,11 +48,11 @@ nuxt-core/
 │   │       ├── data/         Countries and time zones, imported by the components
 │   │       └── layouts/      Page layouts
 │   └── design/               The design layer
-│       ├── nuxt.config.ts    Loads the global stylesheet
+│       ├── nuxt.config.ts    Loads the fonts and the global stylesheet
 │       ├── app/
 │       │   ├── assets/scss/  Tokens, global styles, primitive styles, SCSS abstracts
 │       │   ├── composables/  Theme and breakpoint composables, auto-imported
-│       │   └── plugins/      Applies the colour scheme to <html>
+│       │   └── plugins/      Colour scheme, card glow and the build-in animation
 │       └── shared/types/     Types used by both app/ and server/
 ├── playground/               The development app, which extends the root layer; not shipped
 ├── tests/                    Vitest tests; not shipped

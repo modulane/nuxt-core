@@ -810,6 +810,27 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@fontsource-variable/inter@npm:^5.3.0":
+  version: 5.3.2
+  resolution: "@fontsource-variable/inter@npm:5.3.2"
+  checksum: 10c0/611eb8eb357bd8379c4ae65fa791876c22c1044c9516916a043bc1b99da1858b3b9082221c4bcbd8c186d6b88687f1cf93a0ed58c1216e5d145112995cf2e771
+  languageName: node
+  linkType: hard
+
+"@fontsource-variable/red-hat-mono@npm:^5.3.0":
+  version: 5.3.1
+  resolution: "@fontsource-variable/red-hat-mono@npm:5.3.1"
+  checksum: 10c0/768423240ffbf0f30422444fbb9f6e8e3dc8b256a1c238ab27d4206ad1260dab3226311dc521e78e4932d3b9c6cf0099db07adff2014e064df3fe47112026ffa
+  languageName: node
+  linkType: hard
+
+"@fontsource-variable/space-grotesk@npm:^5.3.0":
+  version: 5.3.1
+  resolution: "@fontsource-variable/space-grotesk@npm:5.3.1"
+  checksum: 10c0/414d3cf0c62f7f87f02f10738992c4a5ecd1a8bb0b11b7ff57c20d8ecb1c05b1aa88d6468fb073eb86fbdbfeaf7eede5ab6284df2c6b71ca4a19672c7fdb7a42
+  languageName: node
+  linkType: hard
+
 "@gar/promise-retry@npm:^1.0.0, @gar/promise-retry@npm:^1.0.2":
   version: 1.0.3
   resolution: "@gar/promise-retry@npm:1.0.3"
@@ -995,6 +1016,9 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@modulane/nuxt-core@workspace:."
   dependencies:
+    "@fontsource-variable/inter": "npm:^5.3.0"
+    "@fontsource-variable/red-hat-mono": "npm:^5.3.0"
+    "@fontsource-variable/space-grotesk": "npm:^5.3.0"
     "@modulane/eslint-config": "npm:^1.0.1"
     "@modulane/prettier-config": "npm:^1.0.0"
     "@nuxt/eslint-config": "npm:^1.17.0"

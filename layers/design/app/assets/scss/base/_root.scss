@@ -17,16 +17,14 @@
 
   /* Typography */
 
-  --font-family-body:
-    system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
-    sans-serif;
-  --font-family-heading:
-    system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
-    sans-serif;
+  --font-family-body: 'Inter Variable', system-ui, sans-serif;
+  --font-family-heading: 'Space Grotesk Variable', system-ui, sans-serif;
   --font-family-mono:
-    ui-monospace, 'SFMono-Regular', 'Cascadia Code', Menlo, Consolas,
-    'Liberation Mono', monospace;
+    'Red Hat Mono Variable', ui-monospace, 'Cascadia Code', Menlo, Consolas,
+    monospace;
 
+  --font-size-2xs: 0.75rem;
+  --font-size-xs: 0.8125rem;
   --font-size-sm: 0.875rem;
   --font-size-md: 1rem;
   --font-size-lg: 1.125rem;
@@ -38,20 +36,33 @@
   --font-weight-normal: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
+  --font-weight-bold: 700;
 
   --line-height-tight: 1.2;
   --line-height-normal: 1.6;
 
   /* Radius */
 
-  --radius-sm: 0.375rem;
+  --radius-sm: 0.3125rem;
   --radius-md: 0.625rem;
-  --radius-lg: 1rem;
+  --radius-lg: 0.75rem;
   --radius-full: 9999px;
+  // Tags
+  --radius-chip: 0.3125rem;
+
+  /* Buttons, fields and radio cards */
+
+  --control-height: 3rem;
+  --control-height-sm: 2.25rem;
+  --control-height-lg: 3.5rem;
+  --control-font-size: 0.9375rem;
 
   /* Layout */
 
-  --container-max-width: 1200px;
+  // A 1112px column, then 88% of a larger screen up to 1440px, so it gets room
+  // instead of empty sides
+  --container-max-width: max(1112px, min(88vw, 1440px));
+  --container-gutter: 1.5rem;
   --grid-min-column-width: 16rem;
   --auth-max-width: 28rem;
 
@@ -68,7 +79,8 @@
 
   /* Scrollbar */
 
-  // Only Safari uses it: other browsers keep their native width. Its colours,
+  // Only Safari and scrollable fields use it: elsewhere the browser sets the
+  // width. Its colours,
   // which change with the scheme, are in schemes/
   --scrollbar-size: 0.75rem;
 
@@ -95,4 +107,25 @@
 
   // Fades a disabled control in either scheme, whatever its colours
   --opacity-disabled: 0.5;
+}
+
+// Depth, built from each scheme's shadows: a card stands on the page and rises
+// under the pointer, a control sits a little above it, a switch's track is sunk
+// into it,
+// and the accent fill casts its own colour. Declared on every element that
+// switches scheme, because their var() values are resolved where they are
+// declared.
+:root,
+[data-color-scheme] {
+  --shadow-card: var(--shadow-edge), var(--shadow-md);
+  --shadow-card-raised: var(--shadow-edge), var(--shadow-lg);
+  --shadow-control: var(--shadow-edge), var(--shadow-sm);
+  --shadow-accent:
+    inset 0 1px 0 rgb(255 255 255 / 18%),
+    0 1px 2px color-mix(in srgb, var(--color-primary) 35%, transparent),
+    0 6px 18px color-mix(in srgb, var(--color-primary) 24%, transparent);
+  --shadow-accent-raised:
+    inset 0 1px 0 rgb(255 255 255 / 22%),
+    0 2px 4px color-mix(in srgb, var(--color-primary) 35%, transparent),
+    0 10px 28px color-mix(in srgb, var(--color-primary) 32%, transparent);
 }

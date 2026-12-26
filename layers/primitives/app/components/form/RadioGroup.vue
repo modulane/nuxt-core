@@ -8,6 +8,7 @@
     :hint="props.hint"
     :error="props.error"
     :described-by="describedBy"
+    :data-variant="props.variant"
     group
   >
     <template #default="{ control }">
@@ -53,25 +54,37 @@ import type { StyleValue } from 'vue'
 // events of the radios bubble to; class and style stay on the root.
 defineOptions({ inheritAttrs: false })
 
-const props = defineProps<{
-  // The choices, in the order they are shown
-  options: { value: string; label: string; disabled?: boolean }[]
-  // Shared by the radios: what groups them, and the name the form sends
-  name: string
-  // The visible label of the group, and its accessible name
-  label: string
-  // Help that is always shown under the choices
-  hint?: string
-  // What is wrong: marks the group as invalid, and is read out
-  error?: string
-  // The id of the radiogroup element
-  id?: string
-  // These three belong to the radios themselves, so they are not left to fall
-  // through to the radiogroup
-  required?: boolean
-  disabled?: boolean
-  form?: string
-}>()
+const props = withDefaults(
+  defineProps<{
+    // The choices, in the order they are shown
+    options: { value: string; label: string; disabled?: boolean }[]
+    // Shared by the radios: what groups them, and the name the form sends
+    name: string
+    // The visible label of the group, and its accessible name
+    label: string
+    // Help that is always shown under the choices
+    hint?: string
+    // What is wrong: marks the group as invalid, and is read out
+    error?: string
+    // The id of the radiogroup element
+    id?: string
+    // These three belong to the radios themselves, so they are not left to fall
+    // through to the radiogroup
+    required?: boolean
+    disabled?: boolean
+    form?: string
+    // card: each choice in a box, side by side where there is room; plain: a
+    // list
+    variant?: 'card' | 'plain'
+  }>(),
+  {
+    hint: undefined,
+    error: undefined,
+    id: undefined,
+    form: undefined,
+    variant: 'card',
+  },
+)
 
 // The value of the picked choice; empty while none is
 const model = defineModel<string>({ default: '' })

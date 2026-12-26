@@ -27,6 +27,12 @@ dd {
   margin: 0;
 }
 
+// No box over a link or a button tapped on a phone; focus rings and hover states
+// stay
+:root {
+  -webkit-tap-highlight-color: transparent;
+}
+
 html {
   // Stops mobile browsers from enlarging text after a rotation
   text-size-adjust: none;

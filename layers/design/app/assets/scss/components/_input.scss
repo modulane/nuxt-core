@@ -271,7 +271,7 @@ $country-size: calc(
     inset: 0;
     box-sizing: border-box;
     overflow: hidden;
-    padding: calc(var(--border-width-thin) + var(--space-2))
+    padding: calc(var(--border-width-thin) + #{$control-padding-block})
       calc(var(--border-width-thin) + var(--space-3));
     color: var(--color-text-muted);
     line-height: var(--line-height-normal);
@@ -318,7 +318,7 @@ $country-size: calc(
   &__control {
     box-sizing: border-box;
     inline-size: 100%;
-    padding: var(--space-2) var(--space-3);
+    padding: $control-padding-block var(--space-3);
     border: var(--border-width-thin) solid var(--color-border-strong);
     border-radius: var(--radius-md);
     background: var(--color-background);
@@ -444,13 +444,14 @@ $country-size: calc(
   &:not(:focus-within, [data-filled]) {
     .nc-field__label {
       inset-block-start: calc(
-        #{$label-row} + var(--border-width-thin) + var(--space-2)
+        #{$label-row} + var(--border-width-thin) + #{$control-padding-block}
       );
       inset-inline-start: calc(var(--border-width-thin) + var(--space-3));
       max-inline-size: calc(
         100% - 2 * (var(--border-width-thin) + var(--space-3))
       );
       color: var(--color-text-muted);
+      font-size: var(--font-size-md);
       font-weight: var(--font-weight-normal);
     }
 
@@ -496,7 +497,8 @@ $country-size: calc(
     inset-block-start: 0;
     inset-inline-start: 0;
     max-inline-size: 100%;
-    color: inherit;
-    font-weight: var(--font-weight-medium);
+    color: var(--color-heading);
+    font-size: $field-label-size;
+    font-weight: var(--font-weight-semibold);
   }
 }

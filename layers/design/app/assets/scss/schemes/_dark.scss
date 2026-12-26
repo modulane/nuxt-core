@@ -13,10 +13,10 @@
   --color-primary-hover: #a5b4fc;
   --color-primary-active: #c7d2fe;
 
-  --color-secondary: #e2e8f0;
-  --color-secondary-contrast: #0f172a;
-  --color-secondary-hover: #f1f5f9;
-  --color-secondary-active: #f8fafc;
+  --color-secondary: var(--color-surface);
+  --color-secondary-contrast: var(--color-heading);
+  --color-secondary-hover: var(--color-surface);
+  --color-secondary-active: var(--color-background);
 
   --color-success: #4ade80;
   --color-success-contrast: #0f172a;
@@ -32,6 +32,10 @@
 
   --color-background: #0f172a;
   --color-surface: #1e293b;
+
+  --color-heading: #f8fafc;
+  // Behind a tag
+  --color-chip: #273449;
 
   --color-text: #f1f5f9;
   --color-text-muted: #94a3b8;
@@ -50,8 +54,11 @@
 
   /* Shadows */
 
-  // Darker than the light scheme's, or they would not show on a dark background
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 30%);
-  --shadow-md: 0 1px 3px rgb(0 0 0 / 30%), 0 4px 12px rgb(0 0 0 / 35%);
-  --shadow-lg: 0 4px 6px rgb(0 0 0 / 30%), 0 12px 32px rgb(0 0 0 / 45%);
+  // Much stronger than the light scheme's, as a dark page swallows a shadow, so
+  // a surface also catches the light on its top edge
+  --shadow-sm: 0 1px 2px rgb(2 6 23 / 60%), 0 2px 6px rgb(2 6 23 / 35%);
+  --shadow-md: 0 2px 4px rgb(2 6 23 / 50%), 0 10px 28px rgb(2 6 23 / 55%);
+  --shadow-lg: 0 4px 8px rgb(2 6 23 / 50%), 0 24px 56px rgb(2 6 23 / 70%);
+  --shadow-edge: inset 0 1px 0 rgb(255 255 255 / 8%);
+  --shadow-well: inset 0 2px 5px rgb(2 6 23 / 65%);
 }

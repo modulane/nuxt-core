@@ -50,6 +50,7 @@
   @include meta.load-css('components/spinner');
   @include meta.load-css('components/switch');
   @include meta.load-css('components/textarea');
+  @include meta.load-css('patterns/patterns');
 }
 
 @layer nuxt-core.utilities {

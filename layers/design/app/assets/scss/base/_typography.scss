@@ -20,23 +20,26 @@ h3,
 h4,
 h5,
 h6 {
+  color: var(--color-heading);
   font-family: var(--font-family-heading);
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-tight);
   text-wrap: balance;
 }
 
-// The two largest levels step down on small screens, where 3rem would crowd a line
+// The two largest levels are bolder and tighter, and step down on small screens,
+// where their full size would crowd a line
 h1 {
-  font-size: var(--font-size-3xl);
-
-  @include respond-to(md) {
-    font-size: var(--font-size-4xl);
-  }
+  font-size: fluid(40px, 64px);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
 }
 
 h2 {
   font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.02em;
 
   @include respond-to(md) {
     font-size: var(--font-size-3xl);
@@ -63,10 +66,22 @@ p {
   text-wrap: pretty;
 }
 
+// A link takes the accent, and is underlined under the pointer
 a {
   color: var(--color-primary);
+  text-decoration: none;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
+
+  @include hover {
+    text-decoration-line: underline;
+  }
+}
+
+// In running text it stays underlined, as colour alone would not show it
+// (WCAG 1.4.1)
+:is(p, dd, td, figcaption, blockquote, label, .nc-flow li, .nc-alert__body) a {
+  text-decoration-line: underline;
 
   @include hover {
     text-decoration-thickness: 2px;

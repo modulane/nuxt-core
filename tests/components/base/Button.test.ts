@@ -19,6 +19,14 @@ describe('BaseButton', () => {
     expect(wrapper.get('.nc-button__label').text()).toBe('Save')
   })
 
+  it('has an outline variant', async () => {
+    const wrapper = await mountSuspended(BaseButton, {
+      props: { variant: 'outline' },
+    })
+
+    expect(wrapper.get('button').attributes('data-variant')).toBe('outline')
+  })
+
   it('takes its type, variant and size', async () => {
     const wrapper = await mountSuspended(BaseButton, {
       props: { type: 'submit', variant: 'secondary', size: 'lg' },

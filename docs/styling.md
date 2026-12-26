@@ -15,7 +15,8 @@ layers/design/app/assets/scss/
 ├── base/
 │   ├── _root.scss         Design tokens shared by every colour scheme, on :root
 │   ├── _reset.scss        Browser style reset
-│   └── _typography.scss   Page colours, text, headings, links, code
+│   ├── _typography.scss   Page colours, text, headings, links, code
+│   └── _build.scss        The page-building animation, switched off: not loaded
 ├── schemes/               Colour and shadow tokens of each colour scheme
 │   ├── _dark.scss         Dark, the default
 │   └── _light.scss        Light, with data-color-scheme="light"
@@ -43,6 +44,8 @@ layers/design/app/assets/scss/
 │   ├── _spinner.scss      .nc-spinner
 │   ├── _switch.scss       .nc-switch, and its field
 │   └── _textarea.scss     .nc-textarea
+├── patterns/
+│   └── _patterns.scss     .nc-eyebrow, .nc-page-title and other page patterns
 └── utilities/
     └── _utilities.scss    .nc-flow, .nc-visually-hidden
 ```
@@ -86,18 +89,20 @@ The design system does not follow the visitor's system preference (`prefers-colo
 
 ### Colours
 
-| Token                        | Dark      | Light     | Use                         |
-| ---------------------------- | --------- | --------- | --------------------------- |
-| `--color-primary`            | `#818cf8` | `#4f46e5` | Primary actions and accents |
-| `--color-primary-contrast`   | `#0f172a` | `#ffffff` | Text on `--color-primary`   |
-| `--color-secondary`          | `#e2e8f0` | `#1e293b` | Secondary actions           |
-| `--color-secondary-contrast` | `#0f172a` | `#ffffff` | Text on `--color-secondary` |
-| `--color-background`         | `#0f172a` | `#ffffff` | Page background             |
-| `--color-surface`            | `#1e293b` | `#f8fafc` | Cards and raised areas      |
-| `--color-text`               | `#f1f5f9` | `#0f172a` | Body text                   |
-| `--color-text-muted`         | `#94a3b8` | `#64748b` | Secondary text              |
-| `--color-border`             | `#334155` | `#e2e8f0` | Borders and dividers        |
-| `--color-border-strong`      | `#718096` | `#7c8aa0` | Outline of form controls    |
+| Token                        | Dark              | Light             | Use                         |
+| ---------------------------- | ----------------- | ----------------- | --------------------------- |
+| `--color-primary`            | `#818cf8`         | `#4f46e5`         | Primary actions and accents |
+| `--color-primary-contrast`   | `#0f172a`         | `#ffffff`         | Text on `--color-primary`   |
+| `--color-secondary`          | `--color-surface` | `--color-surface` | Secondary actions           |
+| `--color-secondary-contrast` | `--color-heading` | `--color-heading` | Text on `--color-secondary` |
+| `--color-heading`            | `#f8fafc`         | `#020617`         | Headings and labels         |
+| `--color-chip`               | `#273449`         | `#eef2f7`         | Behind a tag                |
+| `--color-background`         | `#0f172a`         | `#ffffff`         | Page background             |
+| `--color-surface`            | `#1e293b`         | `#f8fafc`         | Cards and raised areas      |
+| `--color-text`               | `#f1f5f9`         | `#0f172a`         | Body text                   |
+| `--color-text-muted`         | `#94a3b8`         | `#64748b`         | Secondary text              |
+| `--color-border`             | `#334155`         | `#e2e8f0`         | Borders and dividers        |
+| `--color-border-strong`      | `#718096`         | `#7c8aa0`         | Outline of form controls    |
 
 Both schemes pair a slate neutral scale with an indigo accent. In each, every text colour meets WCAG AA (4.5:1) on `--color-background` and `--color-surface`, and each `-contrast` colour meets it on its pair.
 
@@ -124,13 +129,13 @@ Each status colour also meets WCAG AA as text on `--color-background` and `--col
 
 Hover and active shades of the action colours. Their `-contrast` colour stays the same.
 
-| Token                      | Dark      | Light     | Use                                   |
-| -------------------------- | --------- | --------- | ------------------------------------- |
-| `--color-primary-hover`    | `#a5b4fc` | `#4338ca` | `--color-primary` under the pointer   |
-| `--color-primary-active`   | `#c7d2fe` | `#3730a3` | `--color-primary` while pressed       |
-| `--color-secondary-hover`  | `#f1f5f9` | `#0f172a` | `--color-secondary` under the pointer |
-| `--color-secondary-active` | `#f8fafc` | `#020617` | `--color-secondary` while pressed     |
-| `--opacity-disabled`       | 0.5       | 0.5       | Opacity of a disabled control         |
+| Token                      | Dark                 | Light                | Use                                   |
+| -------------------------- | -------------------- | -------------------- | ------------------------------------- |
+| `--color-primary-hover`    | `#a5b4fc`            | `#4338ca`            | `--color-primary` under the pointer   |
+| `--color-primary-active`   | `#c7d2fe`            | `#3730a3`            | `--color-primary` while pressed       |
+| `--color-secondary-hover`  | `--color-surface`    | `--color-surface`    | `--color-secondary` under the pointer |
+| `--color-secondary-active` | `--color-background` | `--color-background` | `--color-secondary` while pressed     |
+| `--opacity-disabled`       | 0.5                  | 0.5                  | Opacity of a disabled control         |
 
 Each step moves away from the background: lighter in the dark scheme, darker in the light one. Contrast with the `-contrast` text therefore only grows. A disabled control is faded with `--opacity-disabled` and shows a `not-allowed` cursor; it keeps its colours, so it works for any colour and in both schemes.
 
@@ -149,56 +154,79 @@ Each step moves away from the background: lighter in the dark scheme, darker in 
 
 ### Typography
 
-| Token                    | Value                                                                                            |
-| ------------------------ | ------------------------------------------------------------------------------------------------ |
-| `--font-family-body`     | `system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif`              |
-| `--font-family-heading`  | Same as `--font-family-body`                                                                     |
-| `--font-family-mono`     | `ui-monospace, 'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, 'Liberation Mono', monospace` |
-| `--font-size-sm`         | 0.875rem                                                                                         |
-| `--font-size-md`         | 1rem                                                                                             |
-| `--font-size-lg`         | 1.125rem                                                                                         |
-| `--font-size-xl`         | 1.25rem                                                                                          |
-| `--font-size-2xl`        | 1.5rem                                                                                           |
-| `--font-size-3xl`        | 2.25rem                                                                                          |
-| `--font-size-4xl`        | 3rem                                                                                             |
-| `--font-weight-normal`   | 400                                                                                              |
-| `--font-weight-medium`   | 500                                                                                              |
-| `--font-weight-semibold` | 600                                                                                              |
-| `--line-height-tight`    | 1.2, for headings and code blocks                                                                |
-| `--line-height-normal`   | 1.6, for running text                                                                            |
+| Token                    | Value                                                                                |
+| ------------------------ | ------------------------------------------------------------------------------------ |
+| `--font-family-body`     | `'Inter Variable', system-ui, sans-serif`                                            |
+| `--font-family-heading`  | `'Space Grotesk Variable', system-ui, sans-serif`                                    |
+| `--font-family-mono`     | `'Red Hat Mono Variable', ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace` |
+| `--font-size-2xs`        | 0.75rem                                                                              |
+| `--font-size-xs`         | 0.8125rem                                                                            |
+| `--font-size-sm`         | 0.875rem                                                                             |
+| `--font-size-md`         | 1rem                                                                                 |
+| `--font-size-lg`         | 1.125rem                                                                             |
+| `--font-size-xl`         | 1.25rem                                                                              |
+| `--font-size-2xl`        | 1.5rem                                                                               |
+| `--font-size-3xl`        | 2.25rem                                                                              |
+| `--font-size-4xl`        | 3rem                                                                                 |
+| `--font-weight-normal`   | 400                                                                                  |
+| `--font-weight-medium`   | 500                                                                                  |
+| `--font-weight-semibold` | 600                                                                                  |
+| `--font-weight-bold`     | 700, the two largest headings                                                        |
+| `--line-height-tight`    | 1.2, for headings and code blocks                                                    |
+| `--line-height-normal`   | 1.6, for running text                                                                |
+
+The design layer ships the three default fonts, from the [Fontsource](https://fontsource.org) packages (SIL Open Font License), so no request goes to a third party. A browser downloads a font only once the page shows text in its family. Change any of them by setting its token in the site's own CSS, with the site's font or a system one:
+
+```css
+:root {
+  --font-family-heading: system-ui, sans-serif;
+}
+```
 
 ### Radius, shadows and motion
 
-| Token               | Value                               |
-| ------------------- | ----------------------------------- |
-| `--radius-sm`       | 0.375rem                            |
-| `--radius-md`       | 0.625rem                            |
-| `--radius-lg`       | 1rem                                |
-| `--radius-full`     | 9999px                              |
-| `--shadow-sm`       | Set by the colour scheme, see below |
-| `--shadow-md`       | Set by the colour scheme, see below |
-| `--shadow-lg`       | Set by the colour scheme, see below |
-| `--duration-fast`   | 150ms                               |
-| `--duration-normal` | 200ms                               |
-| `--duration-slow`   | 350ms                               |
-| `--duration-spin`   | 1s, one turn of a loading spinner   |
-| `--ease-standard`   | `cubic-bezier(0.2, 0, 0, 1)`        |
+| Token                               | Value                                                             |
+| ----------------------------------- | ----------------------------------------------------------------- |
+| `--radius-sm`                       | 0.3125rem                                                         |
+| `--radius-md`                       | 0.625rem                                                          |
+| `--radius-lg`                       | 0.75rem                                                           |
+| `--radius-full`                     | 9999px                                                            |
+| `--radius-chip`                     | 0.3125rem, tags                                                   |
+| `--shadow-sm`                       | Set by the colour scheme, see below                               |
+| `--shadow-md`                       | Set by the colour scheme, see below                               |
+| `--shadow-lg`                       | Set by the colour scheme, see below                               |
+| `--shadow-card`, `-card-raised`     | A card on the page, and under the pointer                         |
+| `--shadow-control`                  | A control a little above its surface                              |
+| `--shadow-well`                     | A switch's track, sunk into its surface, set by the colour scheme |
+| `--shadow-accent`, `-accent-raised` | The fill of `--color-primary`, which casts its own colour         |
+| `--duration-fast`                   | 150ms                                                             |
+| `--duration-normal`                 | 200ms                                                             |
+| `--duration-slow`                   | 350ms                                                             |
+| `--duration-spin`                   | 1s, one turn of a loading spinner                                 |
+| `--ease-standard`                   | `cubic-bezier(0.2, 0, 0, 1)`                                      |
 
-| Token         | Dark                                                       | Light                                                           |
-| ------------- | ---------------------------------------------------------- | --------------------------------------------------------------- |
-| `--shadow-sm` | `0 1px 2px rgb(0 0 0 / 30%)`                               | `0 1px 2px rgb(15 23 42 / 6%)`                                  |
-| `--shadow-md` | `0 1px 3px rgb(0 0 0 / 30%), 0 4px 12px rgb(0 0 0 / 35%)`  | `0 1px 3px rgb(15 23 42 / 6%), 0 4px 12px rgb(15 23 42 / 8%)`   |
-| `--shadow-lg` | `0 4px 6px rgb(0 0 0 / 30%), 0 12px 32px rgb(0 0 0 / 45%)` | `0 4px 6px rgb(15 23 42 / 5%), 0 12px 32px rgb(15 23 42 / 12%)` |
+| Token           | Dark                                                         | Light                                                           |
+| --------------- | ------------------------------------------------------------ | --------------------------------------------------------------- |
+| `--shadow-sm`   | `0 1px 2px rgb(2 6 23 / 60%), 0 2px 6px rgb(2 6 23 / 35%)`   | `0 1px 2px rgb(15 23 42 / 8%)`                                  |
+| `--shadow-md`   | `0 2px 4px rgb(2 6 23 / 50%), 0 10px 28px rgb(2 6 23 / 55%)` | `0 1px 3px rgb(15 23 42 / 8%), 0 4px 14px rgb(15 23 42 / 10%)`  |
+| `--shadow-lg`   | `0 4px 8px rgb(2 6 23 / 50%), 0 24px 56px rgb(2 6 23 / 70%)` | `0 4px 6px rgb(15 23 42 / 6%), 0 14px 36px rgb(15 23 42 / 15%)` |
+| `--shadow-edge` | `inset 0 1px 0 rgb(255 255 255 / 8%)`                        | None                                                            |
+| `--shadow-well` | `inset 0 2px 5px rgb(2 6 23 / 65%)`                          | `inset 0 1px 2px rgb(15 23 42 / 10%)`                           |
 
 The dark shadows are much stronger, or they would not show on a dark background. The light ones are tinted with the hue of `--color-text` rather than pure black, so they belong to the palette.
 
 ### Layout tokens
 
-| Token                     | Value  | Use                                                         |
-| ------------------------- | ------ | ----------------------------------------------------------- |
-| `--container-max-width`   | 1200px | Maximum width of [`.nc-container`](#nc-container)           |
-| `--grid-min-column-width` | 16rem  | Default minimum column width of [`.nc-grid--fit`](#nc-grid) |
-| `--auth-max-width`        | 28rem  | Maximum width of the [auth layout](#page-layouts)'s column  |
+| Token                     | Value                            | Use                                                         |
+| ------------------------- | -------------------------------- | ----------------------------------------------------------- |
+| `--container-max-width`   | `max(1112px, min(88vw, 1440px))` | Maximum width of [`.nc-container`](#nc-container)           |
+| `--container-gutter`      | 1.5rem                           | Room on each side of the container                          |
+| `--control-height`        | 3rem                             | Height of a medium button, a field and a radio card         |
+| `--control-height-sm`     | 2.25rem                          | Height of a small button                                    |
+| `--control-height-lg`     | 3.5rem                           | Height of a large button                                    |
+| `--control-font-size`     | 0.9375rem                        | Text of a medium button and of a radio card                 |
+| `--grid-min-column-width` | 16rem                            | Default minimum column width of [`.nc-grid--fit`](#nc-grid) |
+| `--auth-max-width`        | 28rem                            | Maximum width of the [auth layout](#page-layouts)'s column  |
 
 ### Borders and focus ring
 
@@ -369,10 +397,11 @@ Lists keep their bullets and padding, only their margins go: removing the bullet
 | Element                         | Style                                                                                                                                                     |
 | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `body`                          | `--font-family-body`, `--font-size-md`, `--line-height-normal`, the scheme's colours                                                                      |
-| `h1`–`h6`                       | `--font-family-heading`, `--font-weight-semibold`, `--line-height-tight`, balanced lines                                                                  |
-| `h1`, `h2`                      | `--font-size-4xl` and `-3xl` from `$breakpoint-md`, one step smaller below it                                                                             |
+| `h1`–`h6`                       | `--font-family-heading`, `--color-heading`, `--font-weight-semibold`, `--line-height-tight`, balanced lines                                               |
+| `h1`                            | From 2.5rem to 4rem with the screen ([`fluid()`](#functions)), `--font-weight-bold`, tight lines and letters                                              |
+| `h2`                            | `--font-size-3xl` from `$breakpoint-md`, `-2xl` below it, `--font-weight-bold`                                                                            |
 | `h3` to `h6`                    | `--font-size-2xl`, `-xl`, `-lg` and `-md`                                                                                                                 |
-| `a`                             | `--color-primary`, underlined; the underline thickens on hover, on devices that can hover                                                                 |
+| `a`                             | `--color-primary`, underlined on hover; always underlined in running text (`p`, `dd`, `td`, `figcaption`, `blockquote`, `.nc-flow` lists)                 |
 | `code`, `kbd`, `samp`, `pre`    | `--font-family-mono`. Inline `code` and `kbd` sit on `--color-surface`; `pre` is a scrolling block                                                        |
 | List markers                    | `--color-text-muted`                                                                                                                                      |
 | `blockquote`                    | `--color-text-muted`, with a `--color-primary` rule on its start side                                                                                     |
@@ -387,7 +416,7 @@ Text selection is tinted with `--color-primary`, and every focusable element sho
 
 ### Scrollbars
 
-[`base/_scrollbar.scss`](../layers/design/app/assets/scss/base/_scrollbar.scss) colours every scrollbar of the page, and of any scrolling element inside it, with the [scrollbar tokens](#scrollbar). It is style only: no component and no JavaScript, and the scrollbar stays the browser's own, so it keeps its native width, its behaviour and its accessibility.
+[`base/_scrollbar.scss`](../layers/design/app/assets/scss/base/_scrollbar.scss) colours every scrollbar of the page, and of any scrolling element inside it, with the [scrollbar tokens](#scrollbar). It is style only: no component and no JavaScript, and the scrollbar stays the browser's own, so it keeps its behaviour and its accessibility. The page's own scrollbar is thin (`scrollbar-width: thin`), and its room is kept on a page too short to scroll (`scrollbar-gutter: stable`), so pages line up; other scrolling elements keep their width.
 
 - **Chrome, Edge and Firefox** use the standard [`scrollbar-color`](https://developer.mozilla.org/docs/Web/CSS/scrollbar-color), set on `:root` and on every element with `data-color-scheme`. It is inherited, so a scrolling element needs nothing.
 - **Safari**, which has no `scrollbar-color`, gets the same colours through the `::-webkit-scrollbar` pseudo-elements, with a rounded thumb `--scrollbar-size` thick that darkens or lightens under the pointer. These rules sit in `@supports not (scrollbar-color: auto)`, so other browsers never see them.
@@ -395,7 +424,7 @@ Text selection is tinted with `--color-primary`, and every focusable element sho
 
 **Scrollable fields** (a textarea, the country list of the phone field) go further: in Chrome, Edge and Safari their scrollbar has a rounded thumb without arrow buttons, `--scrollbar-size` thick and kept clear of the field's round corners (the `field-scrollbar` mixin). Firefox gives them the colours only.
 
-A site changes the colours by overriding the tokens, and goes back to the browser's scrollbar on one element with `scrollbar-color: auto`. The design system does not thin scrollbars (`scrollbar-width: thin`): a thin one is harder to grab.
+A site changes the colours by overriding the tokens, and goes back to the browser's scrollbar on one element with `scrollbar-color: auto`. A thin scrollbar is harder to grab: a site gives the page the normal one back with `:root { scrollbar-width: auto; }`.
 
 ### `.nc-flow`
 
@@ -420,6 +449,34 @@ Hides an element visually and keeps it for screen readers, such as the text of a
 ```
 
 Both are in the `nuxt-core.utilities` layer, and use the [`visually-hidden` mixins](#mixins). The page layouts already render a styled skip link, [`.nc-skip-link`](#nc-skip-link).
+
+## Page patterns
+
+[`patterns/_patterns.scss`](../layers/design/app/assets/scss/patterns/_patterns.scss) has classes for what pages repeat. They work on plain markup.
+
+| Class                 | What it is                                                               |
+| --------------------- | ------------------------------------------------------------------------ |
+| `.nc-eyebrow`         | The line above a page title: accent mono capitals, a short rule after it |
+| `.nc-page-title`      | A page's large title, on a heading of any level                          |
+| `.nc-lead`            | The muted paragraph under it                                             |
+| `.nc-section-heading` | A section's title, with a rule to the end of the line                    |
+| `.nc-chips`           | A list of tags, such as neutral [badges](components.md#basebadge)        |
+| `.nc-more-link`       | A small accent link, such as "All projects →"                            |
+| `.nc-status-dot`      | A line led by an accent dot                                              |
+| `.nc-pill`            | A filter button; `aria-pressed="true"` fills it                          |
+
+```html
+<p class="nc-eyebrow">Projects</p>
+<h1 class="nc-page-title">What I build</h1>
+<p class="nc-lead">A sentence or two about the page.</p>
+
+<h2 class="nc-section-heading">
+  Latest releases
+  <span class="nc-section-heading__aside"><a href="/releases">All</a></span>
+</h2>
+```
+
+A list with `nc-chips` loses its bullets, so give it `role="list"`, which keeps it a list in Safari.
 
 ## Forced colours
 
@@ -466,7 +523,7 @@ The versions move only by a deliberate change: raising them is a `feat:` that up
 
 ### `.nc-container`
 
-Centres content and limits its width to `--container-max-width` (1200px), keeping a `--space-4` margin on each side on small screens. The [`BaseContainer`](components.md) component renders a `<div class="nc-container">`. The class is prefixed so that it does not clash with the `.container` of Tailwind or Bootstrap.
+Centres content and limits its width to `--container-max-width` (1112px, then 88% of a larger screen up to 1440px), keeping `--container-gutter` (1.5rem) on each side on small screens. The [`BaseContainer`](components.md) component renders a `<div class="nc-container">`. The class is prefixed so that it does not clash with the `.container` of Tailwind or Bootstrap.
 
 ### `.nc-grid`
 
@@ -525,7 +582,7 @@ The settings apply to one element alone: a stack inside another one starts from 
 The styles of the [`default` and `auth` layouts](components.md#layouts):
 
 - **`.nc-layout`** fills at least the window's height, and its main area (`.nc-layout__main`) takes the height left, so the footer of a short page sits at the bottom of the window.
-- **`.nc-layout__header`** has a `--space-3` padding above and below, a thin border below and the page background. With `data-sticky-header` on `.nc-layout`, it stays at the top of the window on the `--z-sticky` [layer](#layering).
+- **`.nc-layout__header`** has a `--space-3` padding above and below, a thin border below and the page background. With `data-sticky-header` on `.nc-layout`, it stays at the top of the window on the `--z-sticky` [layer](#layering), and anchored targets land below it (`scroll-padding-block-start: 6rem` on the root), so they need no `scroll-margin` of their own, which would add to it.
 - **`.nc-layout__footer`** has a `--space-6` padding above and below, a thin border above, and muted, smaller text.
 - **`.nc-layout--auth`** centres one column in the main area, both ways, at most `--auth-max-width` (28rem) wide: the layout for sign-in and sign-up forms.
 

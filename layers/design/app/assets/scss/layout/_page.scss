@@ -12,6 +12,13 @@
   padding-block: var(--space-3);
   border-block-end: var(--border-width-thin) solid var(--color-border);
   background: var(--color-background);
+  // Raised over the page that scrolls under it
+  box-shadow: var(--shadow-md);
+}
+
+// Anchored targets and focused elements land below a sticky header
+:root:has(.nc-layout[data-sticky-header]) {
+  scroll-padding-block-start: 6rem;
 }
 
 .nc-layout[data-sticky-header] .nc-layout__header {
@@ -28,7 +35,8 @@
   padding-block: var(--space-6);
   border-block-start: var(--border-width-thin) solid var(--color-border);
   color: var(--color-text-muted);
-  font-size: var(--font-size-sm);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
 }
 
 // One narrow column, centred in the window: sign-in and sign-up forms

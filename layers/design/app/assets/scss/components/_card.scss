@@ -2,6 +2,7 @@
 
 // Styles <BaseCard> through its hooks: .nc-card, its parts and data-linked
 .nc-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
@@ -9,6 +10,9 @@
   border: var(--border-width-thin) solid var(--color-border);
   border-radius: var(--radius-lg);
   background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+
+  @include transition(box-shadow);
 
   &__header,
   &__body,
@@ -37,12 +41,43 @@
 
   // The whole card is the link: the title's ::after covers it, so the link's
   // accessible name stays the title
+  // It rises under the pointer: its shadow deepens, nothing moves
   &[data-linked] {
-    position: relative;
-
-    @include transition(box-shadow);
     @include hover {
-      box-shadow: var(--shadow-md);
+      box-shadow: var(--shadow-card-raised);
+    }
+  }
+
+  // The border glows where the pointer is (plugins/card-glow.client.ts). The
+  // gradient is masked down to the border; a browser that cannot mask it gets
+  // none, rather than a wash over the whole card
+  @media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+    @supports (mask-composite: exclude) {
+      &::after {
+        content: '';
+        position: absolute;
+        z-index: 1;
+        inset: 0;
+        padding: 1.5px;
+        border-radius: inherit;
+        background: radial-gradient(
+          260px circle at calc(var(--pointer-x, 0.5) * 100%)
+            calc(var(--pointer-y, 0.5) * 100%),
+          var(--color-primary),
+          transparent 70%
+        );
+        opacity: 0;
+        pointer-events: none;
+        mask:
+          linear-gradient(#000 0 0) content-box exclude,
+          linear-gradient(#000 0 0);
+
+        @include transition(opacity, slow);
+      }
+
+      &:hover::after {
+        opacity: 1;
+      }
     }
   }
 

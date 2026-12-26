@@ -1,0 +1,161 @@
+@use '../abstracts' as *;
+
+// What pages repeat, as classes for plain markup: a title and what surrounds it,
+// and the small mono labels.
+
+// The line above a page's title: accent, capitals, a short rule after it
+.nc-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-primary);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+
+  &::after {
+    content: '';
+    inline-size: 3rem;
+    block-size: var(--border-width-thin);
+    background: var(--color-border);
+  }
+}
+
+// A page's large title, for a heading of any level
+.nc-page-title {
+  color: var(--color-heading);
+  font-family: var(--font-family-heading);
+  font-size: fluid(40px, 64px);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+
+// The paragraph under a page title
+.nc-lead {
+  max-inline-size: 40rem;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-lg);
+  line-height: 1.7;
+}
+
+// A section's title: the eyebrow's lettering, with a rule to the end of the
+// line, and an optional note or link after it (__aside)
+.nc-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  color: var(--color-primary);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+
+  &::after {
+    content: '';
+    flex: 1;
+    block-size: var(--border-width-thin);
+    background: var(--color-border);
+  }
+
+  &__aside {
+    // After the rule
+    order: 1;
+    color: var(--color-text-muted);
+    font-weight: var(--font-weight-normal);
+    letter-spacing: 0.04em;
+    text-transform: none;
+
+    a {
+      color: inherit;
+    }
+  }
+}
+
+// A list of tags, such as neutral badges
+.nc-chips {
+  @include reset-list;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+// A small accent link: "All projects →"
+.nc-more-link {
+  display: inline-block;
+  padding-block: 0.625rem;
+  color: var(--color-primary);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  // Also inside a paragraph, where other links stay underlined: its arrow and
+  // lettering set it apart
+  text-decoration-line: none;
+
+  @include hover {
+    text-decoration-line: underline;
+  }
+}
+
+// A line led by an accent dot: "Updated 2 hours ago"
+.nc-status-dot {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-2xs);
+
+  &::before {
+    content: '';
+    flex: none;
+    inline-size: 0.4375rem;
+    block-size: 0.4375rem;
+    border-radius: var(--radius-full);
+    background: var(--color-primary);
+
+    // Forced colours drop the fill
+    @include forced-colors {
+      forced-color-adjust: none;
+      background: CanvasText;
+    }
+  }
+}
+
+// A filter button: pressed (aria-pressed), it takes the accent fill
+.nc-pill {
+  min-block-size: 2.75rem;
+  padding-inline: var(--space-4);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  cursor: pointer;
+
+  @include transition(background-color border-color box-shadow);
+
+  @include hover {
+    border-color: var(--color-border-strong);
+  }
+
+  &[aria-pressed='true'] {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: var(--color-primary-contrast);
+    font-weight: var(--font-weight-medium);
+    box-shadow: var(--shadow-accent);
+
+    @include forced-colors {
+      forced-color-adjust: none;
+      border-color: Highlight;
+      background: Highlight;
+      color: HighlightText;
+    }
+  }
+}

@@ -444,6 +444,37 @@
           </li>
         </ul>
 
+        <h3 class="subheading">Page patterns</h3>
+        <p class="muted">The classes for page titles, headings and labels.</p>
+        <div class="nc-stack">
+          <p class="nc-eyebrow">Eyebrow</p>
+          <p class="nc-page-title">A page title</p>
+          <p class="nc-lead">
+            The lead paragraph under it, in the muted colour.
+          </p>
+          <h4 class="nc-section-heading">
+            Section heading
+            <span class="nc-section-heading__aside">with a note</span>
+          </h4>
+          <ul class="nc-chips" role="list">
+            <li><BaseBadge>Nuxt</BaseBadge></li>
+            <li><BaseBadge>TypeScript</BaseBadge></li>
+            <li><BaseBadge>SCSS</BaseBadge></li>
+          </ul>
+          <p class="nc-status-dot">Synced 2 hours ago</p>
+          <p>
+            <button
+              type="button"
+              class="nc-pill"
+              :aria-pressed="pressed"
+              @click="pressed = !pressed"
+            >
+              Filter
+            </button>
+            <a class="nc-more-link" href="#components">All components →</a>
+          </p>
+        </div>
+
         <h3 class="subheading">Radio states</h3>
         <p class="muted">
           In forced colours, the system's own radio buttons are shown.
@@ -460,6 +491,7 @@
           <li class="card">
             <FormRadioGroup
               v-model="radios.disabled"
+              variant="plain"
               name="radio-disabled"
               label="Disabled group"
               :options="radioStates"
@@ -540,6 +572,7 @@
           <BaseCluster :gap="2">
             <BaseButton>Primary</BaseButton>
             <BaseButton variant="secondary">Secondary</BaseButton>
+            <BaseButton variant="outline">Outline</BaseButton>
             <BaseButton disabled>Disabled</BaseButton>
             <BaseButton :loading="loading" @click="clicks++">
               Clicked {{ clicks }} times
@@ -1354,6 +1387,8 @@ const switches = reactive({
   disabledOn: true,
 })
 
+const pressed = ref(true)
+
 const radios = reactive({
   picked: 'first',
   disabled: 'first',
@@ -1484,6 +1519,8 @@ const colors = [
   '--color-surface',
   '--color-text',
   '--color-text-muted',
+  '--color-heading',
+  '--color-chip',
   '--color-border',
   '--color-border-strong',
   ...['primary', 'secondary'].flatMap(action => [
@@ -1493,13 +1530,21 @@ const colors = [
 ]
 const statuses = ['success', 'warning', 'danger', 'info'] as const
 const actions = ['primary', 'secondary']
-const fontSizes = ['sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl'].map(
-  size => `--font-size-${size}`,
-)
+const fontSizes = [
+  '2xs',
+  'xs',
+  'sm',
+  'md',
+  'lg',
+  'xl',
+  '2xl',
+  '3xl',
+  '4xl',
+].map(size => `--font-size-${size}`)
 const fontFamilies = ['body', 'heading', 'mono'].map(
   family => `--font-family-${family}`,
 )
-const fontWeights = ['normal', 'medium', 'semibold'].map(
+const fontWeights = ['normal', 'medium', 'semibold', 'bold'].map(
   weight => `--font-weight-${weight}`,
 )
 const lineHeights = ['tight', 'normal'].map(height => `--line-height-${height}`)
@@ -1507,8 +1552,19 @@ const tags = ['tokens', 'layout', 'accessible', 'responsive', 'light', 'nuxt']
 const spaces = [1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20].map(
   step => `--space-${step}`,
 )
-const radii = ['sm', 'md', 'lg', 'full'].map(size => `--radius-${size}`)
-const shadows = ['sm', 'md', 'lg'].map(size => `--shadow-${size}`)
+const radii = ['sm', 'md', 'lg', 'full', 'chip'].map(size => `--radius-${size}`)
+const shadows = [
+  'sm',
+  'md',
+  'lg',
+  'edge',
+  'card',
+  'card-raised',
+  'control',
+  'well',
+  'accent',
+  'accent-raised',
+].map(size => `--shadow-${size}`)
 const durations = ['fast', 'normal', 'slow', 'spin'].map(
   speed => `--duration-${speed}`,
 )
@@ -1907,8 +1963,6 @@ code {
 .section {
   padding-block: var(--space-8);
   border-block-end: var(--border-width-thin) solid var(--color-border);
-  // Keeps headings visible below the sticky header when jumping to a section
-  scroll-margin-block-start: var(--space-20);
 
   > h2 {
     margin-block: 0 var(--space-6);
