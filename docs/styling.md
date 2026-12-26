@@ -89,20 +89,20 @@ The design system does not follow the visitor's system preference (`prefers-colo
 
 ### Colours
 
-| Token                        | Dark      | Light     | Use                         |
-| ---------------------------- | --------- | --------- | --------------------------- |
-| `--color-primary`            | `#818cf8` | `#4f46e5` | Primary actions and accents |
-| `--color-primary-contrast`   | `#0f172a` | `#ffffff` | Text on `--color-primary`   |
-| `--color-secondary`          | `#e2e8f0` | `#1e293b` | Secondary actions           |
-| `--color-secondary-contrast` | `#0f172a` | `#ffffff` | Text on `--color-secondary` |
-| `--color-heading`            | `#f8fafc` | `#020617` | Headings and labels         |
-| `--color-chip`               | `#273449` | `#eef2f7` | Behind a tag                |
-| `--color-background`         | `#0f172a` | `#ffffff` | Page background             |
-| `--color-surface`            | `#1e293b` | `#f8fafc` | Cards and raised areas      |
-| `--color-text`               | `#f1f5f9` | `#0f172a` | Body text                   |
-| `--color-text-muted`         | `#94a3b8` | `#64748b` | Secondary text              |
-| `--color-border`             | `#334155` | `#e2e8f0` | Borders and dividers        |
-| `--color-border-strong`      | `#718096` | `#7c8aa0` | Outline of form controls    |
+| Token                        | Dark              | Light             | Use                         |
+| ---------------------------- | ----------------- | ----------------- | --------------------------- |
+| `--color-primary`            | `#818cf8`         | `#4f46e5`         | Primary actions and accents |
+| `--color-primary-contrast`   | `#0f172a`         | `#ffffff`         | Text on `--color-primary`   |
+| `--color-secondary`          | `--color-surface` | `--color-surface` | Secondary actions           |
+| `--color-secondary-contrast` | `--color-heading` | `--color-heading` | Text on `--color-secondary` |
+| `--color-heading`            | `#f8fafc`         | `#020617`         | Headings and labels         |
+| `--color-chip`               | `#273449`         | `#eef2f7`         | Behind a tag                |
+| `--color-background`         | `#0f172a`         | `#ffffff`         | Page background             |
+| `--color-surface`            | `#1e293b`         | `#f8fafc`         | Cards and raised areas      |
+| `--color-text`               | `#f1f5f9`         | `#0f172a`         | Body text                   |
+| `--color-text-muted`         | `#94a3b8`         | `#64748b`         | Secondary text              |
+| `--color-border`             | `#334155`         | `#e2e8f0`         | Borders and dividers        |
+| `--color-border-strong`      | `#718096`         | `#7c8aa0`         | Outline of form controls    |
 
 Both schemes pair a slate neutral scale with an indigo accent. In each, every text colour meets WCAG AA (4.5:1) on `--color-background` and `--color-surface`, and each `-contrast` colour meets it on its pair.
 
@@ -129,13 +129,13 @@ Each status colour also meets WCAG AA as text on `--color-background` and `--col
 
 Hover and active shades of the action colours. Their `-contrast` colour stays the same.
 
-| Token                      | Dark      | Light     | Use                                   |
-| -------------------------- | --------- | --------- | ------------------------------------- |
-| `--color-primary-hover`    | `#a5b4fc` | `#4338ca` | `--color-primary` under the pointer   |
-| `--color-primary-active`   | `#c7d2fe` | `#3730a3` | `--color-primary` while pressed       |
-| `--color-secondary-hover`  | `#f1f5f9` | `#0f172a` | `--color-secondary` under the pointer |
-| `--color-secondary-active` | `#f8fafc` | `#020617` | `--color-secondary` while pressed     |
-| `--opacity-disabled`       | 0.5       | 0.5       | Opacity of a disabled control         |
+| Token                      | Dark                 | Light                | Use                                   |
+| -------------------------- | -------------------- | -------------------- | ------------------------------------- |
+| `--color-primary-hover`    | `#a5b4fc`            | `#4338ca`            | `--color-primary` under the pointer   |
+| `--color-primary-active`   | `#c7d2fe`            | `#3730a3`            | `--color-primary` while pressed       |
+| `--color-secondary-hover`  | `--color-surface`    | `--color-surface`    | `--color-secondary` under the pointer |
+| `--color-secondary-active` | `--color-background` | `--color-background` | `--color-secondary` while pressed     |
+| `--opacity-disabled`       | 0.5                  | 0.5                  | Opacity of a disabled control         |
 
 Each step moves away from the background: lighter in the dark scheme, darker in the light one. Contrast with the `-contrast` text therefore only grows. A disabled control is faded with `--opacity-disabled` and shows a `not-allowed` cursor; it keeps its colours, so it works for any colour and in both schemes.
 

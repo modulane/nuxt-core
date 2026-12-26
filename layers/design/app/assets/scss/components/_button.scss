@@ -58,19 +58,20 @@
   // A surface, a little above the page
   &[data-variant='secondary'] {
     border-color: var(--color-border);
-    background: var(--color-surface);
-    color: var(--color-heading);
+    background: var(--color-secondary);
+    color: var(--color-secondary-contrast);
     box-shadow: var(--shadow-control);
   }
 
   &[data-variant='secondary']:not(:disabled, [aria-disabled='true']) {
     @include hover {
       border-color: var(--color-border-strong);
+      background: var(--color-secondary-hover);
       box-shadow: var(--shadow-card);
     }
 
     &:active {
-      background: var(--color-background);
+      background: var(--color-secondary-active);
     }
   }
 

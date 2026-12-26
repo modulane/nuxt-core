@@ -9,10 +9,10 @@
   --color-primary-hover: #4338ca;
   --color-primary-active: #3730a3;
 
-  --color-secondary: #1e293b;
-  --color-secondary-contrast: #ffffff;
-  --color-secondary-hover: #0f172a;
-  --color-secondary-active: #020617;
+  --color-secondary: var(--color-surface);
+  --color-secondary-contrast: var(--color-heading);
+  --color-secondary-hover: var(--color-surface);
+  --color-secondary-active: var(--color-background);
 
   --color-success: #15803d;
   --color-success-contrast: #ffffff;
