@@ -62,6 +62,12 @@ $country-size: calc(
     padding-inline-start: calc(var(--space-3) + var(--space-2) + 1em);
   }
 
+  // Edge draws an eye of its own in a password field, beside the toggle. A rule
+  // of its own: other browsers drop a whole selector list they do not know.
+  &__control::-ms-reveal {
+    display: none;
+  }
+
   // The show/hide button of a password, over the end of the field. Its padding
   // makes a 24px target around the icon (WCAG 2.5.8).
   &__toggle {
