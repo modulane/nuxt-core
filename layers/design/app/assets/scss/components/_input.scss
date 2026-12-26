@@ -41,8 +41,25 @@ $country-size: calc(
     pointer-events: none;
   }
 
-  &__icon + &__control {
+  // Room for the icon, wherever the control sits after it: the email suggestion
+  // and its description come in between
+  &[data-icon]:not([data-country]) &__control {
     padding-inline-start: calc(var(--space-3) * 2 + 1em);
+  }
+
+  &[data-icon]:not([data-country]) &__suggestion {
+    padding-inline-start: calc(
+      var(--border-width-thin) + var(--space-3) * 2 + 1em
+    );
+  }
+
+  // tel: the icon takes the start of the country picker, which widens for it
+  &[data-icon] &__country {
+    inline-size: calc(#{$country-size} + var(--space-2) + 1em);
+  }
+
+  &[data-icon] &__country-button {
+    padding-inline-start: calc(var(--space-3) + var(--space-2) + 1em);
   }
 
   // The show/hide button of a password, over the end of the field. Its padding
@@ -452,6 +469,18 @@ $country-size: calc(
     max-inline-size: calc(
       100% - #{$country-size} - 3 * var(--border-width-thin) - 2 *
         var(--space-3)
+    );
+  }
+
+  &[data-country][data-icon]:not(:focus-within, [data-filled])
+    .nc-field__label {
+    inset-inline-start: calc(
+      var(--border-width-thin) + #{$country-size} + var(--space-2) + 1em +
+        var(--border-width-thin) + var(--space-3)
+    );
+    max-inline-size: calc(
+      100% - #{$country-size} - var(--space-2) - 1em - 3 *
+        var(--border-width-thin) - 2 * var(--space-3)
     );
   }
 
