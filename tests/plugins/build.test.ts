@@ -74,6 +74,31 @@ describe('the page building itself', () => {
     await vi.waitFor(() => expect(below.hasAttribute('data-built')).toBe(true))
   })
 
+  it('counts up to the number the page holds now', async () => {
+    root.classList.add('nc-build')
+    const card = part(
+      '<div class="nc-card" data-build><span data-count>42<small> items</small></span></div>',
+      100,
+    )
+    await run()
+    const number = card.querySelector('[data-count]')!
+    const settled = (text: string) =>
+      vi.waitFor(() => expect(number.textContent).toBe(text), { timeout: 3000 })
+    await vi.waitFor(() => expect(card.hasAttribute('data-built')).toBe(true))
+    await settled('42 items')
+
+    number.firstChild!.textContent = '50'
+    place(card, 3000)
+    window.dispatchEvent(new Event('scroll'))
+    await vi.waitFor(() => expect(card.hasAttribute('data-built')).toBe(false))
+    place(card, 100)
+    window.dispatchEvent(new Event('scroll'))
+    await vi.waitFor(() => expect(card.hasAttribute('data-built')).toBe(true))
+
+    await settled('50 items')
+    card.remove()
+  })
+
   it('leaves the page alone once the CSS fallback has shown it', async () => {
     root.classList.remove('nc-build-ready')
     root.classList.add('nc-build')

@@ -174,31 +174,37 @@ function type(part: HTMLElement, start: number): Typing {
 }
 
 // Counts a number up from 0, starting in `delay` ms, then puts its text back. The
-// text is kept from the first count, as a count can restart before it ends.
-const finals = new WeakMap<Text, string>()
+// text is kept while a count runs, as a count can restart before it ends, along
+// with what the count last wrote: anything else was written by the page.
+const counting = new WeakMap<Text, { final: string; written: string }>()
 const runs = new WeakMap<Text, number>()
 function countUp(holder: HTMLElement, delay: number, time: number): void {
   const node = Array.from(holder.childNodes).find(
     (child): child is Text => child instanceof Text && /\d/.test(child.data),
   )
   if (!node) return
-  const final = finals.get(node) ?? node.data
-  finals.set(node, final)
+  const earlier = counting.get(node)
+  const final = earlier?.written === node.data ? earlier.final : node.data
   const target = Number.parseInt(final.trim(), 10)
   if (!/^\s*\d+\s*$/.test(final) || target < 2) return
 
   const run = (runs.get(node) ?? 0) + 1
   runs.set(node, run)
-  node.data = '0'
+  const count = { final, written: '0' }
+  counting.set(node, count)
+  node.data = count.written
   const begin = performance.now() + delay
   const tick = (now: number): void => {
-    if (runs.get(node) !== run) return
+    // Restarted, or the number changed while it counted: the new one stays
+    if (runs.get(node) !== run || node.data !== count.written) return
     const progress = Math.max(0, (now - begin) / time)
     if (progress >= 1) {
       node.data = final
+      counting.delete(node)
       return
     }
-    node.data = String(Math.round(target * (1 - (1 - progress) ** 3)))
+    count.written = String(Math.round(target * (1 - (1 - progress) ** 3)))
+    node.data = count.written
     requestAnimationFrame(tick)
   }
   requestAnimationFrame(tick)
