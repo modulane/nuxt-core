@@ -1,6 +1,6 @@
 // @vitest-environment nuxt
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
-import plugin from '../../layers/design/app/plugins/build.client'
+import plugin from '../../layers/design/app/page-build/build.client'
 
 // happy-dom lays nothing out: a part is where its data-top says
 const place = (element: HTMLElement, top: number) => {

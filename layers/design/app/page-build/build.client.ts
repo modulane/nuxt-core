@@ -1,3 +1,10 @@
+// SWITCHED OFF: a feature for the website templates (ROADMAP.md, phase 13).
+// Nothing loads it. To switch it on: move this file to app/plugins/, load
+// base/_build.scss in main.scss's utilities layer, and add to app.head in
+// nuxt.config.ts, with tagPosition 'head', a script that runs
+// matchMedia('(prefers-reduced-motion: no-preference)').matches &&
+//   document.documentElement.classList.add('nc-build')
+//
 // The page builds itself part by part. Every element marked `data-build` waits
 // hidden until it comes a fifth of the way up the screen (or the page can scroll no
 // further), then gets `data-built` and animates in (_build.scss); the parts that come
@@ -25,8 +32,8 @@
 //   rather than typed and its numbers counting up quicker.
 // - Whenever the page can scroll further and the screen has room for it under its
 //   lowest part, a hint at the bottom of the screen says to scroll.
-// The head script in nuxt.config.ts hides them before the first paint by putting
-// `nc-build` on <html>, and only for visitors who allow motion: without it, this
+// The head script above hides them before the first paint by putting `nc-build`
+// on <html>, and only for visitors who allow motion: without it, this
 // does nothing and the page shows at once. A page without `data-build` is left
 // alone.
 const STEP = 90 // ms between two parts that enter together

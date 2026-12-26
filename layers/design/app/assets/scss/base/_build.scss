@@ -1,6 +1,7 @@
 @use '../abstracts' as *;
 
-// The page builds itself part by part (plugins/build.client.ts). A part is any
+// Switched off, and not loaded: see page-build/build.client.ts.
+// The page builds itself part by part. A part is any
 // element marked data-build: hidden until it enters the viewport, it then rises
 // into place; data-build="draw" draws a rule across instead, data-build="type"
 // types its text out letter by letter behind a caret, and a card slides in from

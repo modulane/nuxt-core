@@ -16,7 +16,7 @@ layers/design/app/assets/scss/
 │   ├── _root.scss         Design tokens shared by every colour scheme, on :root
 │   ├── _reset.scss        Browser style reset
 │   ├── _typography.scss   Page colours, text, headings, links, code
-│   └── _build.scss        The page building itself, in the utilities layer
+│   └── _build.scss        The page-building animation, switched off: not loaded
 ├── schemes/               Colour and shadow tokens of each colour scheme
 │   ├── _dark.scss         Dark, the default
 │   └── _light.scss        Light, with data-color-scheme="light"
@@ -477,33 +477,6 @@ Both are in the `nuxt-core.utilities` layer, and use the [`visually-hidden` mixi
 ```
 
 A list with `nc-chips` loses its bullets, so give it `role="list"`, which keeps it a list in Safari.
-
-## The page building itself
-
-Mark an element with `data-build` and it stays hidden until it comes up the screen, then rises into place; parts that arrive together follow each other in reading order. It fades out again near the top or bottom edge, and comes back quicker.
-
-```html
-<h1 data-build="type">A title typed out</h1>
-<hr data-build="draw" />
-
-<BaseCard data-build>
-  <p data-build-in>One of the card's own parts</p>
-  <p><span data-count>42</span> releases</p>
-</BaseCard>
-```
-
-| Attribute           | Effect                                                                                    |
-| ------------------- | ----------------------------------------------------------------------------------------- |
-| `data-build`        | Rises into place; a [card](components.md#basecard) slides in from its side                |
-| `data-build="type"` | Its text is typed out, behind a caret                                                     |
-| `data-build="draw"` | Drawn across, for a rule                                                                  |
-| `data-build-in`     | A part of a card, which follows once the card lands. `"4"` makes the next one wait longer |
-| `data-count`        | Inside such a card, a whole number counts up from 0                                       |
-| `data-build-once`   | Never fades out again                                                                     |
-
-While parts wait further down, a chevron and "Scroll" show at the bottom of the window. Change the word, per language if need be, with `nuxtCore.scrollHint` in `app.config.ts`.
-
-It is only an effect. A visitor who asks for [reduced motion](https://developer.mozilla.org/docs/Web/CSS/@media/prefers-reduced-motion) gets the page at once, the text is whole in the page for screen readers from the start, a part that takes keyboard focus shows straight away, and every part shows after 3 seconds if the script never runs. A page without `data-build` is left alone. The design layer adds a one-line script to the `<head>` for this, which a Content Security Policy has to allow.
 
 ## Forced colours
 

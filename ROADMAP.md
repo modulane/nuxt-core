@@ -91,7 +91,7 @@ What each phase adds meets these standards. They are not repeated in each phase'
 - [x] Forced colours (Windows high contrast): focus rings and component states stay visible ([styling](docs/styling.md#forced-colours))
 - [x] Base styles for tables, figures and description lists, which rich-text content uses ([styling](docs/styling.md#typography))
 - [x] Scrollbars coloured by the scheme, with no component and no JavaScript ([styling](docs/styling.md#scrollbars))
-- [x] A design with depth, taken from the author's portfolio: its fonts, shadows, page patterns and build animation, in Nuxt Core's colours ([styling](docs/styling.md#page-patterns)) _(released in 0.11.0)_
+- [x] A design with depth, taken from the author's portfolio: its fonts, shadows and page patterns, in Nuxt Core's colours ([styling](docs/styling.md#page-patterns)) _(released in 0.11.0)_
 - [x] Browser support policy: the browsers and versions the design system targets, documented and used as the CSS build target ([styling](docs/styling.md#browser-support))
 
 **Done when:** a bare HTML page with no component styles looks consistent across browsers, and every value comes from a token.
@@ -302,6 +302,7 @@ A template is a starter project that already extends Nuxt Core, with the theme, 
 - [ ] Agency
 - [ ] SaaS website
 - [ ] Personal portfolio
+- [ ] The page-building animation as it is scrolled, for the templates: written, and switched off in the design layer ([build.client.ts](layers/design/app/page-build/build.client.ts))
 - [ ] Landing page
 - [ ] E-commerce website
 

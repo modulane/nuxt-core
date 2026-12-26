@@ -55,5 +55,4 @@
 
 @layer nuxt-core.utilities {
   @include meta.load-css('utilities/utilities');
-  @include meta.load-css('base/build');
 }

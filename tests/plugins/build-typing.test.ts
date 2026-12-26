@@ -47,7 +47,7 @@ describe('the page building itself, with typed titles', () => {
     // it already: load it again
     vi.resetModules()
     const { default: plugin } =
-      await import('../../layers/design/app/plugins/build.client')
+      await import('../../layers/design/app/page-build/build.client')
     const nuxtApp = useNuxtApp()
     await nuxtApp.runWithContext(() =>
       (plugin as (app: unknown) => void)(nuxtApp),
