@@ -10,11 +10,12 @@
   scrollbar-color: var(--scrollbar-thumb-color) var(--scrollbar-track-color);
 }
 
-// The page's scrollbar is thin, and always there, disabled on a page too short
-// to scroll: every page has the same width, so nothing moves sideways between
-// pages
+// The page's scrollbar is thin, and its room is kept on a page too short to
+// scroll: every page has the same width, so nothing moves sideways between
+// pages. Not `overflow-y: scroll`, which would stop `overflow: hidden` on
+// <body>, the usual scroll lock behind a dialog, from reaching the window.
 :root {
-  overflow-y: scroll;
+  scrollbar-gutter: stable;
   scrollbar-width: thin;
 }
 
