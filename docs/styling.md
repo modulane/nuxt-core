@@ -605,7 +605,7 @@ The settings apply to one element alone: a stack inside another one starts from 
 The styles of the [`default` and `auth` layouts](components.md#layouts):
 
 - **`.nc-layout`** fills at least the window's height, and its main area (`.nc-layout__main`) takes the height left, so the footer of a short page sits at the bottom of the window.
-- **`.nc-layout__header`** has a `--space-3` padding above and below, a thin border below and the page background. With `data-sticky-header` on `.nc-layout`, it stays at the top of the window on the `--z-sticky` [layer](#layering).
+- **`.nc-layout__header`** has a `--space-3` padding above and below, a thin border below and the page background. With `data-sticky-header` on `.nc-layout`, it stays at the top of the window on the `--z-sticky` [layer](#layering), and anchored targets land below it (`scroll-padding-block-start: 6rem` on the root), so they need no `scroll-margin` of their own, which would add to it.
 - **`.nc-layout__footer`** has a `--space-6` padding above and below, a thin border above, and muted, smaller text.
 - **`.nc-layout--auth`** centres one column in the main area, both ways, at most `--auth-max-width` (28rem) wide: the layout for sign-in and sign-up forms.
 

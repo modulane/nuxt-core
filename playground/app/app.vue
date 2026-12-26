@@ -1949,8 +1949,6 @@ code {
 .section {
   padding-block: var(--space-8);
   border-block-end: var(--border-width-thin) solid var(--color-border);
-  // Keeps headings visible below the sticky header when jumping to a section
-  scroll-margin-block-start: var(--space-20);
 
   > h2 {
     margin-block: 0 var(--space-6);
