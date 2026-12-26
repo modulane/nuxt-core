@@ -1,0 +1,119 @@
+@use '../abstracts' as *;
+
+// Styles <FormCheckbox> through its hooks: .nc-checkbox, its parts, :checked,
+// :indeterminate, :disabled and aria-invalid
+.nc-checkbox {
+  &__choice {
+    display: flex;
+    gap: var(--space-2);
+    align-items: flex-start;
+  }
+
+  &__control {
+    display: grid;
+    flex: none;
+    place-content: center;
+    box-sizing: border-box;
+    inline-size: var(--space-5);
+    block-size: var(--space-5);
+    // Centres the box on the first line of the label
+    margin: calc((var(--line-height-normal) * 1em - var(--space-5)) / 2) 0 0;
+    appearance: none;
+    border: var(--border-width-thin) solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    cursor: pointer;
+
+    @include transition(background-color border-color);
+
+    // The mark is made of borders: a tick when checked, a dash when
+    // indeterminate
+    &::before {
+      box-sizing: border-box;
+      border: solid var(--color-primary-contrast);
+      border-width: 0;
+    }
+
+    &:checked,
+    &:indeterminate {
+      border-color: var(--color-primary);
+      background: var(--color-primary);
+    }
+
+    // A physical rotation and physical borders: a tick is not mirrored in
+    // right-to-left languages
+    &:checked::before {
+      content: '';
+      inline-size: var(--space-2);
+      block-size: var(--space-3);
+      border-width: 0 var(--border-width-thick) var(--border-width-thick) 0;
+      translate: 0 -10%;
+      rotate: 45deg;
+    }
+
+    // After :checked, as a box can be both
+    &:indeterminate::before {
+      content: '';
+      inline-size: var(--space-3);
+      block-size: 0;
+      border-width: 0 0 var(--border-width-thick);
+      translate: none;
+      rotate: none;
+    }
+
+    // Colour alone carries no meaning: the error message says what is wrong
+    &[aria-invalid='true'] {
+      border-color: var(--color-danger);
+    }
+
+    &:disabled {
+      @include disabled;
+    }
+  }
+
+  &__label {
+    min-inline-size: 0;
+    overflow-wrap: break-word;
+    cursor: pointer;
+  }
+
+  &__control:disabled ~ &__label {
+    @include disabled;
+  }
+
+  // Forced colours drop the backgrounds, and with them the checked box. Draw it
+  // with system colours instead.
+  @include forced-colors {
+    &__control {
+      forced-color-adjust: none;
+    }
+
+    &__control,
+    &__control[aria-invalid='true'] {
+      border-color: CanvasText;
+      background: Canvas;
+    }
+
+    &__control::before {
+      border-color: HighlightText;
+    }
+
+    &__control:checked,
+    &__control:indeterminate {
+      border-color: Highlight;
+      background: Highlight;
+    }
+
+    // GrayText marks a disabled box, without the fading that would make it hard
+    // to see
+    &__control:disabled {
+      border-color: GrayText;
+      background: Canvas;
+      opacity: 1;
+    }
+
+    &__control:disabled::before {
+      border-color: GrayText;
+    }
+  }
+}
