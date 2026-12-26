@@ -23,6 +23,8 @@
     'Red Hat Mono Variable', ui-monospace, 'Cascadia Code', Menlo, Consolas,
     monospace;
 
+  --font-size-2xs: 0.75rem;
+  --font-size-xs: 0.8125rem;
   --font-size-sm: 0.875rem;
   --font-size-md: 1rem;
   --font-size-lg: 1.125rem;
@@ -51,6 +53,8 @@
   /* Buttons, fields and radio cards */
 
   --control-height: 3rem;
+  --control-height-sm: 2.25rem;
+  --control-height-lg: 3.5rem;
   --control-font-size: 0.9375rem;
 
   /* Layout */

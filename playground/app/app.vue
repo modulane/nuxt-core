@@ -1535,9 +1535,17 @@ const colors = [
 ]
 const statuses = ['success', 'warning', 'danger', 'info'] as const
 const actions = ['primary', 'secondary']
-const fontSizes = ['sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl'].map(
-  size => `--font-size-${size}`,
-)
+const fontSizes = [
+  '2xs',
+  'xs',
+  'sm',
+  'md',
+  'lg',
+  'xl',
+  '2xl',
+  '3xl',
+  '4xl',
+].map(size => `--font-size-${size}`)
 const fontFamilies = ['body', 'heading', 'mono'].map(
   family => `--font-family-${family}`,
 )

@@ -159,6 +159,8 @@ Each step moves away from the background: lighter in the dark scheme, darker in 
 | `--font-family-body`     | `'Inter Variable', system-ui, sans-serif`                                            |
 | `--font-family-heading`  | `'Space Grotesk Variable', system-ui, sans-serif`                                    |
 | `--font-family-mono`     | `'Red Hat Mono Variable', ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace` |
+| `--font-size-2xs`        | 0.75rem                                                                              |
+| `--font-size-xs`         | 0.8125rem                                                                            |
 | `--font-size-sm`         | 0.875rem                                                                             |
 | `--font-size-md`         | 1rem                                                                                 |
 | `--font-size-lg`         | 1.125rem                                                                             |
@@ -220,6 +222,8 @@ The dark shadows are much stronger, or they would not show on a dark background.
 | `--container-max-width`   | `max(1112px, min(88vw, 1440px))` | Maximum width of [`.nc-container`](#nc-container)           |
 | `--container-gutter`      | 1.5rem                           | Room on each side of the container                          |
 | `--control-height`        | 3rem                             | Height of a medium button, a field and a radio card         |
+| `--control-height-sm`     | 2.25rem                          | Height of a small button                                    |
+| `--control-height-lg`     | 3.5rem                           | Height of a large button                                    |
 | `--control-font-size`     | 0.9375rem                        | Text of a medium button and of a radio card                 |
 | `--grid-min-column-width` | 16rem                            | Default minimum column width of [`.nc-grid--fit`](#nc-grid) |
 | `--auth-max-width`        | 28rem                            | Maximum width of the [auth layout](#page-layouts)'s column  |
