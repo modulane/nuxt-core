@@ -1240,6 +1240,17 @@ describe('FormInput', () => {
       ).toBe('0470 12 34 56')
     })
 
+    it('links the number it sends to the form of a form attribute', async () => {
+      const wrapper = await mountSuspended(FormInput, {
+        props: phone,
+        attrs: { form: 'checkout' },
+      })
+
+      expect(wrapper.get('input[type="hidden"]').attributes('form')).toBe(
+        'checkout',
+      )
+    })
+
     it('keeps the picked country among those that share a code', async () => {
       const wrapper = await mountSuspended(FormInput, {
         props: { ...phone, defaultCountry: 'CA' },

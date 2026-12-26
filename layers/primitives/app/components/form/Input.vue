@@ -196,6 +196,7 @@
         v-if="isPhone"
         type="hidden"
         :name="props.name"
+        :form="formId"
         :value="model"
         :disabled="isDisabled"
       />
@@ -870,6 +871,8 @@ const slots = useSlots()
 const hasIcon = computed(() => props.type === 'search' || !!slots.icon)
 
 const attrs = useAttrs()
+// tel: the hidden input, which sends the number, belongs to the same form
+const formId = computed(() => attrs.form as string | undefined)
 const controlAttrs = computed(() => {
   const { class: _class, style: _style, ...rest } = attrs
   return rest
