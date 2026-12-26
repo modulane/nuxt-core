@@ -58,8 +58,6 @@ const props = withDefaults(
     // Lets the visitor drag its corner to change its height; no effect with
     // autoResize
     resizable?: boolean
-    // The same prop, in its other spelling
-    resizeable?: boolean
     // floating: the label rests inside the empty field, then moves above it
     variant?: 'default' | 'floating'
     // How keyboard focus shows: the field's own border, or the global ring
@@ -82,9 +80,7 @@ const props = withDefaults(
 
 // Set in script, so that it is the same without the design layer. Wider would
 // break the layout around the field.
-const canResize = computed(
-  () => (props.resizable || props.resizeable) && !props.autoResize,
-)
+const canResize = computed(() => props.resizable && !props.autoResize)
 
 const model = defineModel<string>({ default: '' })
 const control = useTemplateRef<HTMLTextAreaElement>('control')

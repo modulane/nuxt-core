@@ -123,9 +123,6 @@ describe('FormTextarea', () => {
     await wrapper.setProps({ resizable: true })
     expect(style.resize).toBe('vertical')
 
-    await wrapper.setProps({ resizable: false, resizeable: true })
-    expect(style.resize).toBe('vertical')
-
     // It follows its text, so there is nothing to drag
     await wrapper.setProps({ autoResize: true })
     expect(style.resize).toBe('none')
@@ -133,7 +130,7 @@ describe('FormTextarea', () => {
 
   it('cannot be dragged shorter than its content', async () => {
     const wrapper = await mountSuspended(FormTextarea, {
-      props: { ...base, resizeable: true },
+      props: { ...base, resizable: true },
     })
     const textarea = wrapper.get('textarea')
     measure(textarea.element)
@@ -167,7 +164,7 @@ describe('FormTextarea', () => {
     await drag('5px')
     expect(textarea.element.style.minHeight).toBe('60px')
 
-    await wrapper.setProps({ resizeable: false })
+    await wrapper.setProps({ resizable: false })
     expect(textarea.element.style.minHeight).toBe('')
     expect(textarea.element.style.height).toBe('')
   })

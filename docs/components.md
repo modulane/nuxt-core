@@ -783,7 +783,7 @@ A text field of several lines with its label, such as the message of a contact f
 | `error`      | `string`                  | None        | What is wrong with the value, under the field: marks the textarea as invalid, and is read out as soon as it appears |
 | `id`         | `string`                  | Unique      | The textarea's id; a unique one is generated when it is not given                                                   |
 | `autoResize` | `boolean`                 | `false`     | The height follows the text                                                                                         |
-| `resizable`  | `boolean`                 | `false`     | The visitor can drag its corner to change its height; also accepted as `resizeable`                                 |
+| `resizable`  | `boolean`                 | `false`     | The visitor can drag its corner to change its height                                                                |
 | `variant`    | `'default' \| 'floating'` | `'default'` | `floating` rests the label inside the empty field, as on [`<FormInput>`](#forminput)                                |
 | `focusStyle` | `'ring' \| 'border'`      | `'border'`  | How keyboard focus shows, as on [`<FormInput>`](#forminput)                                                         |
 

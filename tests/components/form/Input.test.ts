@@ -386,9 +386,7 @@ describe('FormInput', () => {
     await nextTick()
 
     expect(input.element.value).toBe('hey')
-    expect(input.element.validationMessage).toBe(
-      'Enter at least 4 characters',
-    )
+    expect(input.element.validationMessage).toBe('Enter at least 4 characters')
 
     await input.setValue('hello')
     expect(input.element.validity.customError).toBe(false)
