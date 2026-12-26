@@ -1526,6 +1526,8 @@ const colors = [
   '--color-surface',
   '--color-text',
   '--color-text-muted',
+  '--color-heading',
+  '--color-chip',
   '--color-border',
   '--color-border-strong',
   ...['primary', 'secondary'].flatMap(action => [
@@ -1549,7 +1551,7 @@ const fontSizes = [
 const fontFamilies = ['body', 'heading', 'mono'].map(
   family => `--font-family-${family}`,
 )
-const fontWeights = ['normal', 'medium', 'semibold'].map(
+const fontWeights = ['normal', 'medium', 'semibold', 'bold'].map(
   weight => `--font-weight-${weight}`,
 )
 const lineHeights = ['tight', 'normal'].map(height => `--line-height-${height}`)
@@ -1557,8 +1559,19 @@ const tags = ['tokens', 'layout', 'accessible', 'responsive', 'light', 'nuxt']
 const spaces = [1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20].map(
   step => `--space-${step}`,
 )
-const radii = ['sm', 'md', 'lg', 'full'].map(size => `--radius-${size}`)
-const shadows = ['sm', 'md', 'lg'].map(size => `--shadow-${size}`)
+const radii = ['sm', 'md', 'lg', 'full', 'chip'].map(size => `--radius-${size}`)
+const shadows = [
+  'sm',
+  'md',
+  'lg',
+  'edge',
+  'card',
+  'card-raised',
+  'control',
+  'well',
+  'accent',
+  'accent-raised',
+].map(size => `--shadow-${size}`)
 const durations = ['fast', 'normal', 'slow', 'spin'].map(
   speed => `--duration-${speed}`,
 )
