@@ -88,7 +88,8 @@ if (untyped) CSS.highlights.set('nc-untyped', untyped)
 // and a caret sits after the last letter typed until the next one.
 interface Typing {
   duration: number
-  cancel: () => void
+  // `shown` shows the text at once, for a part that is not fading out
+  cancel: (shown?: boolean) => void
 }
 const NOT_TYPED: Typing = { duration: 0, cancel: () => {} }
 function type(part: HTMLElement, start: number): Typing {
@@ -162,11 +163,12 @@ function type(part: HTMLElement, start: number): Typing {
   }
   requestAnimationFrame(frame)
   // Stopped, the text stays hidden while the part fades out
-  const cancel = (): void => {
+  const cancel = (shown?: boolean): void => {
     stopped = true
     caret.remove()
     const left = hidden
-    setTimeout(() => untyped.delete(left), LEAVE_TIME)
+    if (shown) untyped.delete(left)
+    else setTimeout(() => untyped.delete(left), LEAVE_TIME)
   }
   return { duration, cancel }
 }
@@ -266,9 +268,20 @@ export default defineNuxtPlugin(() => {
     return keys
   }
 
-  // Back to waiting, with its own parts and its typing stopped
-  const reset = (part: HTMLElement): void => {
-    typing.get(part)?.cancel()
+  // The key each part was last scheduled under
+  const scheduled = new WeakMap<HTMLElement, string>()
+
+  // Back to waiting, with its own parts and its typing stopped. `again` when it
+  // is scheduled anew rather than left the screen.
+  const reset = (part: HTMLElement, again = false): void => {
+    // Still waiting for its first turn: nobody has seen it, so it has not built
+    if (
+      (starts.get(part) ?? 0) > performance.now() &&
+      !part.hasAttribute('data-again')
+    ) {
+      seen.delete(scheduled.get(part) ?? '')
+    }
+    typing.get(part)?.cancel(again)
     typing.delete(part)
     part.removeAttribute('data-built')
     part
@@ -286,7 +299,7 @@ export default defineNuxtPlugin(() => {
     for (const part of batch) {
       if (!part.hasAttribute('data-built')) continue
       waited.set(part, (starts.get(part) ?? now) - now)
-      reset(part)
+      reset(part, true)
     }
 
     const keys = keysOf()
@@ -305,6 +318,7 @@ export default defineNuxtPlugin(() => {
         const again = seen.has(key)
         part.toggleAttribute('data-again', again)
         seen.add(key)
+        scheduled.set(part, key)
 
         // The cards of one row arrive together
         let delay: number
