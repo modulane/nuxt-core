@@ -1150,6 +1150,37 @@ describe('FormInput', () => {
       ])
     })
 
+    it('keeps the area code in the number of a +1 country', async () => {
+      const wrapper = await mountSuspended(FormInput, {
+        props: { ...phone, defaultCountry: 'JM' },
+      })
+      const input = wrapper.get<HTMLInputElement>('.nc-input__control')
+
+      expect(wrapper.get('.nc-input__country-dial').text()).toBe('+1')
+      await input.setValue('876 555 1234')
+      expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([
+        '+18765551234',
+      ])
+      expect(input.element.validationMessage).toBe('')
+
+      // All numbers of the North American plan are 10 digits long
+      await input.setValue('555 1234')
+      expect(input.element.validationMessage).toBe('Enter a valid phone number')
+    })
+
+    it('knows every area code of a country that has several', async () => {
+      for (const [number, code] of [
+        ['+1 829 555 1234', 'DO'],
+        ['+1 939 555 1234', 'PR'],
+        ['+1 658 555 1234', 'JM'],
+      ]) {
+        const wrapper = await mountSuspended(FormInput, {
+          props: { ...phone, modelValue: number!.replaceAll(' ', '') },
+        })
+        expect(wrapper.attributes('data-country')).toBe(code)
+      }
+    })
+
     it('keeps the picked country among those that share a code', async () => {
       const wrapper = await mountSuspended(FormInput, {
         props: { ...phone, defaultCountry: 'CA' },
@@ -1202,7 +1233,7 @@ describe('FormInput', () => {
       })
 
       expect(wrapper.attributes('data-country')).toBe('JM')
-      expect(control(wrapper).value).toBe('5551234')
+      expect(control(wrapper).value).toBe('8765551234')
 
       await wrapper.setProps({ modelValue: '+12025550123' })
       expect(wrapper.attributes('data-country')).toBe('US')

@@ -1,44 +1,54 @@
 // The countries of <FormInput type="tel">: each ISO 3166-1 alpha-2 code with its
 // calling code. Names come from Intl.DisplayNames, in the input's locale, so
 // none are stored here. Members of the North American plan (+1) other than the
-// United States and Canada carry their area code, so a pasted +1 876… shows
-// Jamaica; the calling code they share is still 1. The list follows the ITU
+// United States and Canada list their area codes after a dot, so a pasted
+// +1 876… shows Jamaica; the area code stays part of the number, and the calling
+// code they share is 1. The list follows the ITU
 // numbering plan: an entry means its numbers have their own calling code, not
 // a stance on its status. PRIMARY below is the same: it picks the country
 // that runs a shared plan.
 const CALLING_CODES =
-  'AD376 AE971 AF93 AG1268 AI1264 AL355 AM374 AO244 AR54 AS1684 AT43 AU61 ' +
-  'AW297 AX358 AZ994 BA387 BB1246 BD880 BE32 BF226 BG359 BH973 BI257 BJ229 ' +
-  'BL590 BM1441 BN673 BO591 BQ599 BR55 BS1242 BT975 BW267 BY375 BZ501 CA1 ' +
+  'AD376 AE971 AF93 AG1.268 AI1.264 AL355 AM374 AO244 AR54 AS1.684 AT43 AU61 ' +
+  'AW297 AX358 AZ994 BA387 BB1.246 BD880 BE32 BF226 BG359 BH973 BI257 BJ229 ' +
+  'BL590 BM1.441 BN673 BO591 BQ599 BR55 BS1.242 BT975 BW267 BY375 BZ501 CA1 ' +
   'CC61 CD243 CF236 CG242 CH41 CI225 CK682 CL56 CM237 CN86 CO57 CR506 CU53 ' +
-  'CV238 CW599 CX61 CY357 CZ420 DE49 DJ253 DK45 DM1767 DO1809 DZ213 EC593 ' +
+  'CV238 CW599 CX61 CY357 CZ420 DE49 DJ253 DK45 DM1.767 DO1.809.829.849 ' +
+  'DZ213 EC593 ' +
   'EE372 EG20 EH212 ER291 ES34 ET251 FI358 FJ679 FK500 FM691 FO298 FR33 GA241 ' +
-  'GB44 GD1473 GE995 GF594 GG44 GH233 GI350 GL299 GM220 GN224 GP590 GQ240 ' +
-  'GR30 GT502 GU1671 GW245 GY592 HK852 HN504 HR385 HT509 HU36 ID62 IE353 ' +
-  'IL972 IM44 IN91 IO246 IQ964 IR98 IS354 IT39 JE44 JM1876 JO962 JP81 KE254 ' +
-  'KG996 KH855 KI686 KM269 KN1869 KP850 KR82 KW965 KY1345 KZ7 LA856 LB961 ' +
-  'LC1758 LI423 LK94 LR231 LS266 LT370 LU352 LV371 LY218 MA212 MC377 MD373 ' +
-  'ME382 MF590 MG261 MH692 MK389 ML223 MM95 MN976 MO853 MP1670 MQ596 MR222 ' +
-  'MS1664 MT356 MU230 MV960 MW265 MX52 MY60 MZ258 NA264 NC687 NE227 NF672 ' +
-  'NG234 NI505 NL31 NO47 NP977 NR674 NU683 NZ64 OM968 PA507 PE51 PF689 PG675 ' +
-  'PH63 PK92 PL48 PM508 PR1787 PS970 PT351 PW680 PY595 QA974 RE262 RO40 RS381 ' +
-  'RU7 RW250 SA966 SB677 SC248 SD249 SE46 SG65 SH290 SI386 SJ47 SK421 SL232 ' +
-  'SM378 SN221 SO252 SR597 SS211 ST239 SV503 SX1721 SY963 SZ268 TC1649 TD235 ' +
-  'TG228 TH66 TJ992 TK690 TL670 TM993 TN216 TO676 TR90 TT1868 TV688 TW886 ' +
-  'TZ255 UA380 UG256 US1 UY598 UZ998 VA39 VC1784 VE58 VG1284 VI1340 VN84 ' +
+  'GB44 GD1.473 GE995 GF594 GG44 GH233 GI350 GL299 GM220 GN224 GP590 GQ240 ' +
+  'GR30 GT502 GU1.671 GW245 GY592 HK852 HN504 HR385 HT509 HU36 ID62 IE353 ' +
+  'IL972 IM44 IN91 IO246 IQ964 IR98 IS354 IT39 JE44 JM1.658.876 JO962 JP81 ' +
+  'KE254 KG996 KH855 KI686 KM269 KN1.869 KP850 KR82 KW965 KY1.345 KZ7 LA856 ' +
+  'LB961 LC1.758 LI423 LK94 LR231 LS266 LT370 LU352 LV371 LY218 MA212 MC377 ' +
+  'MD373 ME382 MF590 MG261 MH692 MK389 ML223 MM95 MN976 MO853 MP1.670 MQ596 ' +
+  'MR222 MS1.664 MT356 MU230 MV960 MW265 MX52 MY60 MZ258 NA264 NC687 NE227 ' +
+  'NF672 NG234 NI505 NL31 NO47 NP977 NR674 NU683 NZ64 OM968 PA507 PE51 PF689 ' +
+  'PG675 PH63 PK92 PL48 PM508 PR1.787.939 PS970 PT351 PW680 PY595 QA974 ' +
+  'RE262 RO40 RS381 RU7 RW250 SA966 SB677 SC248 SD249 SE46 SG65 SH290 SI386 ' +
+  'SJ47 SK421 SL232 SM378 SN221 SO252 SR597 SS211 ST239 SV503 SX1.721 SY963 ' +
+  'SZ268 TC1.649 TD235 TG228 TH66 TJ992 TK690 TL670 TM993 TN216 TO676 TR90 ' +
+  'TT1.868 TV688 TW886 TZ255 UA380 UG256 US1 UY598 UZ998 VA39 VC1.784 VE58 ' +
+  'VG1.284 VI1.340 VN84 ' +
   'VU678 WF681 WS685 XK383 YE967 YT262 ZA27 ZM260 ZW263'
 
 export interface Country {
   // ISO 3166-1 alpha-2, upper case
   code: string
-  // The calling code without its +, area code included for +1 members
+  // The calling code without its +
   dial: string
+  // +1 members: the area codes that tell them apart
+  areas?: string[]
 }
 
-export const COUNTRIES: Country[] = CALLING_CODES.split(' ').map(entry => ({
-  code: entry.slice(0, 2),
-  dial: entry.slice(2),
-}))
+export const COUNTRIES: Country[] = CALLING_CODES.split(' ').map(entry => {
+  const [dial, ...areas] = entry.slice(2).split('.')
+  const country = { code: entry.slice(0, 2), dial: dial! }
+  return areas.length ? { ...country, areas } : country
+})
+
+// What an international number of the country can start with
+export const prefixesOf = ({ dial, areas }: Country) =>
+  areas ? areas.map(area => dial + area) : [dial]
 
 // The country a shared calling code means when nothing else decides
 const PRIMARY = new Set([
@@ -67,18 +77,25 @@ export const flag = (code: string) =>
   )
 
 // The country of an international number's digits (without its +), and the
-// rest of them. The longest calling code wins; among countries that share it,
-// the ones in `prefer` come first, in their order.
+// digits after its calling code. The longest match, area code included, wins;
+// among countries that share it, the ones in `prefer` come first, in their
+// order.
 export const findCountry = (
   digits: string,
   countries: Country[],
   prefer: (string | undefined)[] = [],
 ): { country: Country; rest: string } | undefined => {
-  const matches = countries.filter(country => digits.startsWith(country.dial))
+  const matches = countries.flatMap(country =>
+    prefixesOf(country)
+      .filter(prefix => digits.startsWith(prefix))
+      .map(prefix => ({ country, length: prefix.length })),
+  )
   if (!matches.length) return undefined
 
-  const longest = Math.max(...matches.map(country => country.dial.length))
-  const candidates = matches.filter(country => country.dial.length === longest)
+  const longest = Math.max(...matches.map(match => match.length))
+  const candidates = matches
+    .filter(match => match.length === longest)
+    .map(match => match.country)
   const country =
     prefer
       .map(code => candidates.find(candidate => candidate.code === code))
@@ -86,7 +103,7 @@ export const findCountry = (
     candidates.find(candidate => PRIMARY.has(candidate.code)) ??
     candidates[0]!
 
-  return { country, rest: digits.slice(longest) }
+  return { country, rest: digits.slice(country.dial.length) }
 }
 
 // The digits after the calling code: 0470 12 34 56 in Belgium is 470123456

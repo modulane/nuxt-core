@@ -210,6 +210,7 @@ import {
   findCountry,
   flag,
   nationalDigits,
+  prefixesOf,
   type Country,
 } from '#layers/nuxt-core-primitives/app/data/countries'
 
@@ -694,7 +695,12 @@ const filteredOptions = computed(() => {
     const name = fold(option.name)
     if (option.code.toLowerCase() === words) return 0
     if (name.startsWith(words)) return 1
-    if (/^\d+$/.test(digits) && option.dial.startsWith(digits)) return 2
+    if (
+      /^\d+$/.test(digits) &&
+      prefixesOf(option).some(prefix => prefix.startsWith(digits))
+    ) {
+      return 2
+    }
     if (name.includes(words)) return 3
     return undefined
   }
@@ -813,7 +819,7 @@ const validationMessage = computed(() => {
   }
 
   // E.164: at most 15 digits with the calling code; no country has numbers of
-  // fewer than 4 digits after it
+  // fewer than 4 digits after it.
   if (isPhone.value && national.value.trim()) {
     const value = national.value.trim()
     const international = parseInternational(value)
@@ -823,7 +829,11 @@ const validationMessage = computed(() => {
 
     const target = international?.country ?? country.value
     const digits = nationalDigits(international?.rest ?? value, target.code)
-    const valid = digits.length >= 4 && target.dial.length + digits.length <= 15
+    // Numbers of the North American plan are all 10 digits, area code included
+    const valid =
+      target.dial === '1'
+        ? digits.length === 10
+        : digits.length >= 4 && target.dial.length + digits.length <= 15
     return valid ? '' : props.invalidPhoneMessage
   }
 

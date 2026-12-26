@@ -15,7 +15,7 @@
 
 $flag-font: 'Twemoji Country Flags', var(--font-family-body);
 
-// tel: the country picker's width: the flag, the longest calling code (+1876),
+// tel: the country picker's width: the flag, the longest calling code (+998),
 // the chevron and the gaps between them
 $country-size: calc(
   var(--space-3) + 1.25em + var(--space-2) + 3.25em + var(--space-2) + 1em +
