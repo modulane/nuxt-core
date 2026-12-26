@@ -1200,6 +1200,23 @@ describe('FormInput', () => {
       }
     })
 
+    it('keeps a leading 0 that is part of the number', async () => {
+      for (const [code, typed, sent] of [
+        ['CG', '06 612 3456', '+242066123456'],
+        ['BJ', '01 97 12 34 56', '+2290197123456'],
+        ['BF', '07 12 34 56', '+22607123456'],
+        ['IT', '06 1234 5678', '+390612345678'],
+      ]) {
+        const wrapper = await mountSuspended(FormInput, {
+          props: { ...phone, defaultCountry: code },
+        })
+
+        await wrapper.get('.nc-input__control').setValue(typed)
+
+        expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([sent])
+      }
+    })
+
     it('keeps the picked country among those that share a code', async () => {
       const wrapper = await mountSuspended(FormInput, {
         props: { ...phone, defaultCountry: 'CA' },

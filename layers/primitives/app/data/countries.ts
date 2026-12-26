@@ -65,9 +65,12 @@ const PRIMARY = new Set([
   'CW',
 ])
 
-// Countries whose numbers keep their leading 0 after the calling code:
-// +39 06…, not +39 6…
-const KEEPS_LEADING_ZERO = new Set(['IT', 'VA', 'SM', 'CI'])
+// Countries whose numbers keep their leading 0 after the calling code, +39 06…,
+// not +39 6…: those with no trunk prefix whose numbers can start with 0. From
+// the metadata of Google's libphonenumber.
+const KEEPS_LEADING_ZERO = new Set(
+  'BF BJ BW BZ CG CI FJ GA IT MO NC NE NO PA QA SJ SM SZ TJ TO VA'.split(' '),
+)
 
 // 🇧🇪 from BE: two regional indicator symbols. Windows shows the two letters
 // instead, unless the site loads a flag font.
