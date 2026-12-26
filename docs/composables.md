@@ -255,6 +255,19 @@ export default defineNuxtConfig({
 
 Every caller shares one state, and the browser looks once per page. The time zones of each country come from the ICU data of Node.js, through [`scripts/generate-time-zones.js`](../scripts/generate-time-zones.js); run it again when the country list changes. It sends nothing anywhere and stores nothing.
 
+**Cached pages:** the header's country is written into the page, so a page that a CDN or a server cache renders once and gives to everyone would give them all the first visitor's country. Nitro's own `swr` cache does not pass the header on, but a CDN that stores HTML (a Cloudflare "Cache Everything" rule, a CloudFront cache policy that leaves the header out of its key) does. There, either vary the cache on the header, or turn the header off and let the browser find the country:
+
+```ts
+// nuxt.config.ts
+export default defineNuxtConfig({
+  runtimeConfig: {
+    public: { nuxtCore: { geoHeaders: false } },
+  },
+})
+```
+
+`NUXT_PUBLIC_NUXT_CORE_GEO_HEADERS=false` does the same at runtime.
+
 **SSR:** runs on the server, where only the header can tell. Without one, it is `undefined` there and until the page has loaded in the browser, which then finds the country: what depends on it changes once the page is ready.
 
 ## Documenting a composable

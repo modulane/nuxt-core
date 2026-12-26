@@ -42,8 +42,11 @@ const cachedLookup = async (url: string) => {
 }
 
 export const useVisitorCountry = () => {
+  const config = useRuntimeConfig().public.nuxtCore
   const country = useState<string | undefined>('nc-visitor-country', () => {
-    if (!import.meta.server) return undefined
+    // The header's country ends up in the page's payload, so it is only right
+    // for a page rendered for this visitor
+    if (!import.meta.server || config?.geoHeaders === false) return undefined
     const headers = useRequestHeaders(GEO_HEADERS)
     return GEO_HEADERS.map(name => asCountry(headers[name])).find(Boolean)
   })
@@ -53,7 +56,7 @@ export const useVisitorCountry = () => {
     () => country.value !== undefined,
   )
   // Optional: a dev server started before the setting existed has none
-  const url = useRuntimeConfig().public.nuxtCore?.countryLookup
+  const url = config?.countryLookup
 
   onMounted(async () => {
     if (exact.value) return
