@@ -1,6 +1,6 @@
 // Colours every scrollbar with the scheme's tokens. Style only: the scrollbar
-// stays the browser's own, with its native width, so it is as easy to grab and
-// works with the keyboard and assistive technologies as before.
+// stays the browser's own, and works with the keyboard and assistive
+// technologies as before.
 //
 // `scrollbar-color` is inherited. Like the page colours in _typography.scss, it is
 // also set on every element that switches scheme, because its var() values are

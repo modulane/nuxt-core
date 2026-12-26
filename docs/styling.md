@@ -416,7 +416,7 @@ Text selection is tinted with `--color-primary`, and every focusable element sho
 
 ### Scrollbars
 
-[`base/_scrollbar.scss`](../layers/design/app/assets/scss/base/_scrollbar.scss) colours every scrollbar of the page, and of any scrolling element inside it, with the [scrollbar tokens](#scrollbar). It is style only: no component and no JavaScript, and the scrollbar stays the browser's own, so it keeps its native width, its behaviour and its accessibility.
+[`base/_scrollbar.scss`](../layers/design/app/assets/scss/base/_scrollbar.scss) colours every scrollbar of the page, and of any scrolling element inside it, with the [scrollbar tokens](#scrollbar). It is style only: no component and no JavaScript, and the scrollbar stays the browser's own, so it keeps its behaviour and its accessibility. The page's own scrollbar is thin (`scrollbar-width: thin`), and its room is kept on a page too short to scroll (`scrollbar-gutter: stable`), so pages line up; other scrolling elements keep their width.
 
 - **Chrome, Edge and Firefox** use the standard [`scrollbar-color`](https://developer.mozilla.org/docs/Web/CSS/scrollbar-color), set on `:root` and on every element with `data-color-scheme`. It is inherited, so a scrolling element needs nothing.
 - **Safari**, which has no `scrollbar-color`, gets the same colours through the `::-webkit-scrollbar` pseudo-elements, with a rounded thumb `--scrollbar-size` thick that darkens or lightens under the pointer. These rules sit in `@supports not (scrollbar-color: auto)`, so other browsers never see them.
@@ -424,7 +424,7 @@ Text selection is tinted with `--color-primary`, and every focusable element sho
 
 **Scrollable fields** (a textarea, the country list of the phone field) go further: in Chrome, Edge and Safari their scrollbar has a rounded thumb without arrow buttons, `--scrollbar-size` thick and kept clear of the field's round corners (the `field-scrollbar` mixin). Firefox gives them the colours only.
 
-A site changes the colours by overriding the tokens, and goes back to the browser's scrollbar on one element with `scrollbar-color: auto`. The design system does not thin scrollbars (`scrollbar-width: thin`): a thin one is harder to grab.
+A site changes the colours by overriding the tokens, and goes back to the browser's scrollbar on one element with `scrollbar-color: auto`. A thin scrollbar is harder to grab: a site gives the page the normal one back with `:root { scrollbar-width: auto; }`.
 
 ### `.nc-flow`
 
@@ -550,7 +550,7 @@ The versions move only by a deliberate change: raising them is a `feat:` that up
 
 ### `.nc-container`
 
-Centres content and limits its width to `--container-max-width` (1200px), keeping a `--space-4` margin on each side on small screens. The [`BaseContainer`](components.md) component renders a `<div class="nc-container">`. The class is prefixed so that it does not clash with the `.container` of Tailwind or Bootstrap.
+Centres content and limits its width to `--container-max-width` (1112px, then 88% of a larger screen up to 1440px), keeping `--container-gutter` (1.5rem) on each side on small screens. The [`BaseContainer`](components.md) component renders a `<div class="nc-container">`. The class is prefixed so that it does not clash with the `.container` of Tailwind or Bootstrap.
 
 ### `.nc-grid`
 

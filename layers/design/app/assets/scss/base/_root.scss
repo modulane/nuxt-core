@@ -79,7 +79,8 @@
 
   /* Scrollbar */
 
-  // Only Safari uses it: other browsers keep their native width. Its colours,
+  // Only Safari and scrollable fields use it: elsewhere the browser sets the
+  // width. Its colours,
   // which change with the scheme, are in schemes/
   --scrollbar-size: 0.75rem;
 
