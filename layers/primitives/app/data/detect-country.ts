@@ -12,8 +12,8 @@ export const GEO_HEADERS: Lowercase<string>[] = [
 ]
 
 const known = new Set(COUNTRIES.map(country => country.code))
-export const asCountry = (value: string | null | undefined) => {
-  const code = value?.trim().toUpperCase()
+export const asCountry = (value: unknown) => {
+  const code = typeof value === 'string' && value.trim().toUpperCase()
   return code && known.has(code) ? code : undefined
 }
 
@@ -89,8 +89,11 @@ export const lookupCountry = async (url: string, fetcher = fetch) => {
     const text = (await response.text()).trim()
     if (!text.startsWith('{')) return asCountry(text)
 
-    const data = JSON.parse(text) as Record<string, string | undefined>
-    return asCountry(data.country ?? data.country_code ?? data.countryCode)
+    // Some services put the country's name in `country`, and its code next to it
+    const data = JSON.parse(text) as Record<string, unknown>
+    return [data.country, data.country_code, data.countryCode]
+      .map(asCountry)
+      .find(Boolean)
   } catch {
     return undefined
   }

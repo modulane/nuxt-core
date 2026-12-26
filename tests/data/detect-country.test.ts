@@ -53,6 +53,15 @@ describe('asCountry', () => {
 })
 
 describe('lookupCountry', () => {
+  it('takes the field that holds a code, next to one with a name', async () => {
+    for (const field of ['country_code', 'countryCode']) {
+      const fetcher = async () =>
+        new Response(JSON.stringify({ country: 'Belgium', [field]: 'BE' }))
+
+      expect(await lookupCountry('https://geo.example', fetcher)).toBe('BE')
+    }
+  })
+
   const answer = (body: string, ok = true) =>
     vi.fn(async () => new Response(body, { status: ok ? 200 : 500 }))
 
