@@ -80,7 +80,7 @@ a {
 
 // In running text it stays underlined, as colour alone would not show it
 // (WCAG 1.4.1)
-:is(p, dd, td, figcaption, blockquote, .nc-flow li) a {
+:is(p, dd, td, figcaption, blockquote, label, .nc-flow li, .nc-alert__body) a {
   text-decoration-line: underline;
 
   @include hover {
