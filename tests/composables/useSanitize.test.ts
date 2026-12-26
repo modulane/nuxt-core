@@ -5,6 +5,14 @@ const { stripUnsafe, sanitize, sanitizeDeep, escapeHtml, safeUrl } =
   useSanitize()
 
 describe('useSanitize', () => {
+  it('cuts no emoji made of several characters in two', () => {
+    const { sanitize } = useSanitize()
+
+    expect(sanitize('a🇧🇪', { maxLength: 2 })).toBe('a')
+    expect(sanitize('👨‍👩‍👧', { maxLength: 2 })).toBe('')
+    expect(sanitize('🇧🇪🇫🇷', { maxLength: 3 })).toBe('🇧🇪')
+  })
+
   describe('stripUnsafe', () => {
     it('removes control characters and invisible spoofing characters', () => {
       expect(stripUnsafe('a\u0000b\u0007c\u007fd\u0085e')).toBe('abcde')

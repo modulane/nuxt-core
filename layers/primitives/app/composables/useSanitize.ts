@@ -59,17 +59,32 @@ const stripUnsafe = (
     : stripped.replace(/[\t\n\r]/g, '')
 }
 
+// The first characters of the value, `maxLength` of them at most. A flag or a
+// family emoji is made of several, and is kept whole or not at all, where the
+// browser can tell (Intl.Segmenter).
+const cut = (value: string, maxLength: number) => {
+  if (Array.from(value).length <= maxLength) return value
+
+  const parts =
+    'Segmenter' in Intl
+      ? Array.from(new Intl.Segmenter().segment(value), part => part.segment)
+      : Array.from(value)
+  let kept = ''
+  let length = 0
+  for (const part of parts) {
+    length += Array.from(part).length
+    if (length > maxLength) break
+    kept += part
+  }
+  return kept.trimEnd()
+}
+
 // The value once finished: without unsafe characters, in the canonical Unicode
 // form (NFC, so é is stored the same whichever way it was typed), without outer
 // spaces, and cut to `maxLength` without breaking a character in two
 const sanitize = (value: string, options: SanitizeOptions = {}) => {
   let clean = stripUnsafe(value, options).normalize('NFC').trim()
-  if (options.maxLength !== undefined) {
-    const characters = Array.from(clean)
-    if (characters.length > options.maxLength) {
-      clean = characters.slice(0, options.maxLength).join('').trimEnd()
-    }
-  }
+  if (options.maxLength !== undefined) clean = cut(clean, options.maxLength)
   return clean
 }
 

@@ -165,7 +165,7 @@ No options.
 | `SanitizeOptions` | Type      | Default | Description                                                             |
 | ----------------- | --------- | ------- | ----------------------------------------------------------------------- |
 | `multiline`       | `boolean` | `false` | Keeps line breaks and tabs, for a textarea; `\r\n` and `\r` become `\n` |
-| `maxLength`       | `number`  | none    | The longest value kept, in characters; an emoji is never cut in two     |
+| `maxLength`       | `number`  | none    | The longest value kept, in characters; an emoji is never cut in two, where the browser can tell (`Intl.Segmenter`, not in Firefox before 125) |
 
 | `SafeUrlOptions` | Type       | Default                                  | Description                                                 |
 | ---------------- | ---------- | ---------------------------------------- | ----------------------------------------------------------- |
